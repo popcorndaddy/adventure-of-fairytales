@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "axis=x": {
+   "model": "aof_industry:block/flywheel"
+  },
+  "axis=y": {
+   "model": "aof_industry:block/flywheel",
+   "x": 90
+  },
+  "axis=z": {
+   "model": "aof_industry:block/flywheel",
+   "y": 90
+  }
+ }
+}

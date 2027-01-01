@@ -1,8 +1,10 @@
 {
-  "replace": false,
-  "values": [
-    "#forge:ingots/emberbrass",
-    "#forge:ingots/moonsilver",
-    "#forge:ingots/steel"
-  ]
+ "replace": false,
+ "values": [
+  "#forge:ingots/emberbrass",
+  "#forge:ingots/moonsilver",
+  "#forge:ingots/steel",
+  "#forge:ingots/runesteel",
+  "#forge:ingots/cinderite"
+ ]
 }

@@ -1,0 +1,7 @@
+{
+ "replace": false,
+ "values": [
+  "aof_industry:cinderite_ore",
+  "aof_industry:basalt_cinderite_ore"
+ ]
+}

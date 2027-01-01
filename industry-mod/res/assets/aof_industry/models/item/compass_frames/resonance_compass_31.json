@@ -1,6 +1,1 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "aof_industry:item/resonance_compass_31"
-  }
-}
+{"parent": "minecraft:item/generated", "textures": {"layer0": "aof_industry:item/resonance_compass_31"}}

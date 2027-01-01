@@ -1,12 +1,26 @@
 {
-  "replace": false,
-  "values": [
-    "aof_industry:hand_crank",
-    "aof_industry:water_wheel",
-    "aof_industry:belt_post",
-    "aof_industry:sifting_table",
-    "aof_industry:storage_bridge",
-    "aof_industry:blueprint_table",
-    "aof_industry:builders_stake"
-  ]
+ "replace": false,
+ "values": [
+  "aof_industry:hand_crank",
+  "aof_industry:water_wheel",
+  "aof_industry:belt_post",
+  "aof_industry:sifting_table",
+  "aof_industry:blueprint_table",
+  "aof_industry:builders_stake",
+  "aof_industry:wooden_shaft",
+  "aof_industry:gearbox",
+  "aof_industry:particle_board",
+  "aof_industry:sawmill",
+  "aof_industry:oak_bin_1",
+  "aof_industry:oak_bin_2",
+  "aof_industry:oak_bin_4",
+  "aof_industry:spruce_bin_1",
+  "aof_industry:spruce_bin_2",
+  "aof_industry:spruce_bin_4",
+  "aof_industry:dark_oak_bin_1",
+  "aof_industry:dark_oak_bin_2",
+  "aof_industry:dark_oak_bin_4",
+  "aof_industry:compactor",
+  "aof_industry:bin_controller"
+ ]
 }

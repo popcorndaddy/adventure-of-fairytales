@@ -47,6 +47,8 @@ public class OreTests {
     /** An Ember Generator with coal at {@code at}: it heats the machines touching it. */
     static void generator(GameTestHelper h, BlockPos at) {
         h.setBlock(at, Registry.EMBER_BOILER.get()); ((Container) h.getBlockEntity(at)).setItem(com.aof.industry.heat.EmberBoilerBlockEntity.FUEL, new ItemStack(Items.COAL, 8));
+        // turning machines take no heat (the full pass): what stands beside it is turned instead, as a Flywheel would
+        h.onEachTick(() -> { for (var d : net.minecraft.core.Direction.values()) if (h.getBlockEntity(at.relative(d)) instanceof com.aof.industry.machine.MachineBlockEntity m && m.acceptsRotation()) m.turn(d.getOpposite(), 3, 1); });
     }
 
     /** Walkthrough, 23 Dec: one Crushed Ore a raw ore, and a 35% chance of a second. */

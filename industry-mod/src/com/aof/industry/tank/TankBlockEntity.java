@@ -53,7 +53,7 @@ public class TankBlockEntity extends BlockEntity {
     }
     static int capacity(BlockState s) {
         int tier = s.getBlock() instanceof TankBlock t ? t.tier : 0;
-        return TankRules.capacity(switch (tier) { case 1 -> ServerConfig.TANK_EMBERBRASS.get(); case 2 -> ServerConfig.TANK_MOONSILVER.get(); default -> ServerConfig.TANK_COPPER.get(); });
+        return TankRules.capacity(switch (tier) { case 1 -> ServerConfig.TANK_EMBERBRASS.get(); case 2 -> ServerConfig.TANK_MOONSILVER.get(); case 3 -> ServerConfig.TANK_CINDERITE.get(); case 4 -> ServerConfig.TANK_VOID.get(); default -> ServerConfig.TANK_COPPER.get(); });
     }
     public FluidTank tank() { return tank; }
     public boolean wisdom() { return wisdom; }

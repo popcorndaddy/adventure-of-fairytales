@@ -1,6 +1,5 @@
 package com.aof.industry.filter;
 
-import com.aof.industry.sorting.Families;
 import net.minecraft.network.chat.Component;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;

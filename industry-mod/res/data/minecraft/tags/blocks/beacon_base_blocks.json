@@ -1,0 +1,10 @@
+{
+ "replace": false,
+ "values": [
+  "aof_industry:emberbrass_block",
+  "aof_industry:moonsilver_block",
+  "aof_industry:steel_block",
+  "aof_industry:runesteel_block",
+  "aof_industry:cinderite_block"
+ ]
+}

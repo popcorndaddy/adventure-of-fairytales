@@ -30,7 +30,7 @@ import java.util.List;
  * home, and if that's full too they wait in the pipe.
  */
 public class ItemPipeBlockEntity extends BlockEntity {
-    private static final int WAIT = 20, MAX_TRIPS = 24, KINDS = 9;
+    private static final int WAIT = 20, MAX_TRIPS = 128, KINDS = 9;
 
     /** Items on their way: from {@code at} (a pipe), entering by side {@code from}, along {@code turns}; the last turn is the
      *  side they leave by. {@code start} is the game time they set off. */
@@ -58,6 +58,15 @@ public class ItemPipeBlockEntity extends BlockEntity {
         java.util.Arrays.fill(modes, SideMode.IMPORT);
     }
 
+    public PipeTier tier() { return getBlockState().getBlock() instanceof ItemPipeBlock b ? b.tier : PipeTier.COPPER; }
+    /** Items a pipe of this metal moves at a time. */
+    private static int lot(PipeTier t) { return Math.max(1, t.items() * ServerConfig.PIPE_DELAY.get() / 20); }
+    /** A run is as fast as its slowest pipe. */
+    private PipeTier slowest(Routes.Route r) {
+        PipeTier t = tier(); BlockPos p = worldPosition;
+        for (byte d : r.turns()) { if (level.getBlockState(p).getBlock() instanceof ItemPipeBlock b) t = PipeTier.slower(t, b.tier); p = p.relative(Direction.from3DDataValue(d)); }
+        return t;
+    }
     public SideMode mode(Direction d) { return modes[d.get3DDataValue()]; }
     public List<Trip> trips() { return trips; }
     public int pace() { return pace; }
@@ -79,7 +88,7 @@ public class ItemPipeBlockEntity extends BlockEntity {
             be.wait = ServerConfig.PIPE_DELAY.get();
             boolean output = false, moved = false;
             for (Direction d : Direction.values())
-                if (ItemPipeBlock.link(state, d) == Link.OUTPUT) { output = true; moved |= be.take(level, d); }
+                if (ItemPipeBlock.link(state, d) == Link.OUTPUT) { output = true; moved |= be.takeLot(level, d); }
             if (output && !moved) be.wait = Math.max(be.wait, WAIT);             // nothing to do: look less often
             changed |= moved;
         }
@@ -116,9 +125,9 @@ public class ItemPipeBlockEntity extends BlockEntity {
     public ItemStack accept(ItemStack s, Direction side, boolean anyEnd) {
         long now = level.getGameTime(); Link l = ItemPipeBlock.link(getBlockState(), side);
         if (now < nextLot || trips.size() >= MAX_TRIPS || (anyEnd ? !l.end() : l != Link.OUTPUT) || !lets(side, s)) return s;
-        ItemStack lot = s.copyWithCount(Math.min(s.getCount(), ServerConfig.PIPE_ITEMS.get()));
+        ItemStack lot = s.copyWithCount(Math.min(s.getCount(), lot(tier())));
         for (Routes.Route r : Routes.find(worldPosition.asLong(), world(level), ServerConfig.PIPE_LENGTH.get())) {
-            int n = room(level, r, lot, worldPosition.relative(side));
+            int n = Math.min(lot(slowest(r)), room(level, r, lot, worldPosition.relative(side)));
             if (n <= 0) continue;
             trips.add(new Trip(lot.copyWithCount(n), worldPosition, side.get3DDataValue(), r.turns(), now));
             nextLot = now + ServerConfig.PIPE_DELAY.get(); setChanged(); level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 2);
@@ -157,7 +166,13 @@ public class ItemPipeBlockEntity extends BlockEntity {
     }
 
     private int nextSlot;
-    /** Take one lot from the container on side {@code d} and send it off. */
+    private int budget;
+    /** One lot from the container on side {@code d}: as many stacks as the pipe's metal moves. */
+    private boolean takeLot(Level level, Direction d) {
+        budget = lot(tier()); boolean any = false;
+        while (budget > 0 && take(level, d)) any = true;
+        return any;
+    }
     private boolean take(Level level, Direction d) {
         if (com.aof.industry.conveyor.ConveyorRules.runsInto(level, worldPosition.relative(d), worldPosition)) return false;       // it brings things here itself
         IItemHandler from = container(level, worldPosition, d);
@@ -169,17 +184,17 @@ public class ItemPipeBlockEntity extends BlockEntity {
         int slots = from.getSlots(), last = nextSlot - 1;
         for (int k = 0; k < slots && tried.size() < KINDS; k++) {
             int i = (nextSlot + k) % slots; last = i;
-            ItemStack can = from.extractItem(i, ServerConfig.PIPE_ITEMS.get(), true);
+            ItemStack can = from.extractItem(i, Math.min(64, budget), true);
             if (can.isEmpty() || !lets(d, can) || tried.stream().anyMatch(t -> ItemStack.isSameItemSameTags(t, can))) continue;
             tried.add(can);
             if (routes == null) routes = Routes.find(worldPosition.asLong(), world(level), ServerConfig.PIPE_LENGTH.get());
             for (Routes.Route r : routes) {
-                int n = room(level, r, can, worldPosition.relative(d));
+                int cap = lot(slowest(r)), n = Math.min(cap, room(level, r, can, worldPosition.relative(d)));
                 if (n <= 0) continue;
                 ItemStack got = from.extractItem(i, n, false);
                 if (got.isEmpty()) break;
                 trips.add(new Trip(got, worldPosition, d.get3DDataValue(), r.turns(), level.getGameTime()));
-                nextSlot = i;
+                nextSlot = i; budget = cap < lot(tier()) ? 0 : budget - got.getCount();
                 return true;
             }
         }

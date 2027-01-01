@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PP",
+  "PP"
+ ],
+ "key": {
+  "P": {
+   "item": "aof_industry:particle_board"
+  }
+ },
+ "result": {
+  "item": "minecraft:oak_planks",
+  "count": 2
+ }
+}

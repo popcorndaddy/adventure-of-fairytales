@@ -1,13 +1,14 @@
 {
-  "replace": false,
-  "values": [
-    "#aof_industry:crushed_ores/copper",
-    "#aof_industry:crushed_ores/gold",
-    "#aof_industry:crushed_ores/iron",
-    "#aof_industry:crushed_ores/moonsilver",
-    {
-      "id": "#create:crushed_raw_materials",
-      "required": false
-    }
-  ]
+ "replace": false,
+ "values": [
+  "#aof_industry:crushed_ores/copper",
+  "#aof_industry:crushed_ores/gold",
+  "#aof_industry:crushed_ores/iron",
+  "#aof_industry:crushed_ores/moonsilver",
+  {
+   "id": "#create:crushed_raw_materials",
+   "required": false
+  },
+  "#aof_industry:crushed_ores/cinderite"
+ ]
 }

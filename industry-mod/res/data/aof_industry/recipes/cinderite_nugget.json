@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "forge:ingots/cinderite"
+  }
+ ],
+ "result": {
+  "item": "aof_industry:cinderite_nugget",
+  "count": 9
+ }
+}

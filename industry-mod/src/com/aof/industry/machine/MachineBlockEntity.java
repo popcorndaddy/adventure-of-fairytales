@@ -231,6 +231,10 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
     public boolean takesCrank(Direction face) { return acceptsRotation(); }
     /** Faces with something solid for a belt's pulley to bolt on. */
     public boolean takesBelt(Direction face) { return acceptsRotation(); }
+    /** Our shafts run into the iron bearing on a turning machine's back (owner, 29 Dec). */
+    public boolean takesShaft(Direction face) {
+        return acceptsRotation() && getBlockState().hasProperty(MachineBlock.FACING) && face == getBlockState().getValue(MachineBlock.FACING).getOpposite();
+    }
     /** Whether turning it now would get something done (an Ember Engine saves its fuel otherwise). */
     public boolean wantsTurning() { return acceptsRotation() && hasWork(); }
 

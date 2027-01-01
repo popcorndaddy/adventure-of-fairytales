@@ -33,7 +33,7 @@ public final class PipesAndBelts {
             if (!level.isClientSide) { com.aof.industry.conveyor.ConveyorBlock.wrench(level, pos); level.playSound(null, pos, SoundEvents.LANTERN_HIT, SoundSource.BLOCKS, 0.7f, 1.3f); }
             return true;
         }
-        if (sneak && (pipe || conveyor || state.getBlock() instanceof HeatPipeBlock)) {              // pick it up
+        if (sneak && (pipe || conveyor || state.getBlock() instanceof com.aof.industry.pipe.FluidPipeBlock || state.getBlock() instanceof com.aof.industry.turning.ShaftBlock || state.getBlock() instanceof HeatPipeBlock)) {              // pick it up
             if (!level.isClientSide) {
                 ItemStack s = new ItemStack(state.getBlock());
                 level.playSound(null, pos, SoundEvents.COPPER_BREAK, SoundSource.BLOCKS, 0.7f, 1.2f);
@@ -44,6 +44,23 @@ public final class PipesAndBelts {
         }
         if (pipe && level.getBlockEntity(pos) instanceof ItemPipeBlockEntity be) {
             if (!level.isClientSide) turn(level, pos, be, end(level, pos, ItemPipeBlock.side(ctx.getClickLocation(), pos, ctx.getClickedFace()), ctx.getClickLocation()), p);
+            return true;
+        }
+        if (level.getBlockEntity(pos) instanceof com.aof.industry.pipe.FluidPipeBlockEntity be) {
+            if (!level.isClientSide) {
+                Direction side = ItemPipeBlock.side(ctx.getClickLocation(), pos, ctx.getClickedFace()); BlockPos at = pos.relative(side);
+                SideMode to;
+                if (level.getBlockEntity(at) instanceof com.aof.industry.pipe.FluidPipeBlockEntity other) {
+                    boolean joined = ItemPipeBlock.link(state, side) == Link.PIPE; to = joined ? SideMode.OFF : SideMode.IMPORT;
+                    if (!joined) other.setMode(side.getOpposite(), SideMode.IMPORT);
+                    if (p != null) p.displayClientMessage(Component.translatable(joined ? "message.aof_industry.pipe.apart" : "message.aof_industry.pipe.joined"), true);
+                } else {
+                    to = be.mode(side).next(); int rgb = to == SideMode.OUTPUT ? FaceMode.OUT.rgb : to == SideMode.IMPORT ? FaceMode.IN.rgb : FaceMode.CLOSED.rgb;
+                    if (p != null && !level.getBlockState(at).isAir()) p.displayClientMessage(Component.translatable("message.aof_industry.fluid_pipe." + to.key(), level.getBlockState(at).getBlock().getName()).withStyle(s -> s.withColor(rgb)), true);
+                }
+                be.setMode(side, to);
+                level.playSound(null, pos, SoundEvents.LEVER_CLICK, SoundSource.BLOCKS, 0.5f, 1.4f + to.ordinal() * 0.15f);
+            }
             return true;
         }
         if (sneak) return false;

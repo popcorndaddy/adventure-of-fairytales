@@ -1,0 +1,10 @@
+{
+ "type": "minecraft:blasting",
+ "category": "misc",
+ "ingredient": {
+  "item": "aof_industry:sifted_cinderite"
+ },
+ "result": "aof_industry:cinderite_ingot",
+ "experience": 1.0,
+ "cookingtime": 100
+}

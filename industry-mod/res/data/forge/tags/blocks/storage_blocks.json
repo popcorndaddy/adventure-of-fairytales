@@ -1,0 +1,10 @@
+{
+ "replace": false,
+ "values": [
+  "#forge:storage_blocks/emberbrass",
+  "#forge:storage_blocks/moonsilver",
+  "#forge:storage_blocks/steel",
+  "#forge:storage_blocks/runesteel",
+  "#forge:storage_blocks/cinderite"
+ ]
+}

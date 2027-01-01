@@ -16,7 +16,6 @@ public final class ClientSetup {
         modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(() -> {
             MenuScreens.register(Registry.POUCH_MENU.get(), PouchScreen::new);
             MenuScreens.register(Registry.ASSEMBLER_MENU.get(), AssemblerScreen::new);
-            MenuScreens.register(Registry.SORTING_STATION_MENU.get(), SortingStationScreen::new);
             MenuScreens.register(Registry.CORE_MENU.get(), CoreScreen::new);
             MenuScreens.register(Registry.QUARRY_MENU.get(), QuarryScreen::new);
             MenuScreens.register(Registry.MACHINE_MENU.get(), MachineScreen::new);
@@ -27,16 +26,16 @@ public final class ClientSetup {
         }));
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> {
             e.registerBlockEntityRenderer(Registry.MECHANICAL_PRESS_BE.get(), PressRenderer::new);
-            e.registerBlockEntityRenderer(Registry.HEARTH_SMELTER_BE.get(), MachineRenderers.Smelter::new);
             e.registerBlockEntityRenderer(Registry.ARTIFICERS_ANVIL_BE.get(), AnvilRenderer::new);
             e.registerBlockEntityRenderer(Registry.HAND_CRANK_BE.get(), HandCrankRenderer::new);
             e.registerBlockEntityRenderer(Registry.WATER_WHEEL_BE.get(), WaterWheelRenderer::new);
-            e.registerBlockEntityRenderer(Registry.EMBER_ENGINE_BE.get(), EngineRenderer::new);
+            e.registerBlockEntityRenderer(Registry.SHAFT_BE.get(), ShaftRenderer::new);
             e.registerBlockEntityRenderer(Registry.ITEM_PIPE_BE.get(), ItemPipeRenderer::new);
             e.registerBlockEntityRenderer(Registry.BELT_POST_BE.get(), BeltRenderer.Post::new);
             e.registerBlockEntityRenderer(Registry.CONVEYOR_BE.get(), ConveyorRenderer::new);
             e.registerBlockEntityRenderer(Registry.ASSEMBLER_BE.get(), AssemblerRenderer::new);
-            e.registerBlockEntityRenderer(Registry.SORTING_STATION_BE.get(), SortingStationRenderer::new);
+            e.registerBlockEntityRenderer(Registry.BIN_BE.get(), BinRenderers.Bin::new);
+            e.registerBlockEntityRenderer(Registry.BIN_CONTROLLER_BE.get(), BinRenderers.Controller::new);
             e.registerBlockEntityRenderer(Registry.RECLAIMER_BE.get(), ReclaimerRenderer::new);
             e.registerBlockEntityRenderer(Registry.MIXING_VAT_BE.get(), MixingVatRenderer::new);
             e.registerEntityRenderer(Registry.CHEST_FILTER.get(), ChestFilterRenderer::new);
@@ -64,14 +63,14 @@ public final class ClientSetup {
         });
         modBus.addListener((ModelEvent.RegisterAdditional e) -> {
             for (var m : PressRenderer.MODELS) e.register(m);
-            for (var m : EngineRenderer.MODELS) e.register(m);
+            for (var m : ShaftRenderer.MODELS) e.register(m);
             e.register(HandCrankRenderer.ARM);
             e.register(WaterWheelRenderer.WHEEL);
             e.register(BeltRenderer.PULLEY);
             for (var m : new net.minecraft.resources.ResourceLocation[]{CrucibleRenderer.POT, CrucibleRenderer.MELT, CrucibleRenderer.FLOW, CrucibleRenderer.STREAM, CrucibleRenderer.CAST}) e.register(m);
             for (var m : new net.minecraft.resources.ResourceLocation[]{BeltRenderer.BRACKET, BeltRenderer.FORK_BAR, BeltRenderer.FORK_ARM, BeltRenderer.FORK_ARM_TALL}) e.register(m);
             for (var m : OreRenderers.MODELS) e.register(m);
-            e.register(MachineRenderers.SMELTER_GEAR);
+            for (var m : BinRenderers.models()) e.register(m);
             e.register(FilterRenderer.GRATE);
             e.register(AttunerRenderer.RING); e.register(AttunerRenderer.CRYSTAL);
             e.register(RuneRenderers.RING); e.register(RuneRenderers.RING_LIT);

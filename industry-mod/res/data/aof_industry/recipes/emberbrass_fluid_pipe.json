@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PPP",
+  "PMP",
+  "PPP"
+ ],
+ "key": {
+  "P": {
+   "item": "aof_industry:copper_fluid_pipe"
+  },
+  "M": {
+   "tag": "forge:ingots/emberbrass"
+  }
+ },
+ "result": {
+  "item": "aof_industry:emberbrass_fluid_pipe",
+  "count": 8
+ }
+}

@@ -1,8 +1,19 @@
 {
-  "replace": false,
-  "values": [
-    "aof_industry:emberstone_ore",
-    "aof_industry:deepslate_emberstone_ore",
-    "aof_industry:moonsilver_ore"
-  ]
+ "replace": false,
+ "values": [
+  "aof_industry:emberstone_ore",
+  "aof_industry:deepslate_emberstone_ore",
+  "aof_industry:moonsilver_ore",
+  "aof_industry:emberbrass_block",
+  "aof_industry:moonsilver_block",
+  "aof_industry:steel_block",
+  "aof_industry:runesteel_block",
+  "aof_industry:cinderite_block",
+  "aof_industry:raw_emberstone_block",
+  "aof_industry:raw_moonsilver_block",
+  "aof_industry:raw_cinderite_block",
+  "aof_industry:cinderite_ore",
+  "aof_industry:basalt_cinderite_ore",
+  "aof_industry:voidstone_ore"
+ ]
 }

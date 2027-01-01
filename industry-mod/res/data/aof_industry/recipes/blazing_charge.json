@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "aof_industry:ember_charge"
+  },
+  {
+   "item": "aof_industry:crushed_cinderite"
+  }
+ ],
+ "result": {
+  "item": "aof_industry:blazing_charge",
+  "count": 2
+ }
+}

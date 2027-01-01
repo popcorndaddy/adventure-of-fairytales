@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "axis=x": {
+   "model": "aof_industry:block/iron_shaft"
+  },
+  "axis=y": {
+   "model": "aof_industry:block/iron_shaft",
+   "x": 90
+  },
+  "axis=z": {
+   "model": "aof_industry:block/iron_shaft",
+   "y": 90
+  }
+ }
+}

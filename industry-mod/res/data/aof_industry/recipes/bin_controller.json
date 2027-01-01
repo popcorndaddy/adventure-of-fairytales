@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " C ",
+  "IBI",
+  " H "
+ ],
+ "key": {
+  "C": {
+   "item": "minecraft:comparator"
+  },
+  "I": {
+   "tag": "forge:ingots/iron"
+  },
+  "B": {
+   "tag": "aof_industry:bins"
+  },
+  "H": {
+   "item": "minecraft:hopper"
+  }
+ },
+ "result": {
+  "item": "aof_industry:bin_controller"
+ }
+}

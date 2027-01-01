@@ -1,0 +1,23 @@
+{
+ "type": "aof_industry:tier_upgrade",
+ "category": "misc",
+ "pattern": [
+  "PSP",
+  "SCS",
+  "PSP"
+ ],
+ "key": {
+  "P": {
+   "tag": "forge:plates/cinderite"
+  },
+  "S": {
+   "tag": "forge:gems/voidstone"
+  },
+  "C": {
+   "item": "aof_industry:cinderite_hearth_smelter"
+  }
+ },
+ "result": {
+  "item": "aof_industry:void_hearth_smelter"
+ }
+}

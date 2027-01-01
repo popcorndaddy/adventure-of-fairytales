@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PPP",
+  "PCP",
+  "PPP"
+ ],
+ "key": {
+  "P": {
+   "item": "minecraft:spruce_planks"
+  },
+  "C": {
+   "tag": "forge:chests/wooden"
+  }
+ },
+ "result": {
+  "item": "aof_industry:spruce_bin_1"
+ }
+}

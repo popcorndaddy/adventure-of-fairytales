@@ -20,10 +20,12 @@ public final class CrusherBlockEntity extends OreMachineBlockEntity {
     /** Its iron side and back plates; the front is open and the top is the hopper. */
     @Override public boolean takesCrank(Direction face) { return face.getAxis().isHorizontal() && face != getBlockState().getValue(com.aof.industry.machine.MachineBlock.FACING); }
     @Override public boolean takesBelt(Direction face) { return takesCrank(face); }
+    private boolean byTag;
     @Override protected Job find(ItemStack ore) {
         if (level != null) for (PressingRecipe r : level.getRecipeManager().getAllRecipesFor(Registry.CRUSHING.get()))
-            if (r.matches(List.of(ore), ItemStack.EMPTY)) return new Job(r.result(), ItemStack.EMPTY, r.time());
-        return null;
+            if (r.matches(List.of(ore), ItemStack.EMPTY)) { byTag = false; return new Job(r.result(), ItemStack.EMPTY, r.time()); }
+        byTag = true; ItemStack dust = OreTags.crushed(ore);                                          // another mod's raw ore: its own dust
+        return dust.isEmpty() ? null : new Job(dust, ItemStack.EMPTY, 200);
     }
     /** Walkthrough, 23 Dec: a raw ore gives one Crushed Ore and a chance of a second (config crusherBonusChance). */
     @Override protected ItemStack[] finish(ItemStack ore) {
@@ -32,7 +34,7 @@ public final class CrusherBlockEntity extends OreMachineBlockEntity {
         return out;
     }
     private void bonus(ItemStack crushed) {
-        if (level != null && SiftingRecipe.find(level, crushed) != null && level.random.nextDouble() < com.aof.industry.ServerConfig.CRUSH_BONUS.get()) crushed.grow(1);
+        if (level != null && (SiftingRecipe.find(level, crushed) != null || byTag) && level.random.nextDouble() < com.aof.industry.ServerConfig.CRUSH_BONUS.get()) crushed.grow(1);
     }
     /** What one of the ore in the hopper would give (tests). */
     public ItemStack crushOnce() {

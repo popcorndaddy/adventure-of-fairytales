@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "forge:ingots/emberbrass"
+  }
+ ],
+ "result": {
+  "item": "aof_industry:emberbrass_nugget",
+  "count": 9
+ }
+}

@@ -1,0 +1,115 @@
+{
+ "multipart": [
+  {
+   "apply": {
+    "model": "aof_industry:block/cinderite_fluid_pipe_core"
+   }
+  },
+  {
+   "when": {
+    "north": "pipe|import"
+   },
+   "apply": {
+    "model": "aof_industry:block/cinderite_fluid_pipe_arm"
+   }
+  },
+  {
+   "when": {
+    "north": "output"
+   },
+   "apply": {
+    "model": "aof_industry:block/cinderite_fluid_pipe_output"
+   }
+  },
+  {
+   "when": {
+    "east": "pipe|import"
+   },
+   "apply": {
+    "model": "aof_industry:block/cinderite_fluid_pipe_arm",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "east": "output"
+   },
+   "apply": {
+    "model": "aof_industry:block/cinderite_fluid_pipe_output",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "south": "pipe|import"
+   },
+   "apply": {
+    "model": "aof_industry:block/cinderite_fluid_pipe_arm",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "south": "output"
+   },
+   "apply": {
+    "model": "aof_industry:block/cinderite_fluid_pipe_output",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "west": "pipe|import"
+   },
+   "apply": {
+    "model": "aof_industry:block/cinderite_fluid_pipe_arm",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "west": "output"
+   },
+   "apply": {
+    "model": "aof_industry:block/cinderite_fluid_pipe_output",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "up": "pipe|import"
+   },
+   "apply": {
+    "model": "aof_industry:block/cinderite_fluid_pipe_arm",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "up": "output"
+   },
+   "apply": {
+    "model": "aof_industry:block/cinderite_fluid_pipe_output",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "down": "pipe|import"
+   },
+   "apply": {
+    "model": "aof_industry:block/cinderite_fluid_pipe_arm",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "down": "output"
+   },
+   "apply": {
+    "model": "aof_industry:block/cinderite_fluid_pipe_output",
+    "x": 90
+   }
+  }
+ ]
+}

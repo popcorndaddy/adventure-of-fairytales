@@ -1,28 +1,26 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "PEP",
-    "PFP",
-    "BCB"
-  ],
-  "key": {
-    "P": {
-      "tag": "forge:plates/iron"
-    },
-    "E": {
-      "item": "aof_industry:ember_dust"
-    },
-    "F": {
-      "item": "minecraft:furnace"
-    },
-    "B": {
-      "item": "minecraft:bricks"
-    },
-    "C": {
-      "item": "minecraft:copper_block"
-    }
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " B ",
+  "IFI",
+  "BDB"
+ ],
+ "key": {
+  "B": {
+   "item": "minecraft:bricks"
   },
-  "result": {
-    "item": "aof_industry:ember_boiler"
+  "I": {
+   "tag": "forge:plates/iron"
+  },
+  "F": {
+   "item": "minecraft:furnace"
+  },
+  "D": {
+   "item": "aof_industry:ember_dust"
   }
+ },
+ "result": {
+  "item": "aof_industry:ember_boiler"
+ }
 }

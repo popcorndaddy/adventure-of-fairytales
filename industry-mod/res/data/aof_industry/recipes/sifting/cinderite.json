@@ -1,0 +1,12 @@
+{
+ "type": "aof_industry:sifting",
+ "ingredient": {
+  "tag": "aof_industry:crushed_ores/cinderite"
+ },
+ "result": {
+  "item": "aof_industry:sifted_cinderite"
+ },
+ "nuggets": {
+  "tag": "forge:nuggets/cinderite"
+ }
+}

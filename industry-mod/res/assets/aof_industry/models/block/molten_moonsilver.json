@@ -1,5 +1,1 @@
-{
-  "textures": {
-    "particle": "aof_industry:fluid/molten/moonsilver/still"
-  }
-}
+{"textures": {"particle": "aof_industry:fluid/molten/moonsilver/still"}}

@@ -1,6 +1,7 @@
 {
-  "replace": false,
-  "values": [
-    "#forge:dusts/ember"
-  ]
+ "replace": false,
+ "values": [
+  "#forge:dusts/ember",
+  "#forge:dusts/wood"
+ ]
 }

@@ -40,7 +40,7 @@ public final class MechanicalPressBlockEntity extends MachineBlockEntity {
     public static final TagKey<Item> SHAPES = ItemTags.create(new ResourceLocation("aof_industry", "shapes"));
     private static final int[] INPUT = {IN}, OUTPUT = {OUT};
     /** Parts per stroke for each tier. */
-    public static final int[] BATCH = {1, 3, 5, 7};
+    public static final int[] BATCH = {1, 3, 5, 7, 12, 16};
 
     private PressingRecipe current;
     private double progress;
@@ -56,6 +56,7 @@ public final class MechanicalPressBlockEntity extends MachineBlockEntity {
     public MechanicalPressBlockEntity(BlockPos pos, BlockState state) { super(Registry.MECHANICAL_PRESS_BE.get(), pos, state, SIZE); }
     @Override public boolean acceptsHeat() { return false; }
     /** The crank turns the screw, so it goes on top (owner, 20 Dec). A belt's pulley bolts to the solid back. */
+    @Override public boolean takesShaft(Direction face) { return face == Direction.UP || super.takesShaft(face); }
     @Override public boolean takesCrank(Direction face) { return face == Direction.UP; }
     @Override public boolean takesBelt(Direction face) { return face == getBlockState().getValue(MachineBlock.FACING).getOpposite(); }
 
@@ -166,7 +167,7 @@ public final class MechanicalPressBlockEntity extends MachineBlockEntity {
         syncToClients();
     }
 
-    private int batch() { return BATCH[getBlockState().getBlock() instanceof MachineBlock b ? Math.min(3, b.tier()) : 0]; }
+    private int batch() { return BATCH[getBlockState().getBlock() instanceof MachineBlock b ? Math.min(5, b.tier()) : 0]; }
     /** A stroke presses several at once on the better tiers, as long as there's metal for them. */
     @Override protected double unitsEach() {
         if (current == null) return 0;

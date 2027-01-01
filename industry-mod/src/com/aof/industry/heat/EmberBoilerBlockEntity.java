@@ -25,7 +25,7 @@ import java.util.Set;
  * Slot 0 = fuel, slot 1 = Efficiency upgrades.
  */
 public final class EmberBoilerBlockEntity extends MachineBlockEntity {
-    public static final int FUEL = 0, UPG = 1, SIZE = 2, MAX_PIPES = 16, MAX_MACHINES = 6;
+    public static final int FUEL = 0, UPG = 1, SIZE = 2;
 
     private final List<BlockPos> machines = new ArrayList<>();
     private Set<BlockPos> pipes = new HashSet<>(), hotPipes = new HashSet<>();
@@ -38,6 +38,19 @@ public final class EmberBoilerBlockEntity extends MachineBlockEntity {
 
     public EmberBoilerBlockEntity(BlockPos pos, BlockState state) { super(Registry.EMBER_BOILER_BE.get(), pos, state, SIZE); }
 
+    // ---- turning (owner, 29 Dec: the two fuel burners are one): a Flywheel on its back turns machines while the fire burns ----
+    private int spinTicks;
+    /** The piece burning now is a Blazing Charge: its heat reaches further. */
+    private boolean blazing;
+    @Override protected void saveAdditional(net.minecraft.nbt.CompoundTag t) { super.saveAdditional(t); if (blazing) t.putBoolean("Blazing", true); }
+    @Override public void load(net.minecraft.nbt.CompoundTag t) { super.load(t); blazing = t.getBoolean("Blazing"); }
+    public boolean takesFlywheel(Direction face) { return face == getBlockState().getValue(MachineBlock.FACING).getOpposite(); }
+    /** A Flywheel wants turning for {@code ticks} ticks. Returns whether there's fuel for it. */
+    public boolean spin(int ticks) {
+        if (burnLeft <= 0 && burnTime(items.get(FUEL)) <= 0 && !kindle()) return false;
+        spinTicks = Math.max(spinTicks, ticks); return true;
+    }
+    public boolean spinning() { return spinTicks > 0; }
     @Override public boolean acceptsHeat() { return false; }
     @Override public boolean acceptsRotation() { return false; }
     @Override protected int fuelSlot() { return FUEL; }
@@ -46,7 +59,7 @@ public final class EmberBoilerBlockEntity extends MachineBlockEntity {
     public int heatedCount() { return heating; }
     @Override protected int upgradeSlot(Upgrade u) { return u == Upgrade.EFFICIENCY ? UPG : -1; }
     @Override protected int[] outputSlots() { return new int[0]; }
-    @Override protected boolean hasWork() { return heating > 0; }
+    @Override protected boolean hasWork() { return heating > 0 || spinning(); }
     @Override protected void work(double amount) {}
     @Override protected boolean hasInputs() { return !machines.isEmpty(); }
 
@@ -57,7 +70,7 @@ public final class EmberBoilerBlockEntity extends MachineBlockEntity {
             double t = m.ticksEach(1);
             if (t > 0) { waiting = true; perTick += 1 / t; spent += Upgrade.fuelRate(m.upgrades(Upgrade.SPEED), m.upgrades(Upgrade.EFFICIENCY)) * cost; }
         }
-        var s = heating > 0 ? com.aof.industry.power.PowerReading.State.BURNING : waiting && fuelLeft() <= 0 ? com.aof.industry.power.PowerReading.State.EMPTY : com.aof.industry.power.PowerReading.State.IDLE;
+        var s = heating > 0 || spinning() ? com.aof.industry.power.PowerReading.State.BURNING : waiting && fuelLeft() <= 0 ? com.aof.industry.power.PowerReading.State.EMPTY : com.aof.industry.power.PowerReading.State.IDLE;
         return new com.aof.industry.power.PowerReading(fuelLeft(), fuelFull(), using * 20, perTick <= 0 ? 0 : spent / perTick, s);
     }
 
@@ -75,7 +88,7 @@ public final class EmberBoilerBlockEntity extends MachineBlockEntity {
                 return out;
             }
         };
-        HeatNet.Found f = HeatNet.find(worldPosition.asLong(), w, MAX_PIPES, MAX_MACHINES);
+        HeatNet.Found f = HeatNet.find(worldPosition.asLong(), w, blazing ? com.aof.industry.ServerConfig.HEAT_REACH_BLAZING.get() : com.aof.industry.ServerConfig.HEAT_REACH.get(), com.aof.industry.ServerConfig.FORGE_MACHINES.get());
         machines.clear();
         for (long m : f.machines()) machines.add(BlockPos.of(m));
         lastWork.keySet().retainAll(machines);
@@ -105,26 +118,28 @@ public final class EmberBoilerBlockEntity extends MachineBlockEntity {
         sigilTick();
         boolean wasLit = getBlockState().getValue(MachineBlock.LIT);
         heating = 0; using = 0;
-        if (!want.isEmpty()) {
-            if (burnLeft <= 0 && total > 0 && !kindle()) {           // a Kindling sigil runs the whole network on Resonance
+        boolean spin = spinTicks > 0; if (spin) spinTicks--;
+        if (!want.isEmpty() || spin) {
+            if (burnLeft <= 0 && (total > 0 || spin) && !kindle()) {           // a Kindling sigil runs the whole network on Resonance
                 ItemStack fuel = items.get(FUEL);
                 int t = burnTime(fuel);
                 if (t > 0) {
+                    blazing = fuel.is(Registry.BLAZING_CHARGE.get());
                     burnLeft = burnTotal = t;
                     if (fuel.hasCraftingRemainingItem() && fuel.getCount() == 1) items.set(FUEL, fuel.getCraftingRemainingItem());
                     else fuel.shrink(1);
                 }
             }
             if (burnLeft > 0) {
-                using = HeatNet.cost(demand) * Upgrade.fuelRate(0, upgrades(Upgrade.EFFICIENCY));
+                using = (HeatNet.cost(demand) + (spin ? 1 : 0)) * Upgrade.fuelRate(0, upgrades(Upgrade.EFFICIENCY));
                 burnLeft = Math.max(0, burnLeft - using);
                 for (MachineBlockEntity m : want) m.heat(3);
                 heating = want.size();
             }
         }
-        boolean lit = heating > 0;
+        boolean lit = using > 0 || heating > 0;
         if (lit != wasLit) level.setBlock(worldPosition, getBlockState().setValue(MachineBlock.LIT, lit), 3);
-        glowPipes(lit ? pipes : Set.of());
+        glowPipes(heating > 0 ? pipes : Set.of());
         setChanged();
     }
 

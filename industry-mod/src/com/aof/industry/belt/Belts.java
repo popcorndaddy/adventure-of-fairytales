@@ -13,6 +13,9 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 import com.aof.industry.wheel.WaterWheelBlockEntity;
+import com.aof.industry.turning.ShaftBlock;
+import com.aof.industry.turning.ShaftBlockEntity;
+import com.aof.industry.turning.TurnNode;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -28,7 +31,7 @@ public final class Belts {
     public static final double STEP = 5 / 16.0, RADIUS = 3 / 16.0;
     /** A post's first pulley is this high; belts going a different way get their own fork above it. */
     public static final double FORK = 14 / 16.0, TIER = 1;
-    public static final int POST_LINKS = 4, MAX_NODES = 32;
+    public static final int POST_LINKS = 4, MAX_NODES = 256;
 
     /** One end of a belt: the block, and the face of it that was clicked. */
     public record End(BlockPos pos, Direction face) {}
@@ -43,7 +46,7 @@ public final class Belts {
     public static boolean canTie(BlockGetter l, BlockPos p) { return node(l, p) || machine(l, p); }
 
     private static Vec3 middle(BlockGetter l, End e) {
-        if (l.getBlockEntity(e.pos) instanceof WaterWheelBlockEntity) return Vec3.atCenterOf(e.pos);
+        if (l.getBlockEntity(e.pos) instanceof WaterWheelBlockEntity || l.getBlockEntity(e.pos) instanceof TurnNode) return Vec3.atCenterOf(e.pos);
         if (node(l, e.pos)) return new Vec3(e.pos.getX() + 0.5, e.pos.getY() + FORK, e.pos.getZ() + 0.5);
         return Vec3.atCenterOf(e.pos).relative(e.face, REACH);
     }
@@ -60,11 +63,18 @@ public final class Belts {
             Direction f = t.front();
             return towards.dot(Vec3.atLowerCornerOf(f.getNormal())) >= 0 ? f : f.getOpposite();
         }
+        if (l.getBlockEntity(e.pos) instanceof ShaftBlockEntity s && s.kind() != ShaftBlock.Kind.SHAFT) {      // off the end of a Gearbox or Flywheel that's free
+            Vec3 x = axle(towards); Direction.Axis a = s.axis() != null ? s.axis() : Math.abs(x.x) > Math.abs(x.z) ? Direction.Axis.X : Direction.Axis.Z;
+            if (a == Direction.Axis.Y) a = Direction.Axis.X;
+            Direction d = Direction.fromAxisAndDirection(a, Direction.AxisDirection.POSITIVE);
+            return l.getBlockState(e.pos.relative(d)).isAir() ? d : d.getOpposite();
+        }
         return node(l, e.pos) ? null : e.face;
     }
     /** Several belts on one wheel or post sit side by side instead of inside each other. */
     private static Vec3 shift(BlockGetter l, End e, Direction arm, Vec3 axle, End other) {
         if (!(l.getBlockEntity(e.pos) instanceof BeltNode n)) return Vec3.ZERO;
+        if (arm == null && n instanceof TurnNode) return Vec3.ZERO;                          // round the shaft itself
         if (other == null && arm == null) return Vec3.ZERO;                                  // still being pulled out: on the post's own fork
         int i = other == null ? -1 : n.indexOf(other.pos); if (i < 0) i = n.links().size();
         if (arm != null) return Vec3.atLowerCornerOf(arm.getNormal()).scale(REACH + i * STEP);
@@ -122,6 +132,11 @@ public final class Belts {
         for (End e : new End[]{a, b}) if (level.getBlockEntity(e.pos) instanceof BeltPostBlockEntity p && p.links().size() >= POST_LINKS) return "post_full";
         Net x = na ? net(level, a.pos) : null, y = nb ? net(level, b.pos) : null;
         if (x != null && y != null && x.nodes.contains(b.pos)) return "loop";
+        for (End[] e : new End[][]{{a, b}, {b, a}}) if (level.getBlockEntity(e[0].pos) instanceof TurnNode t) {
+            if (!t.links().isEmpty() && !(t instanceof ShaftBlockEntity g && g.kind() == ShaftBlock.Kind.GEARBOX)) return "shaft_full";
+            Vec3 ax = axle(middle(level, e[1]).subtract(middle(level, e[0])));
+            if (t.axis() == Direction.Axis.Y || t.axis() != null && Math.abs(t.axis() == Direction.Axis.X ? ax.x : ax.z) < 0.9) return "shaft_way";
+        }
         for (End[] e : new End[][]{{a, b}, {b, a}}) if (endTaken(level, e[0], e[1])) return "wheel_end";
         int wheels = (x == null ? 0 : x.wheels) + (y == null ? 0 : y.wheels), machines = (x == null ? 1 : x.machines.size()) + (y == null ? 1 : y.machines.size());
         if (wheels > 1) return "two_wheels";
@@ -173,15 +188,32 @@ public final class Belts {
         return null;
     }
 
-    /** Everything joined by belts to the wheel or post at {@code start}. */
+    /** Whether a shaft can run into this side of a turning part. */
+    private static boolean joins(BeltNode n, Direction d) {
+        return n instanceof TurnNode t ? t.connects(d) : n instanceof WaterWheelBlockEntity w && d.getAxis() == w.front().getAxis();
+    }
+    /** Everything joined by belts and shafts to the wheel or post at {@code start}. */
     public static final class Net { public final Set<BlockPos> nodes = new LinkedHashSet<>(); public final Set<End> machines = new LinkedHashSet<>(); public int wheels; }
     public static Net net(Level level, BlockPos start) {
         Net n = new Net(); ArrayDeque<BlockPos> q = new ArrayDeque<>(); Set<BlockPos> seen = new HashSet<>();
+        java.util.Map<BlockPos, Double> used = new java.util.HashMap<>();             // how much of a line's length is used up (1 = all of it)
         q.add(start); seen.add(start);
         while (!q.isEmpty() && n.nodes.size() < MAX_NODES) {
             BlockPos p = q.poll();
             if (!level.isLoaded(p) || !(level.getBlockEntity(p) instanceof BeltNode b)) continue;
+            double run = used.getOrDefault(p, 0.0);
+            if (b instanceof ShaftBlockEntity s && s.kind() == ShaftBlock.Kind.SHAFT && !p.equals(start)) run += 1.0 / (level.getBlockState(p).is(com.aof.industry.Registry.IRON_SHAFT.get()) ? ServerConfig.SHAFT_IRON.get() : ServerConfig.SHAFT_WOOD.get());
+            if (run > 1.0001) continue;                                                   // too long a line: this shaft stays still
             n.nodes.add(p); if (b instanceof WaterWheelBlockEntity) n.wheels++;
+            // shafts, gearboxes and wheels that meet end to end turn together; a machine joins where its bearing is
+            for (Direction d : Direction.values()) {
+                if (!joins(b, d)) continue;
+                BlockPos at = p.relative(d);
+                if (!level.isLoaded(at)) continue;
+                BlockEntity be = level.getBlockEntity(at);
+                if (be instanceof BeltNode o && joins(o, d.getOpposite())) { if (seen.add(at)) { used.put(at, run); q.add(at); } }
+                else if (b instanceof TurnNode && be instanceof MachineBlockEntity m && m.takesShaft(d.getOpposite())) n.machines.add(new End(at, d.getOpposite()));
+            }
             for (BeltNode.Link l : b.links()) if (l.face() != null) n.machines.add(new End(l.pos(), l.face())); else if (seen.add(l.pos())) q.add(l.pos());
         }
         return n;

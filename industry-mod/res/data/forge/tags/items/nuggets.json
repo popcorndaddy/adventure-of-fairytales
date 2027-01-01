@@ -1,6 +1,10 @@
 {
-  "replace": false,
-  "values": [
-    "#forge:nuggets/moonsilver"
-  ]
+ "replace": false,
+ "values": [
+  "#forge:nuggets/moonsilver",
+  "#forge:nuggets/emberbrass",
+  "#forge:nuggets/steel",
+  "#forge:nuggets/runesteel",
+  "#forge:nuggets/cinderite"
+ ]
 }

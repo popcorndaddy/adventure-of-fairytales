@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "RRR",
+  "RRR",
+  "RRR"
+ ],
+ "key": {
+  "R": {
+   "item": "aof_industry:raw_cinderite"
+  }
+ },
+ "result": {
+  "item": "aof_industry:raw_cinderite_block"
+ }
+}

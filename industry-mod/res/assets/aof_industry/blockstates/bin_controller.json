@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "aof_industry:block/bin_controller"
+  },
+  "facing=east": {
+   "model": "aof_industry:block/bin_controller",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "aof_industry:block/bin_controller",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "aof_industry:block/bin_controller",
+   "y": 270
+  }
+ }
+}

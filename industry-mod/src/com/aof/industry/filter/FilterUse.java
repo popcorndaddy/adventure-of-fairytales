@@ -19,7 +19,7 @@ public final class FilterUse {
     public static Done click(ItemFilter f, Player p, ItemStack held) {
         if (!held.isEmpty() && !held.is(Registry.ITEM_FILTER.get())) {
             if (f.has(held.getItem())) {                         // the same item again: its family, or only itself
-                if (com.aof.industry.sorting.Families.of(held.getItem()) == null) { p.displayClientMessage(Component.translatable("message.aof_industry.filter.already"), true); return Done.NOTHING; }
+                if (com.aof.industry.filter.Families.of(held.getItem()) == null) { p.displayClientMessage(Component.translatable("message.aof_industry.filter.already"), true); return Done.NOTHING; }
                 f.toggle(held.getItem());
                 p.displayClientMessage(Component.translatable("message.aof_industry.filter.takes", f.describe(held.getItem())), true);
                 return Done.SWITCHED;

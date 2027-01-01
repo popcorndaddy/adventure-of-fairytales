@@ -16,7 +16,6 @@ import snownee.jade.api.config.IPluginConfig;
 public final class JadePlugin implements IWailaPlugin {
     @Override public void register(snownee.jade.api.IWailaCommonRegistration r) {
         r.registerBlockDataProvider(Power.INSTANCE, com.aof.industry.machine.MachineBlockEntity.class);
-        r.registerBlockDataProvider(Power.INSTANCE, com.aof.industry.engine.EmberEngineBlockEntity.class);
         r.registerBlockDataProvider(Tanks.INSTANCE, com.aof.industry.tank.TankBlockEntity.class);
         r.registerBlockDataProvider(Quarry.INSTANCE, com.aof.industry.quarry.QuarryControllerBlockEntity.class);
         r.registerBlockDataProvider(CoreFill.INSTANCE, com.aof.industry.runecore.CorePylonBlockEntity.class);
@@ -26,7 +25,6 @@ public final class JadePlugin implements IWailaPlugin {
         r.registerEntityComponent(ChestFilters.INSTANCE, com.aof.industry.filter.ChestFilter.class);
         r.registerBlockComponent(Filters.INSTANCE, com.aof.industry.pipe.ItemPipeBlock.class);
         r.registerBlockComponent(Power.INSTANCE, com.aof.industry.machine.MachineBlock.class);
-        r.registerBlockComponent(Power.INSTANCE, com.aof.industry.engine.EmberEngineBlock.class);
         r.registerBlockComponent(Tanks.INSTANCE, com.aof.industry.tank.TankBlock.class);
         r.registerBlockComponent(Quarry.INSTANCE, com.aof.industry.quarry.QuarryControllerBlock.class);
         r.registerBlockComponent(CoreFill.INSTANCE, com.aof.industry.runecore.CorePylonBlock.class);

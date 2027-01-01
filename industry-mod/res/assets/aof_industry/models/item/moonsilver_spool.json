@@ -1,6 +1,1 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "aof_industry:item/moonsilver_spool"
-  }
-}
+{"parent": "minecraft:item/generated", "textures": {"layer0": "aof_industry:item/moonsilver_spool"}}

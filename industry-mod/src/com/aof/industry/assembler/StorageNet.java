@@ -31,14 +31,13 @@ import java.util.function.Predicate;
 
 /**
  * The storage an Assembler can reach, found the way Sophisticated Storage's controller does it (owner, 20 Dec): storage touching
- * the Assembler joins, and the connection spreads block to block through touching storage and Storage Bridges, within
+ * the Assembler joins, and the connection spreads block to block through touching storage and Item Pipes, within
  * {@link ServerConfig#ASSEMBLER_RANGE} blocks of it. What counts as storage is the block tag {@code aof_industry:assembler_storage}
  * (chests, barrels, shulker boxes, our crates, other mods' storage), so pack makers can add or take away blocks; machines are
  * never read as storage. Machines the Assembler knows ({@link MachineKinds}) join by themselves within 24 blocks (walkthrough, 23 Dec).
  */
 public final class StorageNet {
     public static final TagKey<Block> STORAGE = TagKey.create(Registries.BLOCK, new ResourceLocation(Industry.MODID, "assembler_storage"));
-    public static final TagKey<Block> BRIDGE = TagKey.create(Registries.BLOCK, new ResourceLocation(Industry.MODID, "assembler_bridge"));
     /** Most storage blocks one Assembler reads, so a huge warehouse can't stall the server. */
     public static final int MOST = 512;
 
@@ -73,7 +72,7 @@ public final class StorageNet {
                 BlockPos n = p.relative(d).immutable();
                 if (!seen.add(n) || !near(n, controller, range) || !level.isLoaded(n)) continue;
                 BlockState s = level.getBlockState(n);
-                if (s.is(BRIDGE)) { queue.add(n); continue; }
+                if (s.getBlock() instanceof com.aof.industry.pipe.ItemPipeBlock) { piped(level, n, seen, had, blocks, stores, machines); continue; }
                 if (!s.is(STORAGE)) {
                     MachineKinds.Kind k = MachineKinds.of(level, n, s);
                     if (k != null && machines.size() < 64) machines.add(new MachineBook.Machine(n, k));
@@ -118,6 +117,27 @@ public final class StorageNet {
             }
         found.sort(java.util.Comparator.comparingDouble(m -> m.pos().distSqr(at)));
         for (var m : found) { if (machines.size() >= 128) break; machines.add(m); }
+    }
+    /** A run of Item Pipes is a storage network (owner, 29 Dec): every container one of its ends is on joins, however far. */
+    public static void piped(Level level, BlockPos pipe, Set<BlockPos> seen, Set<IItemHandler> had, List<BlockPos> blocks, List<IItemHandler> stores, List<MachineBook.Machine> machines) {
+        ArrayDeque<BlockPos> q = new ArrayDeque<>(); q.add(pipe); int walked = 0;
+        while (!q.isEmpty() && walked++ < ServerConfig.PIPE_LENGTH.get() && stores.size() < MOST) {
+            BlockPos p = q.poll(); BlockState s = level.getBlockState(p);
+            if (!(s.getBlock() instanceof com.aof.industry.pipe.ItemPipeBlock)) continue;
+            for (Direction d : Direction.values()) {
+                var link = com.aof.industry.pipe.ItemPipeBlock.link(s, d); BlockPos n = p.relative(d).immutable();
+                if (link == com.aof.industry.pipe.Link.NONE || !level.isLoaded(n) || !seen.add(n)) continue;
+                if (link == com.aof.industry.pipe.Link.PIPE) { q.add(n); continue; }
+                BlockState at = level.getBlockState(n); BlockEntity be = level.getBlockEntity(n);
+                if (!at.is(STORAGE)) {
+                    MachineKinds.Kind k = MachineKinds.of(level, n, at);
+                    if (k != null) { if (machines != null && machines.size() < 64) machines.add(new MachineBook.Machine(n, k)); continue; }
+                    if (be instanceof com.aof.industry.machine.MachineBlockEntity || be instanceof net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity || be instanceof com.aof.industry.conveyor.ConveyorBlockEntity) continue;
+                }
+                IItemHandler h = handler(level, n, at);
+                if (h != null && had.add(h)) { blocks.add(n); stores.add(h); }
+            }
+        }
     }
     private static boolean near(BlockPos a, BlockPos b, int r) {
         return Math.abs(a.getX() - b.getX()) <= r && Math.abs(a.getY() - b.getY()) <= r && Math.abs(a.getZ() - b.getZ()) <= r;

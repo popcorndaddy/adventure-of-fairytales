@@ -20,7 +20,6 @@ import net.minecraftforge.client.model.data.ModelData;
 /** Moving parts: the smelter's gear is a separate model drawn here, smoothly between ticks. */
 public final class MachineRenderers {
     private MachineRenderers() {}
-    public static final ResourceLocation SMELTER_GEAR = new ResourceLocation("aof_industry", "block/hearth_smelter_gear");
 
     static float yRot(Direction f) { return switch (f) { case EAST -> 90; case SOUTH -> 180; case WEST -> 270; default -> 0; }; }
 
@@ -51,17 +50,4 @@ public final class MachineRenderers {
         pose.translate(-1, -cy / 16, -cz / 16);
     }
 
-    public static final class Smelter implements BlockEntityRenderer<HearthSmelterBlockEntity> {
-        public Smelter(BlockEntityRendererProvider.Context ctx) {}
-
-        @Override
-        public void render(HearthSmelterBlockEntity be, float pt, PoseStack pose, MultiBufferSource buf, int light, int overlay) {
-            BlockState state = be.getBlockState();
-            pose.pushPose();
-            face(pose, state);
-            spin(pose, 7, 8, (float) be.motion.flywheel.angle(pt));
-            model(pose, buf, SMELTER_GEAR, state, light, overlay);
-            pose.popPose();
-        }
-    }
 }

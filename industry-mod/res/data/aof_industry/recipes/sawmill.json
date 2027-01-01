@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " S ",
+  "PGP",
+  "P P"
+ ],
+ "key": {
+  "S": {
+   "item": "minecraft:stonecutter"
+  },
+  "P": {
+   "tag": "minecraft:planks"
+  },
+  "G": {
+   "tag": "forge:gears/emberbrass"
+  }
+ },
+ "result": {
+  "item": "aof_industry:sawmill"
+ }
+}

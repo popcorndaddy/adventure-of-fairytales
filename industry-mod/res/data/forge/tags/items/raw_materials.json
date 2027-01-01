@@ -1,7 +1,8 @@
 {
-  "replace": false,
-  "values": [
-    "#forge:raw_materials/emberstone",
-    "#forge:raw_materials/moonsilver"
-  ]
+ "replace": false,
+ "values": [
+  "#forge:raw_materials/emberstone",
+  "#forge:raw_materials/moonsilver",
+  "#forge:raw_materials/cinderite"
+ ]
 }

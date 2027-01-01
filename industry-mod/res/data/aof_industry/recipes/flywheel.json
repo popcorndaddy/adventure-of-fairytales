@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " I ",
+  "IGI",
+  " I "
+ ],
+ "key": {
+  "I": {
+   "tag": "forge:ingots/iron"
+  },
+  "G": {
+   "tag": "forge:gears/steel"
+  }
+ },
+ "result": {
+  "item": "aof_industry:flywheel"
+ }
+}

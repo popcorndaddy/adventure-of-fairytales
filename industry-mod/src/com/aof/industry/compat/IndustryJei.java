@@ -86,8 +86,6 @@ public final class IndustryJei implements IModPlugin {
         info(r, Registry.CONVEYOR.get(), "jei.aof_industry.info.conveyor");
         info(r, Registry.ITEM_FILTER.get(), "jei.aof_industry.info.item_filter");
         info(r, Registry.ASSEMBLER.get(), "jei.aof_industry.info.assembler");
-        info(r, Registry.STORAGE_BRIDGE.get(), "jei.aof_industry.info.storage_bridge");
-        info(r, Registry.SORTING_STATION.get(), "jei.aof_industry.info.sorting_station");
         info(r, Registry.RECLAIMER.get(), "jei.aof_industry.info.reclaimer");
         info(r, Registry.MIXING_VAT.get(), "jei.aof_industry.info.mixing_vat");
         info(r, Registry.ITEM_PIPE.get(), "jei.aof_industry.info.item_pipe");
@@ -106,7 +104,6 @@ public final class IndustryJei implements IModPlugin {
         info(r, Registry.EMBER_CHARGE.get(), "jei.aof_industry.info.ember_charge");
         for (ItemLike s : new ItemLike[]{Registry.GEAR_SHAPE.get(), Registry.WIRE_SHAPE.get()}) info(r, s, "jei.aof_industry.info.shapes");
         info(r, Registry.MOONSILVER_WIRE.get(), "jei.aof_industry.info.wire");
-        info(r, Registry.EMBER_ENGINE.get(), "jei.aof_industry.info.ember_engine");
         info(r, Registry.UPGRADE_FRAME.get(), "jei.aof_industry.info.upgrade_frame");
         info(r, Registry.EFFICIENCY_UPGRADE.get(), "jei.aof_industry.info.efficiency");
         info(r, Registry.PICKAXE_UPGRADE.get(), "jei.aof_industry.info.pickaxe_upgrade");
@@ -163,10 +160,10 @@ public final class IndustryJei implements IModPlugin {
     private static void info(IRecipeRegistration r, ItemLike it, String key) { r.addIngredientInfo(it, Component.translatable(key)); }
 
     static ItemLike[] smelters() {
-        return new ItemLike[]{Registry.HEARTH_SMELTER.get(), Registry.IRON_HEARTH_SMELTER.get(), Registry.EMBERBRASS_HEARTH_SMELTER.get(), Registry.MOONSILVER_HEARTH_SMELTER.get()};
+        return new ItemLike[]{Registry.HEARTH_SMELTER.get(), Registry.IRON_HEARTH_SMELTER.get(), Registry.EMBERBRASS_HEARTH_SMELTER.get(), Registry.MOONSILVER_HEARTH_SMELTER.get(), Registry.CINDERITE_HEARTH_SMELTER.get(), Registry.VOID_HEARTH_SMELTER.get()};
     }
     static ItemLike[] presses() {
-        return new ItemLike[]{Registry.MECHANICAL_PRESS.get(), Registry.IRON_MECHANICAL_PRESS.get(), Registry.EMBERBRASS_MECHANICAL_PRESS.get(), Registry.MOONSILVER_MECHANICAL_PRESS.get()};
+        return new ItemLike[]{Registry.MECHANICAL_PRESS.get(), Registry.IRON_MECHANICAL_PRESS.get(), Registry.EMBERBRASS_MECHANICAL_PRESS.get(), Registry.MOONSILVER_MECHANICAL_PRESS.get(), Registry.CINDERITE_MECHANICAL_PRESS.get(), Registry.VOID_MECHANICAL_PRESS.get()};
     }
 
     /** The Assembler: JEI's transfer button picks the recipe, items dragged from JEI fill its ghost grid, its arrow opens the

@@ -281,14 +281,6 @@ public class RotationTests {
     }
     private static int crushed(com.aof.industry.ore.CrusherBlockEntity c) { int n = c.countItem(Registry.CRUSHED_IRON.get()); for (var e : c.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(c.getBlockPos()).inflate(3))) if (e.getItem().is(Registry.CRUSHED_IRON.get())) n += e.getItem().getCount(); return n; }      // in it, or popped out
 
-    @InGame(ticks = 300)
-    public static void fuelWinsBecauseItIsFaster(GameTestHelper h) {
-        // the Crusher has no fuel slot now (walkthrough, 23 Dec): a generator's heat is the faster way, so it wins over turning
-        var c = crusher(h, 4); OreTests.generator(h, PRESS.west());
-        for (int t = 1; t < 120; t++) h.runAfterDelay(t, () -> c.turn(Direction.UP, 10));
-        h.runAfterDelay(110, () -> { is(c.isHeated(), "the generator's heat should run it"); is(crushed(c) >= 1 && crushed(c) <= 2, "heated speed expected (one ore, maybe a second crushed ore), got " + crushed(c)); h.succeed(); });
-    }
-
     @InGame(ticks = 100)
     public static void handCrankStrokes(GameTestHelper h) {
         var p = press(h, 4);
@@ -303,27 +295,23 @@ public class RotationTests {
     }
     private static double burnLeft(EmberBoilerBlockEntity b) { return b.saveWithoutMetadata().getDouble("BurnLeft"); }
 
-    @InGame(ticks = 500)
+    @InGame(ticks = 320)
     public static void boilerHeatsThroughAPipeThenGoesOut(GameTestHelper h) {
-        var c = crusher(h, 1); var b = boiler(h, PRESS.east(2));
+        h.setBlock(PRESS, Registry.HEARTH_SMELTER.get()); var c = (com.aof.industry.machine.HearthSmelterBlockEntity) h.getBlockEntity(PRESS); c.setItem(0, new ItemStack(Items.RAW_IRON)); var b = boiler(h, PRESS.east(2));
         h.setBlock(PRESS.east(), Registry.HEAT_PIPE.get());
         b.setItem(EmberBoilerBlockEntity.FUEL, new ItemStack(Items.COAL, 2));
-        h.runAfterDelay(60, () -> is(c.isHeated(), "the crusher should be heated"));
-        h.runAfterDelay(130, () -> is(crushed(c) >= 1 && crushed(c) <= 2, "expected 1 ore crushed at full speed (35% give a second crushed ore), got " + crushed(c)));
-        h.runAfterDelay(220, () -> {
-            is(!b.getBlockState().getValue(MachineBlock.LIT), "the boiler is still lit with nothing to do");
-            is(!c.getBlockState().getValue(MachineBlock.LIT), "the crusher is still lit with nothing to do");
-            double used = 1600 - burnLeft(b);
-            is(used > 82 && used < 98, "one ore should cost about 90 (100 less 10%), used " + used);
-            is(b.getItem(EmberBoilerBlockEntity.FUEL).getCount() == 1, "only one coal should be lit");
-            h.succeed();
+        h.runAfterDelay(60, () -> is(c.isHeated() && !c.isBurning(), "the smelter should be heated"));
+        h.runAfterDelay(290, () -> {
+            is(c.getItem(com.aof.industry.machine.HearthSmelterBlockEntity.OUT).getCount() == 1, "one ingot"); is(!b.getBlockState().getValue(MachineBlock.LIT), "the forge is still lit with nothing to do");
+            double used = 1600 - burnLeft(b); is(used > 150 && used < 185, "one ingot should cost about 164 (182 less 10%), used " + used);
+            is(b.getItem(EmberBoilerBlockEntity.FUEL).getCount() == 1, "only one coal should be lit"); h.succeed();
         });
     }
 
     @InGame(ticks = 100)
     public static void everyRecipeLoaded(GameTestHelper h) {
         var m = h.getLevel().getRecipeManager();
-        for (String id : new String[]{"water_wheel", "drive_belt", "belt_post", "item_pipe", "alloy_crucible", "crusher", "sifting_table", "sifter", "hand_crank", "ember_boiler", "brass_heat_pipe", "ember_engine", "gear_shape", "wire_shape", "mechanical_press", "moonsilver_spool", "speed_upgrade"})
+        for (String id : new String[]{"water_wheel", "drive_belt", "belt_post", "item_pipe", "alloy_crucible", "crusher", "sifting_table", "sifter", "hand_crank", "ember_boiler", "brass_heat_pipe", "flywheel", "gearbox", "iron_shaft", "wooden_shaft", "gear_shape", "wire_shape", "mechanical_press", "moonsilver_spool", "speed_upgrade"})
             is(m.byKey(new net.minecraft.resources.ResourceLocation("aof_industry", id)).isPresent(), "recipe missing: " + id);
         is(!Block.getDrops(Registry.WATER_WHEEL.get().defaultBlockState(), h.getLevel(), h.absolutePos(PRESS), null).isEmpty(), "the Water Wheel drops nothing");
         h.succeed();

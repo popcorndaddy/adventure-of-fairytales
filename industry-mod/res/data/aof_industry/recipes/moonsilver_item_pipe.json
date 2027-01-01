@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PPP",
+  "PMP",
+  "PPP"
+ ],
+ "key": {
+  "P": {
+   "item": "aof_industry:emberbrass_item_pipe"
+  },
+  "M": {
+   "tag": "forge:ingots/moonsilver"
+  }
+ },
+ "result": {
+  "item": "aof_industry:moonsilver_item_pipe",
+  "count": 8
+ }
+}

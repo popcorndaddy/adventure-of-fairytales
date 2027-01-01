@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PPP",
+  "PMP",
+  "PPP"
+ ],
+ "key": {
+  "P": {
+   "item": "aof_industry:cinderite_item_pipe"
+  },
+  "M": {
+   "tag": "forge:gems/voidstone"
+  }
+ },
+ "result": {
+  "item": "aof_industry:voidstone_item_pipe",
+  "count": 8
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "III",
+  "III",
+  "III"
+ ],
+ "key": {
+  "I": {
+   "tag": "forge:ingots/cinderite"
+  }
+ },
+ "result": {
+  "item": "aof_industry:cinderite_block"
+ }
+}

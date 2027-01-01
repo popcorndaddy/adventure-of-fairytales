@@ -31,14 +31,17 @@ final class BeltRenderer {
             FORK_BAR = new ResourceLocation("aof_industry", "block/belt_fork_bar"),
             FORK_ARM = new ResourceLocation("aof_industry", "block/belt_fork_arm"), FORK_ARM_TALL = new ResourceLocation("aof_industry", "block/belt_fork_arm_tall");
     private static final RenderType LEATHER = RenderType.entityCutoutNoCull(new ResourceLocation("aof_industry", "textures/entity/drive_belt.png"));
-    private static final double R = Belts.RADIUS, HALF = 1 / 16.0, THICK = 0.25 / 16, GEAR = 3;
+    private static final double R = Belts.RADIUS, HALF = 1 / 16.0, THICK = 0.25 / 16; static final double GEAR = 3;
 
     /** Draws the belts {@code node} looks after. {@code wheel} turns them; null when nothing does. */
     static void render(BeltNode node, com.aof.industry.wheel.WaterWheelBlockEntity wheel, float pt, PoseStack ps, MultiBufferSource buf, int overlay) {
+        double angle = wheel == null ? 0 : wheel.prevAngle + (wheel.angle - wheel.prevAngle) * pt, speed = wheel == null ? 0 : wheel.speed;
+        render(node, wheel == null ? new Vec3(0, 0, 1) : Vec3.atLowerCornerOf(wheel.front().getNormal()), angle, speed, pt, ps, buf, overlay);
+    }
+    /** The same for anything else that turns them: {@code facing} is the end of its axle that {@code angle} is seen from. */
+    static void render(BeltNode node, Vec3 facing, double angle, double speed, float pt, PoseStack ps, MultiBufferSource buf, int overlay) {
         Level level = node.getLevel(); BlockPos o = node.getBlockPos(); double time = level.getGameTime() + pt;
         BeltPick.seen(node);
-        double angle = wheel == null ? 0 : wheel.prevAngle + (wheel.angle - wheel.prevAngle) * pt, speed = wheel == null ? 0 : wheel.speed;
-        Vec3 facing = wheel == null ? new Vec3(0, 0, 1) : Vec3.atLowerCornerOf(wheel.front().getNormal());
         for (BeltNode.Link l : node.links())
             if (l.mine()) draw(level, o, Belts.path(level, new Belts.End(o, Direction.UP), new Belts.End(l.pos(), l.face() == null ? Direction.UP : l.face())),
                     facing, angle, speed, time, node.getBlockState(), ps, buf, overlay, 0xFFFFFF);
@@ -62,7 +65,9 @@ final class BeltRenderer {
             if (be.getLevel() == null) return;
             com.aof.industry.wheel.WaterWheelBlockEntity w = be.wheel() != null && be.getLevel().getBlockEntity(be.wheel()) instanceof com.aof.industry.wheel.WaterWheelBlockEntity x ? x : null;
             if (be.getBlockState().getValue(com.aof.industry.belt.BeltPostBlock.HEAD)) forks(be, ps, buf, light, overlay);
-            BeltRenderer.render(be, w, pt, ps, buf, overlay);
+            if (be.wheel() != null && be.getLevel().getBlockEntity(be.wheel()) instanceof com.aof.industry.turning.TurnNode t)
+                BeltRenderer.render(be, ShaftRenderer.axle(t.axis()), t.angle(pt) / GEAR, t.speed(pt), pt, ps, buf, overlay);
+            else BeltRenderer.render(be, w, pt, ps, buf, overlay);
         }
         @Override public boolean shouldRenderOffScreen(BeltPostBlockEntity be) { return !be.links().isEmpty(); }
         @Override public int getViewDistance() { return 96; }

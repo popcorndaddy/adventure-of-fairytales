@@ -62,8 +62,8 @@ public class DriveBeltItem extends Item {
         if (p == null || p.isShiftKeyDown()) return InteractionResult.PASS;
         if (!Belts.canTie(level, pos)) {                          // owner, 20 Dec: a machine's screen opened instead
             var be = level.getBlockEntity(pos);
-            if (!(be instanceof MachineBlockEntity) && !(be instanceof com.aof.industry.engine.EmberEngineBlockEntity)) return InteractionResult.PASS;
-            if (!level.isClientSide) p.displayClientMessage(message(be instanceof com.aof.industry.engine.EmberEngineBlockEntity ? "engine" : "not_turned"), true);
+            if (!(be instanceof MachineBlockEntity)) return InteractionResult.PASS;
+            if (!level.isClientSide) p.displayClientMessage(message("not_turned"), true);
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
         if (level.isClientSide) return InteractionResult.SUCCESS;

@@ -25,6 +25,7 @@ public final class Industry {
         net.minecraftforge.fml.ModLoadingContext.get().registerConfig(net.minecraftforge.fml.config.ModConfig.Type.CLIENT,
                 com.aof.industry.client.ClientConfig.SPEC);
         MinecraftForge.EVENT_BUS.addListener(com.aof.industry.ore.SiftingTableBlock::brushing);
+        MinecraftForge.EVENT_BUS.addListener(com.aof.industry.bin.BinBlock::leftClick);
         MinecraftForge.EVENT_BUS.addListener(DebugCommand::register);
         MinecraftForge.EVENT_BUS.addListener(com.aof.industry.filter.ChestFilter::clip);
         MinecraftForge.EVENT_BUS.addListener(com.aof.industry.resonance.Spectacles::tick);
@@ -36,7 +37,7 @@ public final class Industry {
             if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT)
                 bus.addListener((net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent e) -> com.aof.industry.compat.CuriosClient.init());
         }
-        MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.AddReloadListenerEvent e) -> { e.addListener(new com.aof.industry.assembler.MachineKinds()); e.addListener(new com.aof.industry.sorting.Families()); });
+        MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.AddReloadListenerEvent e) -> { e.addListener(new com.aof.industry.assembler.MachineKinds()); e.addListener(new com.aof.industry.filter.Families()); });
         MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent e) -> {
             if (e.getEntity() instanceof net.minecraft.server.level.ServerPlayer p) com.aof.industry.assembler.AssemblerSync.send(p); });
         MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.OnDatapackSyncEvent e) -> {

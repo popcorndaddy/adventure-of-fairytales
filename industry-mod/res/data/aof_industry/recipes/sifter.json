@@ -1,29 +1,29 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "misc",
-  "pattern": [
-    "PTP",
-    "PGP",
-    "BFB"
-  ],
-  "key": {
-    "P": {
-      "tag": "forge:plates/iron"
-    },
-    "T": {
-      "item": "aof_industry:sifting_table"
-    },
-    "G": {
-      "tag": "forge:gears/steel"
-    },
-    "B": {
-      "item": "minecraft:bricks"
-    },
-    "F": {
-      "item": "minecraft:iron_block"
-    }
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PTP",
+  "PGP",
+  "BFB"
+ ],
+ "key": {
+  "P": {
+   "tag": "forge:plates/iron"
   },
-  "result": {
-    "item": "aof_industry:sifter"
+  "T": {
+   "item": "aof_industry:sifting_table"
+  },
+  "G": {
+   "tag": "forge:gears/steel"
+  },
+  "B": {
+   "item": "minecraft:stone_bricks"
+  },
+  "F": {
+   "item": "minecraft:iron_block"
   }
+ },
+ "result": {
+  "item": "aof_industry:sifter"
+ }
 }

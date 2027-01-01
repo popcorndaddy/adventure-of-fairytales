@@ -58,6 +58,8 @@ public final class CraftBook implements Planner.Book<Item> {
             if (!fine) continue;
             byResult.computeIfAbsent(out.getItem(), k -> new ArrayList<>()).add(new Planner.Recipe<>(slots, out.getItem(), out.getCount(), new Grid(r, w)));
         }
+        // vanilla's own way first, so planks come from logs before any mod's roundabout recipe
+        for (var l : byResult.values()) l.sort(java.util.Comparator.comparing(p -> { var id = ((Grid) p.handle()).recipe().getId(); return (id.getNamespace().equals("minecraft") ? "0" : "1") + id; }));
     }
 
     @Override public List<Planner.Recipe<Item>> making(Item item) { return byResult.getOrDefault(item, List.of()); }

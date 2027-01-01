@@ -1,0 +1,390 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "facing": "north"
+   },
+   "apply": {
+    "model": "aof_industry:block/oak_bin_4_body"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "open": "0|2|3|4"
+   },
+   "apply": {
+    "model": "aof_industry:block/oak_bin_4_drawer0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "open": "0|1|3|4"
+   },
+   "apply": {
+    "model": "aof_industry:block/oak_bin_4_drawer1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "open": "0|1|2|4"
+   },
+   "apply": {
+    "model": "aof_industry:block/oak_bin_4_drawer2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "open": "0|1|2|3"
+   },
+   "apply": {
+    "model": "aof_industry:block/oak_bin_4_drawer3"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "trim": "iron"
+   },
+   "apply": {
+    "model": "aof_industry:block/bin_trim_4_iron"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "trim": "emberbrass"
+   },
+   "apply": {
+    "model": "aof_industry:block/bin_trim_4_emberbrass"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "trim": "moonsilver"
+   },
+   "apply": {
+    "model": "aof_industry:block/bin_trim_4_moonsilver"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "trim": "cinderite"
+   },
+   "apply": {
+    "model": "aof_industry:block/bin_trim_4_cinderite"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "trim": "voidstone"
+   },
+   "apply": {
+    "model": "aof_industry:block/bin_trim_4_voidstone"
+   }
+  },
+  {
+   "when": {
+    "facing": "east"
+   },
+   "apply": {
+    "model": "aof_industry:block/oak_bin_4_body",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "open": "0|2|3|4"
+   },
+   "apply": {
+    "model": "aof_industry:block/oak_bin_4_drawer0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "open": "0|1|3|4"
+   },
+   "apply": {
+    "model": "aof_industry:block/oak_bin_4_drawer1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "open": "0|1|2|4"
+   },
+   "apply": {
+    "model": "aof_industry:block/oak_bin_4_drawer2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "open": "0|1|2|3"
+   },
+   "apply": {
+    "model": "aof_industry:block/oak_bin_4_drawer3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "trim": "iron"
+   },
+   "apply": {
+    "model": "aof_industry:block/bin_trim_4_iron",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "trim": "emberbrass"
+   },
+   "apply": {
+    "model": "aof_industry:block/bin_trim_4_emberbrass",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "trim": "moonsilver"
+   },
+   "apply": {
+    "model": "aof_industry:block/bin_trim_4_moonsilver",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "trim": "cinderite"
+   },
+   "apply": {
+    "model": "aof_industry:block/bin_trim_4_cinderite",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "trim": "voidstone"
+   },
+   "apply": {
+    "model": "aof_industry:block/bin_trim_4_voidstone",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south"
+   },
+   "apply": {
+    "model": "aof_industry:block/oak_bin_4_body",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "open": "0|2|3|4"
+   },
+   "apply": {
+    "model": "aof_industry:block/oak_bin_4_drawer0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "open": "0|1|3|4"
+   },
+   "apply": {
+    "model": "aof_industry:block/oak_bin_4_drawer1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "open": "0|1|2|4"
+   },
+   "apply": {
+    "model": "aof_industry:block/oak_bin_4_drawer2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "open": "0|1|2|3"
+   },
+   "apply": {
+    "model": "aof_industry:block/oak_bin_4_drawer3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "trim": "iron"
+   },
+   "apply": {
+    "model": "aof_industry:block/bin_trim_4_iron",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "trim": "emberbrass"
+   },
+   "apply": {
+    "model": "aof_industry:block/bin_trim_4_emberbrass",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "trim": "moonsilver"
+   },
+   "apply": {
+    "model": "aof_industry:block/bin_trim_4_moonsilver",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "trim": "cinderite"
+   },
+   "apply": {
+    "model": "aof_industry:block/bin_trim_4_cinderite",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "trim": "voidstone"
+   },
+   "apply": {
+    "model": "aof_industry:block/bin_trim_4_voidstone",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west"
+   },
+   "apply": {
+    "model": "aof_industry:block/oak_bin_4_body",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "open": "0|2|3|4"
+   },
+   "apply": {
+    "model": "aof_industry:block/oak_bin_4_drawer0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "open": "0|1|3|4"
+   },
+   "apply": {
+    "model": "aof_industry:block/oak_bin_4_drawer1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "open": "0|1|2|4"
+   },
+   "apply": {
+    "model": "aof_industry:block/oak_bin_4_drawer2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "open": "0|1|2|3"
+   },
+   "apply": {
+    "model": "aof_industry:block/oak_bin_4_drawer3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "trim": "iron"
+   },
+   "apply": {
+    "model": "aof_industry:block/bin_trim_4_iron",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "trim": "emberbrass"
+   },
+   "apply": {
+    "model": "aof_industry:block/bin_trim_4_emberbrass",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "trim": "moonsilver"
+   },
+   "apply": {
+    "model": "aof_industry:block/bin_trim_4_moonsilver",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "trim": "cinderite"
+   },
+   "apply": {
+    "model": "aof_industry:block/bin_trim_4_cinderite",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "trim": "voidstone"
+   },
+   "apply": {
+    "model": "aof_industry:block/bin_trim_4_voidstone",
+    "y": 270
+   }
+  }
+ ]
+}

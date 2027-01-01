@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "aof_industry:raw_emberstone_block"
+  }
+ ],
+ "result": {
+  "item": "aof_industry:raw_emberstone",
+  "count": 9
+ }
+}

@@ -47,14 +47,14 @@ public final class Molten {
         public RegistryObject<Item> bucket;
         Metal(String name) { this.name = name; }
     }
-    public static final Metal MOONSILVER = new Metal("moonsilver"), EMBERBRASS = new Metal("emberbrass");
-    public static final Metal[] ALL = {MOONSILVER, EMBERBRASS};
+    public static final Metal MOONSILVER = new Metal("moonsilver"), EMBERBRASS = new Metal("emberbrass"), STEEL = new Metal("steel"), RUNESTEEL = new Metal("runesteel");
+    public static final Metal[] ALL = {MOONSILVER, EMBERBRASS, STEEL, RUNESTEEL};
 
     public static boolean active() { return ModList.get().isLoaded("tconstruct"); }
 
     public static void register(IEventBus bus) {
         if (!active()) return;
-        for (Metal m : ALL) add(m, m == MOONSILVER ? 1000 : 1100);
+        for (Metal m : ALL) add(m, m == MOONSILVER ? 1000 : m == EMBERBRASS ? 1100 : 1250);
         TYPES.register(bus); FLUIDS.register(bus);
     }
 

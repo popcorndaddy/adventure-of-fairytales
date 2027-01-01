@@ -37,10 +37,10 @@ public class TankBlock extends BaseEntityBlock {
     private final VoxelShape shape;
     public TankBlock(int tier, Properties p) {
         super(p); this.tier = tier;
-        double h = (8 + 2 * tier) / 2.0; shape = Block.box(8 - h, 0, 8 - h, 8 + h, 16, 8 + h);
+        double h = width() / 2.0; shape = Block.box(8 - h, 0, 8 - h, 8 + h, 16, 8 + h);
     }
     /** How wide, in pixels: 8, 10, 12. */
-    public int width() { return 8 + 2 * tier; }
+    public int width() { return Math.min(12, 8 + 2 * tier); }
     @Override public VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) { return shape; }
     @Override public RenderShape getRenderShape(BlockState s) { return RenderShape.MODEL; }
     @Override public BlockEntity newBlockEntity(BlockPos p, BlockState s) { return new TankBlockEntity(p, s); }

@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "L",
+  "L"
+ ],
+ "key": {
+  "L": [
+   {
+    "tag": "aof_industry:stripped_logs"
+   }
+  ]
+ },
+ "result": {
+  "item": "aof_industry:wooden_shaft",
+  "count": 8
+ }
+}

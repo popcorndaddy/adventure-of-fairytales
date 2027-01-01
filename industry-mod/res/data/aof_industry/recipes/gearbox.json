@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PSP",
+  "SGS",
+  "PSP"
+ ],
+ "key": {
+  "P": {
+   "tag": "minecraft:planks"
+  },
+  "S": {
+   "item": "aof_industry:wooden_shaft"
+  },
+  "G": {
+   "tag": "forge:gears/emberbrass"
+  }
+ },
+ "result": {
+  "item": "aof_industry:gearbox"
+ }
+}

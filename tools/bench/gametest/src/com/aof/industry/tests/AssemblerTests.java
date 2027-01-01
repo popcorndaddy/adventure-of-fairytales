@@ -53,13 +53,13 @@ public final class AssemblerTests {
     public static void storageJoinsByTouching(GameTestHelper h) {
         var a = place(h);
         chest(h, FRONT); chest(h, new BlockPos(1, 1, 1));                     // touching it, and touching that
-        h.setBlock(new BlockPos(0, 1, 1), Registry.STORAGE_BRIDGE.get());       // a bridge carries on to...
+        h.setBlock(new BlockPos(0, 1, 1), Registry.ITEM_PIPE.get());            // a pipe carries on to...
         chest(h, new BlockPos(0, 1, 0));                                        // ...this one
         chest(h, new BlockPos(4, 1, 0));                                        // alone, touching nothing it reaches
         h.setBlock(new BlockPos(4, 1, 2), Blocks.FURNACE);                     // a machine is never storage
         h.runAfterDelay(2, () -> {
             var net = a.storage();
-            is(net.size() == 3, "three chests reached (two touching, one over the bridge), not the lone one or the furnace: " + net.size());
+            is(net.size() == 3, "three chests reached (two touching, one down the pipe), not the lone one or the furnace: " + net.size());
             h.succeed();
         });
     }

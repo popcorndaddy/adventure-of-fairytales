@@ -37,22 +37,39 @@ public class ItemPipeBlock extends BaseEntityBlock {
     /** The last 4 pixels of an end, a little wider so they're easy to hit with the wrench. */
     private static final VoxelShape[] MOUTH = {Block.box(3, 0, 3, 13, 4, 13), Block.box(3, 12, 3, 13, 16, 13), Block.box(3, 3, 0, 13, 13, 4),
             Block.box(3, 3, 12, 13, 13, 16), Block.box(0, 3, 3, 4, 13, 13), Block.box(12, 3, 3, 16, 13, 13)};
-    private final java.util.Map<BlockState, VoxelShape> shapes = new java.util.IdentityHashMap<>();
 
-    public ItemPipeBlock(Properties p) {
-        super(p);
+    public final PipeTier tier;
+    public ItemPipeBlock(Properties p, PipeTier tier) {
+        super(p); this.tier = tier;
         BlockState s = stateDefinition.any();
         for (var side : SIDES) s = s.setValue(side, Link.NONE);
         registerDefaultState(s);
-        for (BlockState st : stateDefinition.getPossibleStates()) {
-            VoxelShape v = CORE;
-            for (int i = 0; i < 6; i++) {
-                Link l = st.getValue(SIDES[i]);
-                if (l != Link.NONE) v = Shapes.joinUnoptimized(v, ARM[i], net.minecraft.world.phys.shapes.BooleanOp.OR);
-                if (l.end()) v = Shapes.joinUnoptimized(v, MOUTH[i], net.minecraft.world.phys.shapes.BooleanOp.OR);
-            }
-            shapes.put(st, v);
+    }
+    /** The same shape for every kind of pipe, worked out once for each way its sides can be. */
+    private static final VoxelShape[] SHAPES = new VoxelShape[729];
+    static VoxelShape shape(BlockState st) {
+        int k = 0;
+        for (int i = 5; i >= 0; i--) { Link l = st.getValue(SIDES[i]); k = k * 3 + (l == Link.NONE ? 0 : l.end() ? 2 : 1); }
+        if (SHAPES[k] != null) return SHAPES[k];
+        VoxelShape v = CORE;
+        for (int i = 0; i < 6; i++) {
+            Link l = st.getValue(SIDES[i]);
+            if (l != Link.NONE) v = Shapes.joinUnoptimized(v, ARM[i], net.minecraft.world.phys.shapes.BooleanOp.OR);
+            if (l.end()) v = Shapes.joinUnoptimized(v, MOUTH[i], net.minecraft.world.phys.shapes.BooleanOp.OR);
         }
+        return SHAPES[k] = v;
+    }
+    /** Right-click a placed pipe with a better metal to upgrade it where it stands (owner, 29 Dec). */
+    static net.minecraft.world.InteractionResult upgrade(BlockState s, Level l, BlockPos p, net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand,
+                                                         PipeTier now, java.util.function.Function<PipeTier, Block> to) {
+        var held = player.getItemInHand(hand); PipeTier t = PipeTier.of(held);
+        if (t == null || t.ordinal() <= now.ordinal()) return net.minecraft.world.InteractionResult.PASS;
+        if (!l.isClientSide) {
+            l.setBlock(p, to.apply(t).withPropertiesOf(s), 3);
+            if (!player.getAbilities().instabuild) held.shrink(1);
+            l.playSound(null, p, net.minecraft.sounds.SoundEvents.COPPER_PLACE, net.minecraft.sounds.SoundSource.BLOCKS, 1f, 1.2f);
+        }
+        return net.minecraft.world.InteractionResult.sidedSuccess(l.isClientSide);
     }
 
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(SIDES); }
@@ -66,8 +83,6 @@ public class ItemPipeBlock extends BaseEntityBlock {
         BlockPos n = p.relative(d);
         if (l.getBlockState(n).getBlock() instanceof ItemPipeBlock)
             return l.getBlockEntity(n) instanceof ItemPipeBlockEntity other && other.mode(d.getOpposite()) == SideMode.OFF ? Link.NONE : Link.PIPE;
-        BlockState ns = l.getBlockState(n);                                                    // a Sorting Station hands items out of its pillars
-        if (ns.getBlock() instanceof com.aof.industry.sorting.SortingStationBlock) return com.aof.industry.sorting.SortingStationBlock.exportFace(ns, d.getOpposite()) ? Link.OUTPUT : Link.NONE;
         BlockEntity be = l.getBlockEntity(n);
         if (be == null || PipeAccess.of(be, d.getOpposite()) == null) return Link.NONE;
         if (be instanceof com.aof.industry.conveyor.ConveyorBlockEntity) {                      // a belt running in feeds the pipe by itself
@@ -94,7 +109,7 @@ public class ItemPipeBlock extends BaseEntityBlock {
     }
 
     @Override public RenderShape getRenderShape(BlockState s) { return RenderShape.MODEL; }
-    @Override public VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) { return shapes.getOrDefault(s, CORE); }
+    @Override public VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) { return shape(s); }
     @Override public boolean propagatesSkylightDown(BlockState s, BlockGetter l, BlockPos p) { return true; }
 
     /** Which side of the pipe a click landed on: the arm that was hit, or the clicked face when it hit the middle. */
@@ -124,6 +139,8 @@ public class ItemPipeBlock extends BaseEntityBlock {
                                                                 net.minecraft.world.InteractionHand hand, net.minecraft.world.phys.BlockHitResult hit) {
         var held = player.getItemInHand(hand);
         if (hand != net.minecraft.world.InteractionHand.MAIN_HAND || held.is(Registry.ARTIFICERS_WRENCH.get()) || !(l.getBlockEntity(p) instanceof ItemPipeBlockEntity be)) return net.minecraft.world.InteractionResult.PASS;
+        var up = upgrade(s, l, p, player, hand, tier, t -> Registry.ITEM_PIPES.get(t.ordinal()).get());
+        if (up != net.minecraft.world.InteractionResult.PASS) return up;
         Direction d = nearestEnd(s, p, hit.getLocation());
         if (d == null) return net.minecraft.world.InteractionResult.PASS;
         var f = be.filter(d);
@@ -141,6 +158,7 @@ public class ItemPipeBlock extends BaseEntityBlock {
         return net.minecraft.world.InteractionResult.sidedSuccess(l.isClientSide);
     }
     @Override public void onRemove(BlockState s, Level l, BlockPos p, BlockState now, boolean moving) {
+        if (now.getBlock() instanceof ItemPipeBlock) return;                     // an upgraded pipe keeps its settings and what it carries
         if (!s.is(now.getBlock()) && l.getBlockEntity(p) instanceof ItemPipeBlockEntity be) be.spill();
         super.onRemove(s, l, p, now, moving);
     }

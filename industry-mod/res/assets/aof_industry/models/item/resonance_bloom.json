@@ -1,6 +1,1 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "aof_industry:block/resonance_bloom"
-  }
-}
+{"parent": "minecraft:item/generated", "textures": {"layer0": "aof_industry:block/resonance_bloom"}}

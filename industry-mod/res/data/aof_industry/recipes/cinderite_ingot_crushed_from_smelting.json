@@ -1,0 +1,10 @@
+{
+ "type": "minecraft:smelting",
+ "category": "misc",
+ "ingredient": {
+  "item": "aof_industry:crushed_cinderite"
+ },
+ "result": "aof_industry:cinderite_ingot",
+ "experience": 1.0,
+ "cookingtime": 200
+}

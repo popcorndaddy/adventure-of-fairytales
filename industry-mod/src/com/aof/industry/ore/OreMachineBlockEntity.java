@@ -27,7 +27,7 @@ public abstract class OreMachineBlockEntity extends MachineBlockEntity {
     public static final int IN = 0, FUEL = 1, OUT = 2;
     private static final int[] TOP = {IN};
     /** One piece of work: what it takes the room of, and how long it takes. */
-    protected record Job(ItemStack first, ItemStack second, int time) {}
+    public record Job(ItemStack first, ItemStack second, int time) {}
 
     private final int outs;
     private final int[] bottom;
@@ -102,6 +102,8 @@ public abstract class OreMachineBlockEntity extends MachineBlockEntity {
 
     // ---- crates, hoppers and pipes ----
     @Override public boolean goesWithInputs(ItemStack s) { return !s.isEmpty() && find(s) != null; }
+    /** Turning machines (owner, 29 Dec): no fire and no heat. */
+    @Override public boolean acceptsHeat() { return false; }
     @Override protected int fuelSlot() { return -1; }
     @Override protected boolean catchesThrown() { return true; }
     @Override protected int[] outputSlots() { return bottom; }

@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "aof_industry:steel_block"
+  }
+ ],
+ "result": {
+  "item": "aof_industry:steel_ingot",
+  "count": 9
+ }
+}

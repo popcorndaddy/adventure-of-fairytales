@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " F ",
+  "GBG",
+  " F "
+ ],
+ "key": {
+  "F": {
+   "item": "aof_industry:copper_fluid_pipe"
+  },
+  "G": {
+   "tag": "forge:gears/emberbrass"
+  },
+  "B": {
+   "item": "minecraft:bucket"
+  }
+ },
+ "result": {
+  "item": "aof_industry:pump"
+ }
+}

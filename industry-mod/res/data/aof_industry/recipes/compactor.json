@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " P ",
+  "IBI",
+  " I "
+ ],
+ "key": {
+  "P": {
+   "item": "minecraft:piston"
+  },
+  "I": {
+   "tag": "forge:ingots/iron"
+  },
+  "B": {
+   "tag": "aof_industry:bins"
+  }
+ },
+ "result": {
+  "item": "aof_industry:compactor"
+ }
+}

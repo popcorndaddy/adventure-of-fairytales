@@ -67,11 +67,11 @@ public class WaterWheelBlockEntity extends com.aof.industry.belt.BeltNode {
         be.look(level, pos, state);
         if (be.check != WheelMotion.CHECK_TICKS) return;
         be.checkEnds();
-        if (be.links.isEmpty()) return;
+        Direction f = be.front();
+        if (be.links.isEmpty() && !(level.getBlockEntity(pos.relative(f)) instanceof com.aof.industry.turning.TurnNode) && !(level.getBlockEntity(pos.relative(f.getOpposite())) instanceof com.aof.industry.turning.TurnNode)) return;
         Belts.Net net = Belts.net(level, pos);
-        for (BlockPos p : net.nodes) if (level.getBlockEntity(p) instanceof com.aof.industry.belt.BeltPostBlockEntity post) post.turnedBy(pos);
-        if (be.turn != 0) for (Belts.End m : net.machines)
-            if (level.isLoaded(m.pos()) && level.getBlockEntity(m.pos()) instanceof MachineBlockEntity machine) machine.turn(m.face(), WheelMotion.POWER_TICKS, ServerConfig.ROTATION_SPEED.get() * be.water);        // every machine it turns at full speed (walkthrough, 23 Dec)
+        if (be.turn != 0) com.aof.industry.turning.TurnNode.drive(level, net, pos, WheelMotion.POWER_TICKS, ServerConfig.ROTATION_SPEED.get() * be.water, false, ServerConfig.BELTS_PER_WHEEL.get());      // every machine it turns at full speed (walkthrough, 23 Dec)
+        else for (BlockPos p : net.nodes) if (level.getBlockEntity(p) instanceof com.aof.industry.belt.BeltPostBlockEntity post) post.turnedBy(pos);
     }
 
     public static void clientTick(Level level, BlockPos pos, BlockState state, WaterWheelBlockEntity be) {

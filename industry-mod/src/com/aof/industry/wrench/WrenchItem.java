@@ -37,6 +37,13 @@ public class WrenchItem extends Item {
         if (id == null || !"aof_industry".equals(id.getNamespace())) return InteractionResult.PASS;
         Player p = ctx.getPlayer();
         if (PipesAndBelts.use(ctx, state)) return InteractionResult.sidedSuccess(level.isClientSide);
+        if (p != null && p.isShiftKeyDown() && state.getBlock() instanceof com.aof.industry.bin.BinBlock b && level.getBlockEntity(pos) instanceof com.aof.industry.bin.BinBlockEntity bin) {
+            int d = b.drawer(state, pos, ctx.getClickLocation(), ctx.getClickedFace());
+            if (d >= 0) {
+                if (!level.isClientSide) { Boolean on = bin.lock(d); if (on != null) { level.playSound(null, pos, SoundEvents.LEVER_CLICK, SoundSource.BLOCKS, 0.5f, on ? 1.6f : 1.2f); p.displayClientMessage(Component.translatable(on ? "message.aof_industry.bin.locked" : "message.aof_industry.bin.unlocked", bin.drawers[d].kind.getHoverName()), true); } }
+                return InteractionResult.sidedSuccess(level.isClientSide);
+            }
+        }
         if (p != null && p.isShiftKeyDown()) {
             if (!state.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) return InteractionResult.PASS;
             Direction to = p.getDirection().getOpposite();

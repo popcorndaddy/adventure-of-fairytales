@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PCP",
+  "PPP",
+  "PCP"
+ ],
+ "key": {
+  "P": {
+   "item": "minecraft:dark_oak_planks"
+  },
+  "C": {
+   "tag": "forge:chests/wooden"
+  }
+ },
+ "result": {
+  "item": "aof_industry:dark_oak_bin_2"
+ }
+}

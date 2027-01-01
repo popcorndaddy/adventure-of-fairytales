@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "III",
+  "III",
+  "III"
+ ],
+ "key": {
+  "I": {
+   "tag": "forge:ingots/runesteel"
+  }
+ },
+ "result": {
+  "item": "aof_industry:runesteel_block"
+ }
+}

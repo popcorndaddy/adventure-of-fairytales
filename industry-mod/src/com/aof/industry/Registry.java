@@ -73,18 +73,22 @@ public final class Registry {
     public static final RegistryObject<Block> IRON_HEARTH_SMELTER = block("iron_hearth_smelter", () -> new MachineBlock(machine(13), () -> Registry.HEARTH_SMELTER_BE.get(), 1));
     public static final RegistryObject<Block> EMBERBRASS_HEARTH_SMELTER = block("emberbrass_hearth_smelter", () -> new MachineBlock(machine(14), () -> Registry.HEARTH_SMELTER_BE.get(), 2));
     public static final RegistryObject<Block> MOONSILVER_HEARTH_SMELTER = block("moonsilver_hearth_smelter", () -> new MachineBlock(machine(14), () -> Registry.HEARTH_SMELTER_BE.get(), 3));
+    public static final RegistryObject<Block> CINDERITE_HEARTH_SMELTER = block("cinderite_hearth_smelter", () -> new MachineBlock(machine(14), () -> Registry.HEARTH_SMELTER_BE.get(), 4));
+    public static final RegistryObject<Block> VOID_HEARTH_SMELTER = block("void_hearth_smelter", () -> new MachineBlock(machine(14), () -> Registry.HEARTH_SMELTER_BE.get(), 5));
     public static final RegistryObject<Block> MECHANICAL_PRESS = block("mechanical_press", () -> new com.aof.industry.press.PressBlock(machine(0), () -> Registry.MECHANICAL_PRESS_BE.get()));
     public static final RegistryObject<Block> IRON_MECHANICAL_PRESS = block("iron_mechanical_press", () -> new com.aof.industry.press.PressBlock(machine(0), () -> Registry.MECHANICAL_PRESS_BE.get(), 1));
     public static final RegistryObject<Block> EMBERBRASS_MECHANICAL_PRESS = block("emberbrass_mechanical_press", () -> new com.aof.industry.press.PressBlock(machine(0), () -> Registry.MECHANICAL_PRESS_BE.get(), 2));
     public static final RegistryObject<Block> MOONSILVER_MECHANICAL_PRESS = block("moonsilver_mechanical_press", () -> new com.aof.industry.press.PressBlock(machine(0), () -> Registry.MECHANICAL_PRESS_BE.get(), 3));
+    public static final RegistryObject<Block> CINDERITE_MECHANICAL_PRESS = block("cinderite_mechanical_press", () -> new com.aof.industry.press.PressBlock(machine(0), () -> Registry.MECHANICAL_PRESS_BE.get(), 4));
+    public static final RegistryObject<Block> VOID_MECHANICAL_PRESS = block("void_mechanical_press", () -> new com.aof.industry.press.PressBlock(machine(0), () -> Registry.MECHANICAL_PRESS_BE.get(), 5));
     @SuppressWarnings("ConstantConditions")
     public static final RegistryObject<BlockEntityType<HearthSmelterBlockEntity>> HEARTH_SMELTER_BE = BLOCK_ENTITIES.register("hearth_smelter",
             () -> BlockEntityType.Builder.of(HearthSmelterBlockEntity::new, HEARTH_SMELTER.get(), IRON_HEARTH_SMELTER.get(),
-                    EMBERBRASS_HEARTH_SMELTER.get(), MOONSILVER_HEARTH_SMELTER.get()).build(null));
+                    EMBERBRASS_HEARTH_SMELTER.get(), MOONSILVER_HEARTH_SMELTER.get(), CINDERITE_HEARTH_SMELTER.get(), VOID_HEARTH_SMELTER.get()).build(null));
     @SuppressWarnings("ConstantConditions")
     public static final RegistryObject<BlockEntityType<MechanicalPressBlockEntity>> MECHANICAL_PRESS_BE = BLOCK_ENTITIES.register("mechanical_press",
             () -> BlockEntityType.Builder.of(MechanicalPressBlockEntity::new, MECHANICAL_PRESS.get(), IRON_MECHANICAL_PRESS.get(),
-                    EMBERBRASS_MECHANICAL_PRESS.get(), MOONSILVER_MECHANICAL_PRESS.get()).build(null));
+                    EMBERBRASS_MECHANICAL_PRESS.get(), MOONSILVER_MECHANICAL_PRESS.get(), CINDERITE_MECHANICAL_PRESS.get(), VOID_MECHANICAL_PRESS.get()).build(null));
 
     // ---- Chapter 1: the Artificer's Anvil and its hammers ----
     // ---- Stage II, Ch 4: shared heat ----
@@ -118,20 +122,35 @@ public final class Registry {
     public static final RegistryObject<Item> WATER_WHEEL_ITEM = ITEMS.register("water_wheel", () -> new com.aof.industry.wheel.WaterWheelItem(WATER_WHEEL.get(), new Item.Properties()));
     public static final RegistryObject<BlockEntityType<com.aof.industry.wheel.WaterWheelBlockEntity>> WATER_WHEEL_BE = BLOCK_ENTITIES.register("water_wheel",
             () -> BlockEntityType.Builder.of(com.aof.industry.wheel.WaterWheelBlockEntity::new, WATER_WHEEL.get()).build(null));
-    public static final RegistryObject<Block> EMBER_ENGINE = block("ember_engine", () -> new com.aof.industry.engine.EmberEngineBlock(
-            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f, 6.0f).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion()
-                    .lightLevel(s -> s.getValue(com.aof.industry.engine.EmberEngineBlock.LIT) ? 10 : 0)));
-    public static final RegistryObject<BlockEntityType<com.aof.industry.engine.EmberEngineBlockEntity>> EMBER_ENGINE_BE = BLOCK_ENTITIES.register("ember_engine",
-            () -> BlockEntityType.Builder.of(com.aof.industry.engine.EmberEngineBlockEntity::new, EMBER_ENGINE.get()).build(null));
+    // ---- the turning network (owner, 29 Dec): shafts, a Gearbox and the Emberforge's Flywheel ----
+    private static RegistryObject<Block> turning(String name, com.aof.industry.turning.ShaftBlock.Kind kind, MapColor color, SoundType sound, float hard) {
+        return block(name, () -> new com.aof.industry.turning.ShaftBlock(kind, BlockBehaviour.Properties.of().mapColor(color).strength(hard, 4.0f).sound(sound).noOcclusion()));
+    }
+    public static final RegistryObject<Block> WOODEN_SHAFT = turning("wooden_shaft", com.aof.industry.turning.ShaftBlock.Kind.SHAFT, MapColor.WOOD, SoundType.WOOD, 1.0f);
+    public static final RegistryObject<Block> IRON_SHAFT = turning("iron_shaft", com.aof.industry.turning.ShaftBlock.Kind.SHAFT, MapColor.METAL, SoundType.METAL, 1.5f);
+    public static final RegistryObject<Block> GEARBOX = turning("gearbox", com.aof.industry.turning.ShaftBlock.Kind.GEARBOX, MapColor.WOOD, SoundType.WOOD, 2.0f);
+    public static final RegistryObject<Block> FLYWHEEL = turning("flywheel", com.aof.industry.turning.ShaftBlock.Kind.FLYWHEEL, MapColor.METAL, SoundType.METAL, 2.5f);
+    public static final RegistryObject<BlockEntityType<com.aof.industry.turning.ShaftBlockEntity>> SHAFT_BE = BLOCK_ENTITIES.register("shaft",
+            () -> BlockEntityType.Builder.of(com.aof.industry.turning.ShaftBlockEntity::new, WOODEN_SHAFT.get(), IRON_SHAFT.get(), GEARBOX.get(), FLYWHEEL.get()).build(null));
     public static final RegistryObject<Item> DRIVE_BELT = ITEMS.register("drive_belt", () -> new com.aof.industry.belt.DriveBeltItem(new Item.Properties()));
     public static final RegistryObject<Block> BELT_POST = block("belt_post", () -> new com.aof.industry.belt.BeltPostBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.5f, 3.0f).sound(SoundType.WOOD).noOcclusion()));
     public static final RegistryObject<BlockEntityType<com.aof.industry.belt.BeltPostBlockEntity>> BELT_POST_BE = BLOCK_ENTITIES.register("belt_post",
             () -> BlockEntityType.Builder.of(com.aof.industry.belt.BeltPostBlockEntity::new, BELT_POST.get()).build(null));
-    public static final RegistryObject<Block> ITEM_PIPE = block("item_pipe", () -> new com.aof.industry.pipe.ItemPipeBlock(
-            BlockBehaviour.Properties.of().strength(1.0f, 4.0f).sound(SoundType.COPPER).noOcclusion().isViewBlocking((s, l, p) -> false).isSuffocating((s, l, p) -> false)));
+    /** Item and Fluid Pipes by metal: copper, Emberbrass, Moonsilver, Cinderite, Voidstone (owner, 29 Dec). The copper Item Pipe keeps its old id. */
+    private static BlockBehaviour.Properties pipe() {
+        return BlockBehaviour.Properties.of().strength(1.0f, 4.0f).sound(SoundType.COPPER).noOcclusion().isViewBlocking((s, l, p) -> false).isSuffocating((s, l, p) -> false);
+    }
+    public static final java.util.List<RegistryObject<Block>> ITEM_PIPES = java.util.Arrays.stream(com.aof.industry.pipe.PipeTier.values())
+            .map(t -> block(t.ordinal() == 0 ? "item_pipe" : t.id() + "_item_pipe", () -> new com.aof.industry.pipe.ItemPipeBlock(pipe(), t))).toList();
+    public static final RegistryObject<Block> ITEM_PIPE = ITEM_PIPES.get(0);
     public static final RegistryObject<BlockEntityType<com.aof.industry.pipe.ItemPipeBlockEntity>> ITEM_PIPE_BE = BLOCK_ENTITIES.register("item_pipe",
-            () -> BlockEntityType.Builder.of(com.aof.industry.pipe.ItemPipeBlockEntity::new, ITEM_PIPE.get()).build(null));
+            () -> BlockEntityType.Builder.of(com.aof.industry.pipe.ItemPipeBlockEntity::new, all(ITEM_PIPES)).build(null));
+    public static final java.util.List<RegistryObject<Block>> FLUID_PIPES = java.util.Arrays.stream(com.aof.industry.pipe.PipeTier.values())
+            .map(t -> block(t.id() + "_fluid_pipe", () -> new com.aof.industry.pipe.FluidPipeBlock(pipe(), t))).toList();
+    public static final RegistryObject<BlockEntityType<com.aof.industry.pipe.FluidPipeBlockEntity>> FLUID_PIPE_BE = BLOCK_ENTITIES.register("fluid_pipe",
+            () -> BlockEntityType.Builder.of(com.aof.industry.pipe.FluidPipeBlockEntity::new, all(FLUID_PIPES)).build(null));
+    static Block[] all(java.util.List<RegistryObject<Block>> l) { return l.stream().map(RegistryObject::get).toArray(Block[]::new); }
     /** Owner, 20 Dec: a clip-on plate for belts, pipe ends and the Transfer Arm; set by right-clicking, no screen. */
     /** An Item Filter clipped onto a chest or other storage (owner, 21 Dec). */
     public static final RegistryObject<net.minecraft.world.entity.EntityType<com.aof.industry.filter.ChestFilter>> CHEST_FILTER = ENTITIES.register("chest_filter",
@@ -146,18 +165,19 @@ public final class Registry {
             () -> BlockEntityType.Builder.of(com.aof.industry.assembler.AssemblerBlockEntity::new, ASSEMBLER.get()).build(null));
     public static final RegistryObject<MenuType<com.aof.industry.assembler.AssemblerMenu>> ASSEMBLER_MENU = MENUS.register("assembler",
             () -> IForgeMenuType.create(com.aof.industry.assembler.AssemblerMenu::client));
-    /** The Sorting Station (owner, 21 Dec): an intelligent import bus, 2 long x 2 tall. Fill it from a backpack; it sends
-     *  everything once down touching pipes and belts to where it belongs. */
-    public static final RegistryObject<Block> SORTING_STATION = block("sorting_station", () -> new com.aof.industry.sorting.SortingStationBlock(
-            BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3.5f, 8.0f).sound(SoundType.STONE).requiresCorrectToolForDrops().noOcclusion()
-                    .lightLevel(s -> 5)));
-    public static final RegistryObject<BlockEntityType<com.aof.industry.sorting.SortingStationBlockEntity>> SORTING_STATION_BE = BLOCK_ENTITIES.register("sorting_station",
-            () -> BlockEntityType.Builder.of(com.aof.industry.sorting.SortingStationBlockEntity::new, SORTING_STATION.get()).build(null));
-    public static final RegistryObject<MenuType<com.aof.industry.sorting.SortingStationMenu>> SORTING_STATION_MENU = MENUS.register("sorting_station",
-            () -> IForgeMenuType.create(com.aof.industry.sorting.SortingStationMenu::client));
-    /** Carries the Assembler's storage connection across a gap, like Sophisticated Storage's connector. */
-    public static final RegistryObject<Block> STORAGE_BRIDGE = block("storage_bridge", () -> new Block(
-            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0f, 3.0f).sound(SoundType.WOOD)));
+    // ---- Storage Bins (owner, 29 Dec) ----
+    private static BlockBehaviour.Properties cabinet() { return BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5f, 3.0f).sound(SoundType.WOOD).noOcclusion().isRedstoneConductor((s, l, p) -> true); }
+    private static RegistryObject<Block> bin(String name, int drawers, boolean packed) { return block(name, () -> new com.aof.industry.bin.BinBlock(drawers, packed, cabinet())); }
+    public static final java.util.List<RegistryObject<Block>> BINS = java.util.stream.Stream.of("oak", "spruce", "dark_oak").flatMap(w -> java.util.stream.Stream.of(1, 2, 4).map(n -> bin(w + "_bin_" + n, n, false))).toList();
+    public static final RegistryObject<Block> COMPACTOR = bin("compactor", 1, true);
+    public static final RegistryObject<BlockEntityType<com.aof.industry.bin.BinBlockEntity>> BIN_BE = BLOCK_ENTITIES.register("bin", () -> BlockEntityType.Builder.of(com.aof.industry.bin.BinBlockEntity::new,
+            java.util.stream.Stream.concat(BINS.stream(), java.util.stream.Stream.of(COMPACTOR)).map(RegistryObject::get).toArray(Block[]::new)).build(null));
+    public static final java.util.List<RegistryObject<Item>> CAPACITY_UPGRADES = java.util.Arrays.stream(com.aof.industry.bin.Trim.values()).skip(1)
+            .map(t -> ITEMS.register(t.getSerializedName() + "_capacity_upgrade", () -> (Item) new com.aof.industry.bin.BinUpgradeItem(t, new Item.Properties().stacksTo(16)))).toList();
+    public static final RegistryObject<Item> VOID_UPGRADE = ITEMS.register("void_upgrade", () -> new com.aof.industry.bin.BinUpgradeItem(com.aof.industry.bin.Trim.NONE, new Item.Properties().stacksTo(16)));
+    public static final RegistryObject<Block> BIN_CONTROLLER = block("bin_controller", () -> new com.aof.industry.bin.BinControllerBlock(cabinet()));
+    public static final RegistryObject<BlockEntityType<com.aof.industry.bin.BinControllerBlockEntity>> BIN_CONTROLLER_BE = BLOCK_ENTITIES.register("bin_controller",
+            () -> BlockEntityType.Builder.of(com.aof.industry.bin.BinControllerBlockEntity::new, BIN_CONTROLLER.get()).build(null));
     public static final RegistryObject<Block> CONVEYOR = block("conveyor", () -> new com.aof.industry.conveyor.ConveyorBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(1.0f, 4.0f).sound(SoundType.LANTERN).noOcclusion().isViewBlocking((s, l, p) -> false).isSuffocating((s, l, p) -> false)));
     public static final RegistryObject<BlockEntityType<com.aof.industry.conveyor.ConveyorBlockEntity>> CONVEYOR_BE = BLOCK_ENTITIES.register("conveyor",
@@ -299,14 +319,14 @@ public final class Registry {
         return BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.5f, 6.0f).sound(SoundType.COPPER).noOcclusion()
                 .isViewBlocking((s, l, p) -> false).isSuffocating((s, l, p) -> false).isRedstoneConductor((s, l, p) -> false);
     }
-    public static final RegistryObject<Block> COPPER_TANK = tank("copper_tank", 0), EMBERBRASS_TANK = tank("emberbrass_tank", 1), MOONSILVER_TANK = tank("moonsilver_tank", 2);
+    public static final RegistryObject<Block> COPPER_TANK = tank("copper_tank", 0), EMBERBRASS_TANK = tank("emberbrass_tank", 1), MOONSILVER_TANK = tank("moonsilver_tank", 2), CINDERITE_TANK = tank("cinderite_tank", 3), VOID_TANK = tank("void_tank", 4);
     private static RegistryObject<Block> tank(String name, int tier) {
         RegistryObject<Block> b = BLOCKS.register(name, () -> new com.aof.industry.tank.TankBlock(tier, tankProps()));
         ITEMS.register(name, () -> new com.aof.industry.tank.TankItem(b.get(), new Item.Properties()));
         return b;
     }
     public static final RegistryObject<BlockEntityType<com.aof.industry.tank.TankBlockEntity>> TANK_BE = BLOCK_ENTITIES.register("tank",
-            () -> BlockEntityType.Builder.of(com.aof.industry.tank.TankBlockEntity::new, COPPER_TANK.get(), EMBERBRASS_TANK.get(), MOONSILVER_TANK.get()).build(null));
+            () -> BlockEntityType.Builder.of(com.aof.industry.tank.TankBlockEntity::new, COPPER_TANK.get(), EMBERBRASS_TANK.get(), MOONSILVER_TANK.get(), CINDERITE_TANK.get(), VOID_TANK.get()).build(null));
 
     // ---- Stage III, Ch 15: the Scrying Orb (owner approved 23 Dec) ----
     public static final RegistryObject<Item> SCRYING_ORB = ITEMS.register("scrying_orb", () -> new com.aof.industry.runecore.ScryingOrbItem(
@@ -353,6 +373,32 @@ public final class Registry {
     public static final RegistryObject<Item> MOONSILVER_SPRING = item("moonsilver_spring");
     public static final RegistryObject<Item> MOONSILVER_WIRE = item("moonsilver_wire");
     public static final RegistryObject<Item> MOONSILVER_SPOOL = item("moonsilver_spool");
+
+    // ---- metals and ore (owner, 29 Dec): Cinderite, Voidstone, and a block, nugget and raw block for every metal ----
+    private static BlockBehaviour.Properties metalBlock(MapColor c) { return BlockBehaviour.Properties.of().mapColor(c).requiresCorrectToolForDrops().strength(5.0f, 6.0f).sound(SoundType.METAL); }
+    public static final RegistryObject<Block> EMBERBRASS_BLOCK = block("emberbrass_block", () -> new Block(metalBlock(MapColor.COLOR_ORANGE)));
+    public static final RegistryObject<Block> MOONSILVER_BLOCK = block("moonsilver_block", () -> new Block(metalBlock(MapColor.COLOR_LIGHT_BLUE)));
+    public static final RegistryObject<Block> STEEL_BLOCK = block("steel_block", () -> new Block(metalBlock(MapColor.METAL)));
+    public static final RegistryObject<Block> RUNESTEEL_BLOCK = block("runesteel_block", () -> new Block(metalBlock(MapColor.COLOR_PURPLE).lightLevel(s -> 3)));
+    public static final RegistryObject<Block> CINDERITE_BLOCK = block("cinderite_block", () -> new Block(metalBlock(MapColor.COLOR_RED)));
+    public static final RegistryObject<Block> RAW_EMBERSTONE_BLOCK = block("raw_emberstone_block", () -> new Block(metalBlock(MapColor.COLOR_ORANGE).sound(SoundType.STONE)));
+    public static final RegistryObject<Block> RAW_MOONSILVER_BLOCK = block("raw_moonsilver_block", () -> new Block(metalBlock(MapColor.COLOR_LIGHT_BLUE).sound(SoundType.STONE)));
+    public static final RegistryObject<Block> RAW_CINDERITE_BLOCK = block("raw_cinderite_block", () -> new Block(metalBlock(MapColor.COLOR_RED).sound(SoundType.STONE)));
+    public static final RegistryObject<Block> CINDERITE_ORE = block("cinderite_ore", () -> new Block(stoneOre().mapColor(MapColor.COLOR_BLACK).lightLevel(s -> 4)));
+    public static final RegistryObject<Block> BASALT_CINDERITE_ORE = block("basalt_cinderite_ore", () -> new Block(stoneOre().mapColor(MapColor.COLOR_BLACK).sound(SoundType.BASALT).lightLevel(s -> 4)));
+    public static final RegistryObject<Block> VOIDSTONE_ORE = block("voidstone_ore", () -> new net.minecraft.world.level.block.DropExperienceBlock(stoneOre().mapColor(MapColor.SAND).strength(4.5f, 9f).lightLevel(s -> 3), net.minecraft.util.valueproviders.UniformInt.of(3, 7)));
+    public static final RegistryObject<Item> EMBERBRASS_NUGGET = item("emberbrass_nugget"), STEEL_NUGGET = item("steel_nugget"), RUNESTEEL_NUGGET = item("runesteel_nugget"), CINDERITE_NUGGET = item("cinderite_nugget");
+    public static final RegistryObject<Item> RAW_CINDERITE = item("raw_cinderite"), CINDERITE_INGOT = item("cinderite_ingot"), CINDERITE_PLATE = item("cinderite_plate"), CRUSHED_CINDERITE = item("crushed_cinderite"), SIFTED_CINDERITE = item("sifted_cinderite");
+    public static final RegistryObject<Item> VOIDSTONE_SHARD = item("voidstone_shard");
+    public static final RegistryObject<Item> BLAZING_CHARGE = ITEMS.register("blazing_charge", () -> new EmberChargeItem(new Item.Properties().fireResistant(), EmberChargeItem.BURN_TICKS * 2));
+    public static final RegistryObject<Item> SAWDUST = ITEMS.register("sawdust", () -> new EmberChargeItem(new Item.Properties(), 100));
+    public static final RegistryObject<Block> PARTICLE_BOARD = block("particle_board", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.5f, 2f).sound(SoundType.WOOD).ignitedByLava()));
+    public static final RegistryObject<Block> SAWMILL = block("sawmill", () -> new MachineBlock(machine(0).sound(SoundType.WOOD), () -> Registry.SAWMILL_BE.get()));
+    public static final RegistryObject<BlockEntityType<com.aof.industry.saw.SawmillBlockEntity>> SAWMILL_BE = BLOCK_ENTITIES.register("sawmill",
+            () -> BlockEntityType.Builder.of(com.aof.industry.saw.SawmillBlockEntity::new, SAWMILL.get()).build(null));
+    public static final RegistryObject<Block> PUMP = block("pump", () -> new MachineBlock(machine(0), () -> Registry.PUMP_BE.get()));
+    public static final RegistryObject<BlockEntityType<com.aof.industry.pump.PumpBlockEntity>> PUMP_BE = BLOCK_ENTITIES.register("pump",
+            () -> BlockEntityType.Builder.of(com.aof.industry.pump.PumpBlockEntity::new, PUMP.get()).build(null));
 
     // ---- shape plates: lie on the press bed and never wear out ----
     public static final RegistryObject<Item> GEAR_SHAPE = ITEMS.register("gear_shape", () -> new com.aof.industry.press.ShapeItem(new Item.Properties().stacksTo(1)));
@@ -407,8 +453,20 @@ public final class Registry {
     public static final RegistryObject<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.aof_industry"))
             .icon(() -> new ItemStack(MOONSILVER_INGOT.get()))
-            .displayItems((params, out) -> ITEMS.getEntries().forEach(e -> { if (e != BLUEPRINT) out.accept(e.get()); }))   // a Blueprint needs a building on it
+            .displayItems((params, out) -> ITEMS.getEntries().forEach(e -> { if (e != BLUEPRINT && !Registry.CUT.contains(e)) out.accept(e.get()); }))   // a Blueprint needs a building on it
             .build());
+
+    // ---- cut in the full pass: only what's left of them in old worlds (cut/CutBlock) ----
+    public static final java.util.Set<RegistryObject<? extends Item>> CUT = new java.util.LinkedHashSet<>();
+    private static java.util.List<ItemStack> parts(Object... a) {
+        java.util.List<ItemStack> out = new java.util.ArrayList<>();
+        for (int i = 0; i < a.length; i += 2) out.add(new ItemStack(a[i] instanceof RegistryObject<?> r ? (net.minecraft.world.level.ItemLike) r.get() : (net.minecraft.world.level.ItemLike) a[i], (Integer) a[i + 1]));
+        return out;
+    }
+    private static void cut(String name, int makes, Supplier<java.util.List<ItemStack>> parts) {
+        RegistryObject<Block> b = BLOCKS.register(name, () -> new com.aof.industry.cut.CutBlock(parts, BlockBehaviour.Properties.of().strength(0.5f).sound(SoundType.WOOD)));
+        CUT.add(ITEMS.register(name, () -> new com.aof.industry.cut.CutBlock.Held(b.get(), parts, makes)));
+    }
 
     private static RegistryObject<Block> block(String name, Supplier<Block> sup) { return block(name, sup, b -> new BlockItem(b, new Item.Properties())); }
     private static RegistryObject<Block> block(String name, Supplier<Block> sup, java.util.function.Function<Block, ? extends Item> item) {
@@ -421,6 +479,12 @@ public final class Registry {
         return ITEMS.register(name, () -> new com.aof.industry.anvil.HammerItem(tier, new Item.Properties()));
     }
     private static RegistryObject<Item> upgrade(String name, int max) { return ITEMS.register(name, () -> new Item(new Item.Properties().stacksTo(max))); }
+
+    static {
+        cut("ember_engine", 1, () -> parts(EMBER_BOILER, 1, STEEL_PLATE, 4, EMBERBRASS_PLATE, 2, STEEL_GEAR, 2));
+        cut("sorting_station", 1, () -> parts(net.minecraft.world.item.Items.AMETHYST_SHARD, 2, net.minecraft.world.item.Items.GLASS, 1, ITEM_FILTER, 2, net.minecraft.world.item.Items.ENDER_EYE, 1, net.minecraft.world.item.Items.POLISHED_DEEPSLATE, 2, MOONSILVER_PLATE, 1));
+        cut("storage_bridge", 4, () -> parts(net.minecraft.world.item.Items.OAK_PLANKS, 1));
+    }
 
     public static void init(IEventBus bus) {
         com.aof.industry.compat.Molten.register(bus);     // before BLOCKS and ITEMS, which carry its blocks and buckets

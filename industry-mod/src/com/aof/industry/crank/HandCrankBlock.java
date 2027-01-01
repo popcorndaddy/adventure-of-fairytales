@@ -66,6 +66,7 @@ public class HandCrankBlock extends BaseEntityBlock {
         Direction back = s.getValue(FACING).getOpposite();
         BlockPos at = p.relative(back);
         // our machines say which of their faces have something to clamp on; anything else needs a solid face
+        if (l.getBlockEntity(at) instanceof com.aof.industry.turning.TurnNode n) return n.connects(s.getValue(FACING));
         return l.getBlockEntity(at) instanceof MachineBlockEntity m && m.acceptsRotation() ? m.takesCrank(s.getValue(FACING)) : l.getBlockState(at).isFaceSturdy(l, at, s.getValue(FACING));
     }
     @Override public BlockState updateShape(BlockState s, Direction d, BlockState n, LevelAccessor l, BlockPos p, BlockPos np) {
@@ -85,7 +86,8 @@ public class HandCrankBlock extends BaseEntityBlock {
         if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
         if (!level.isClientSide) {
             Direction out = state.getValue(FACING);
-            boolean drives = level.getBlockEntity(pos.relative(out.getOpposite())) instanceof MachineBlockEntity m && m.turnByHand(out, CrankMotion.POWER_TICKS);
+            boolean drives = level.getBlockEntity(pos.relative(out.getOpposite())) instanceof MachineBlockEntity m ? m.turnByHand(out, CrankMotion.POWER_TICKS)
+                    : level.getBlockEntity(pos.relative(out.getOpposite())) instanceof com.aof.industry.turning.TurnNode n && n.crank(CrankMotion.POWER_TICKS);
             player.causeFoodExhaustion(drives ? 0.04f : 0.01f);
             level.blockEvent(pos, this, 1, drives ? 1 : 0);
             level.playSound(null, pos, SoundEvents.WOOD_HIT, SoundSource.BLOCKS, 0.35f, drives ? 0.7f : 1.0f);

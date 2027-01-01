@@ -141,6 +141,8 @@ public final class AlloyCrucibleBlockEntity extends MachineBlockEntity {
         return false;
     }
 
+    /** A fire machine (owner, 29 Dec): fuel or heat, never turning. */
+    @Override public boolean acceptsRotation() { return false; }
     @Override protected int fuelSlot() { return -1; }
     @Override protected boolean catchesThrown() { return true; }
     @Override protected int[] outputSlots() { return new int[]{OUT}; }

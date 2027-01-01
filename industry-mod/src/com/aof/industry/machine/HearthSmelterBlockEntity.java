@@ -32,9 +32,9 @@ import java.util.Optional;
  */
 public final class HearthSmelterBlockEntity extends MachineBlockEntity {
     public static final int IN = 0, OUT = 7, FUEL = 14, UPG = 15, SIZE = 17, MAX_LANES = 7, LAYOUT = 3;
-    public static final int[] TIER_LANES = {2, 3, 5, 7};
+    public static final int[] TIER_LANES = {2, 3, 5, 7, 7, 7};
     /** How much faster than a furnace each tier smelts, before upgrades. */
-    public static final double[] TIER_SPEED = {1.1, 1.2, 1.3, 1.4};
+    public static final double[] TIER_SPEED = {1.1, 1.2, 1.3, 1.4, 2.0, 3.0};
     private static final int[] TOP = {0, 1, 2, 3, 4, 5, 6}, BOTTOM = {7, 8, 9, 10, 11, 12, 13, 14}, SIDES = {14};
 
     private final double[] progress = new double[MAX_LANES];
@@ -46,7 +46,7 @@ public final class HearthSmelterBlockEntity extends MachineBlockEntity {
         super(Registry.HEARTH_SMELTER_BE.get(), pos, state, SIZE);
     }
 
-    public int tier() { return getBlockState().getBlock() instanceof MachineBlock b ? Math.min(3, b.tier()) : 0; }
+    public int tier() { return getBlockState().getBlock() instanceof MachineBlock b ? Math.min(5, b.tier()) : 0; }
     public int lanes() { return TIER_LANES[tier()]; }
     @Override public double baseRate() { return super.baseRate() * TIER_SPEED[tier()]; }
     @Override protected boolean pushesOutputs() { return true; }
@@ -114,6 +114,8 @@ public final class HearthSmelterBlockEntity extends MachineBlockEntity {
 
     @Override public void clientTick() { motion.tickWheel(getBlockState().getValue(MachineBlock.LIT)); }
 
+    /** A fire machine (owner, 29 Dec): fuel or heat, never turning. */
+    @Override public boolean acceptsRotation() { return false; }
     @Override protected int fuelSlot() { return FUEL; }
     @Override protected boolean tiered() { return true; }
     private float lastXp;

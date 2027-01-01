@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PPP",
+  "PMP",
+  "PPP"
+ ],
+ "key": {
+  "P": {
+   "item": "aof_industry:moonsilver_fluid_pipe"
+  },
+  "M": {
+   "tag": "forge:ingots/cinderite"
+  }
+ },
+ "result": {
+  "item": "aof_industry:cinderite_fluid_pipe",
+  "count": 8
+ }
+}

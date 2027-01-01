@@ -27,7 +27,13 @@ public final class ServerConfig {
     public static final ForgeConfigSpec.LongValue GEM_ROUGH, GEM_CUT, GEM_POLISHED, GEM_RADIANT;
     public static final ForgeConfigSpec.IntValue EXTRACTOR_REACH, EXTRACTOR_MOST, SLIVER_MB, BLOOM_MB, CLUSTER_MB, ATTUNE_RATE, RESONANCE_PER_MB, STREAM_REACH;
     public static final ForgeConfigSpec.BooleanValue ANVIL_BEAT;
-    public static final ForgeConfigSpec.IntValue QUARRY_MOST_SIZE, QUARRY_MOST_TUNNEL, QUARRY_RESONANCE, QUARRY_TANK_REACH, QUARRY_MOST_OFFSET, QUARRY_WEAR_EVERY, TANK_COPPER, TANK_EMBERBRASS, TANK_MOONSILVER, WISDOM_RANGE;
+    public static final ForgeConfigSpec.IntValue QUARRY_MOST_SIZE, QUARRY_MOST_TUNNEL, QUARRY_RESONANCE, QUARRY_TANK_REACH, QUARRY_MOST_OFFSET, QUARRY_WEAR_EVERY, TANK_COPPER, TANK_EMBERBRASS, TANK_MOONSILVER, TANK_CINDERITE, TANK_VOID, WISDOM_RANGE;
+
+    // ---- the full pass (29 Dec) ----
+    public static final ForgeConfigSpec.IntValue HEAT_REACH, HEAT_REACH_BLAZING, FORGE_MACHINES, SHAFT_WOOD, SHAFT_IRON;
+    public static final ForgeConfigSpec.IntValue PUMP_REACH, PUMP_LAVA_BUCKETS, SAW_DUST;
+    public static final ForgeConfigSpec.DoubleValue PUMP_WATER_SECONDS, PUMP_LAVA_SECONDS, SAW_PLANKS;
+    public static final ForgeConfigSpec.BooleanValue PUMP_ENDLESS;
 
     public static final ForgeConfigSpec.BooleanValue ROTATION;
     public static final ForgeConfigSpec.DoubleValue ROTATION_SPEED, ENGINE_SPEED;
@@ -38,15 +44,17 @@ public final class ServerConfig {
     public static final ForgeConfigSpec.DoubleValue SIFT_FINDS, CRUSH_BONUS;
 
     public static final ForgeConfigSpec.IntValue BELT_LENGTH;
-    public static final ForgeConfigSpec.IntValue BELTS_PER_WHEEL;
-    public static final ForgeConfigSpec.IntValue PIPE_ITEMS;
+    public static final ForgeConfigSpec.IntValue BELTS_PER_WHEEL, MACHINES_PER_FLYWHEEL;
+    /** By metal: copper, Emberbrass, Moonsilver, Cinderite, Voidstone. */
+    public static final List<ForgeConfigSpec.IntValue> ITEM_PIPE_RATE, FLUID_PIPE_RATE;
     public static final ForgeConfigSpec.IntValue PIPE_DELAY;
     public static final ForgeConfigSpec.IntValue PIPE_PACE;
     public static final ForgeConfigSpec.IntValue PIPE_LENGTH;
     public static final ForgeConfigSpec.BooleanValue CONVEYOR_RIDERS;
     public static final ForgeConfigSpec.DoubleValue STILL_WATER;
     public static final ForgeConfigSpec.IntValue ASSEMBLER_RANGE, ASSEMBLER_SAVED, ASSEMBLER_MACHINES;
-    public static final ForgeConfigSpec.IntValue SORTER_PACE, SORTER_LOT, SORTER_REACH;
+    public static final List<ForgeConfigSpec.IntValue> BIN_STACKS, BIN_TIMES;
+    public static final ForgeConfigSpec.IntValue BIN_PACE, BIN_LOT;
     public static final ForgeConfigSpec.DoubleValue RECLAIM_SHARE, RECLAIM_XP, RECLAIM_WORN;
     public static final ForgeConfigSpec.BooleanValue VAT_MIXING, VAT_COOKING, VAT_BREWING, VAT_DYEING, VAT_DROP_IN;
     public static final ForgeConfigSpec.IntValue VAT_TANK, VAT_BREW_TICKS, VAT_DYE_TICKS;
@@ -57,7 +65,7 @@ public final class ServerConfig {
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
         b.push("assembler");
-        ASSEMBLER_RANGE = b.comment("How far (in blocks, each way) the Assembler's storage can reach through touching storage and Storage Bridges.")
+        ASSEMBLER_RANGE = b.comment("How far (in blocks, each way) the Assembler's storage can reach through touching storage. Item Pipes reach any distance.")
                 .defineInRange("storageRange", 16, 1, 64);
         ASSEMBLER_MACHINES = b.comment("How far (in blocks, each way) the Assembler finds machines to use by itself, ours and other mods'. It only uses a machine while it's idle.")
                 .defineInRange("machineRange", 24, 1, 64);
@@ -142,13 +150,14 @@ public final class ServerConfig {
         GEM_POLISHED = b.comment("Items a Polished Gem holds.").defineInRange("polishedGem", 128_000L, 64L, Long.MAX_VALUE / 8);
         GEM_RADIANT = b.comment("Items a Radiant Gem holds.").defineInRange("radiantGem", 512_000L, 64L, Long.MAX_VALUE / 8);
         b.pop();
-        b.push("sorting_station");
-        SORTER_PACE = b.comment("Ticks between the Sorting Station sending one lot (20 ticks = 1 second).")
-                .defineInRange("pace", 10, 2, 200);
-        SORTER_LOT = b.comment("How many items the Sorting Station sends at a time.")
-                .defineInRange("lot", 16, 1, 64);
-        SORTER_REACH = b.comment("How many belt pieces the Sorting Station follows to find where a belt line ends.")
-                .defineInRange("beltReach", 128, 8, 1024);
+        b.push("bins");
+        BIN_STACKS = List.of(b.comment("Stacks each drawer of a 1-drawer Bin holds.").defineInRange("stacksOneDrawer", 32, 1, 65536),
+                b.comment("The same for a 2-drawer Bin.").defineInRange("stacksTwoDrawers", 16, 1, 65536), b.comment("The same for a 4-drawer Bin.").defineInRange("stacksFourDrawers", 8, 1, 65536));
+        List<ForgeConfigSpec.IntValue> times = new java.util.ArrayList<>(); String[] metals = {"iron", "emberbrass", "moonsilver", "cinderite", "voidstone"};
+        for (int i = 0; i < 5; i++) times.add(b.comment("How many times as much a Bin holds with the " + metals[i] + " Capacity Upgrade.").defineInRange(metals[i] + "Times", 2 << i, 1, 1024));
+        BIN_TIMES = List.copyOf(times);
+        BIN_PACE = b.comment("Ticks between each lot a Bin Controller puts away (20 ticks = 1 second).").defineInRange("controllerPace", 10, 1, 200);
+        BIN_LOT = b.comment("How many items a Bin Controller takes from a backpack at a time.").defineInRange("controllerLot", 16, 1, 64);
         b.pop();
         b.push("seasoning");
         SEASONING = b.comment("Machines wear in: they count what they make and get a little faster at set milestones.")
@@ -165,12 +174,12 @@ public final class ServerConfig {
                 .define("beatBonus", true);
         b.pop();
         b.push("rotation");
-        ROTATION = b.comment("Machines can be turned by a Hand Crank, a Water Wheel, an Ember Engine or a Create shaft. The Mechanical Press only works this way, so switching this off stops it.")
+        ROTATION = b.comment("Machines can be turned by a Hand Crank, a Water Wheel, an Emberforge with a Flywheel, or a Create shaft. Turning machines only work this way, so switching this off stops it.")
                 .define("enabled", true);
         ROTATION_SPEED = b.comment("How fast a machine works when a Hand Crank, Water Wheel or Create shaft turns it (1 = the same as burning fuel). A machine with both uses whichever is faster.")
                 .defineInRange("speed", 0.75, 0.05, 4.0);
-        ENGINE_SPEED = b.comment("The same for an Ember Engine.")
-                .defineInRange("engineSpeed", 1.5, 0.05, 4.0);
+        ENGINE_SPEED = b.comment("The same for an Emberforge with a Flywheel.")
+                .defineInRange("flywheelSpeed", 1.0, 0.05, 4.0);
         CREATE_STRESS = b.comment("Create only: the stress each machine puts on the shaft that turns it, in SU per RPM.")
                 .defineInRange("createStress", 4.0, 0.0, 1024.0);
         CREATE_MIN_SPEED = b.comment("Create only: the slowest shaft that can turn a machine, in RPM. 4 lets every Create power source work, large water wheels included.")
@@ -181,14 +190,34 @@ public final class ServerConfig {
                 .defineInRange("beltLength", 5, 1, 32);
         BELTS_PER_WHEEL = b.comment("How many machines one Water Wheel can turn, each at full speed.")
                 .defineInRange("machinesPerWheel", 4, 1, 16);
+        MACHINES_PER_FLYWHEEL = b.comment("How many machines one Emberforge's Flywheel can turn, each at full speed.")
+                .defineInRange("machinesPerFlywheel", 8, 1, 64);
+        b.pop();
+        b.push("power");
+        HEAT_REACH = b.comment("How many Heat Pipes away an Emberforge heats a fire machine.").defineInRange("heatPipeReach", 16, 1, 256);
+        HEAT_REACH_BLAZING = b.comment("The same while it burns a Blazing Charge.").defineInRange("heatPipeReachBlazing", 24, 1, 256);
+        FORGE_MACHINES = b.comment("How many fire machines one Emberforge can heat.").defineInRange("forgeMachines", 6, 1, 64);
+        SHAFT_WOOD = b.comment("How many Wooden Shafts a turning line can run through.").defineInRange("shaftLengthWood", 16, 1, 256);
+        SHAFT_IRON = b.comment("How many Iron Shafts a turning line can run through.").defineInRange("shaftLengthIron", 32, 1, 256);
+        b.pop();
+        b.push("sawmill");
+        SAW_PLANKS = b.comment("Planks a Sawmill makes from a log, compared with crafting (1.5 = 6 planks instead of 4).").defineInRange("planks", 1.5, 1.0, 16.0);
+        SAW_DUST = b.comment("Sawdust from each log.").defineInRange("sawdust", 1, 0, 16);
+        b.pop();
+        b.push("pump");
+        PUMP_REACH = b.comment("How many blocks away the Pump reaches a liquid.").defineInRange("reach", 8, 1, 32);
+        PUMP_LAVA_BUCKETS = b.comment("Buckets a lava source gives before it's used up.").defineInRange("lavaPerSource", 2, 1, 64);
+        PUMP_WATER_SECONDS = b.comment("Seconds each bucket of water (or any liquid but lava) takes.").defineInRange("waterSeconds", 1.0, 0.05, 60.0);
+        PUMP_LAVA_SECONDS = b.comment("Seconds each bucket of lava takes.").defineInRange("lavaSeconds", 4.0, 0.05, 60.0);
+        PUMP_ENDLESS = b.comment("Water from a 2x2 pool or larger never runs out.").define("endlessWaterPool", true);
         b.pop();
         b.push("conveyor");
         CONVEYOR_RIDERS = b.comment("Conveyor Belts carry mobs and players along where they're level or sloped (sneak to stand still).")
                 .define("carriesRiders", true);
         b.pop();
         b.push("itemPipes");
-        PIPE_ITEMS = b.comment("How many items an Output end takes at a time.")
-                .defineInRange("itemsAtATime", 4, 1, 64);
+        ITEM_PIPE_RATE = rates(b, "Items a second through %s Item Pipes. A run is as fast as its slowest pipe.", "itemsPerSecond", new int[]{16, 32, 64, 128, 256}, 4096);
+        FLUID_PIPE_RATE = rates(b, "Buckets a second through %s Fluid Pipes.", "bucketsPerSecond", new int[]{1, 2, 4, 8, 16}, 1024);
         PIPE_DELAY = b.comment("Ticks between one lot and the next (20 = one second).")
                 .defineInRange("ticksBetween", 10, 1, 200);
         PIPE_PACE = b.comment("Ticks items take to cross one pipe.")
@@ -210,6 +239,8 @@ public final class ServerConfig {
         TANK_COPPER = b.comment("Buckets a Copper Tank holds.").defineInRange("copperBuckets", 8, 1, 10000);
         TANK_EMBERBRASS = b.comment("Buckets an Emberbrass Tank holds.").defineInRange("emberbrassBuckets", 32, 1, 10000);
         TANK_MOONSILVER = b.comment("Buckets a Moonsilver Tank holds.").defineInRange("moonsilverBuckets", 128, 1, 10000);
+        TANK_CINDERITE = b.comment("Buckets a Cinderite Tank holds.").defineInRange("cinderiteBuckets", 512, 1, 100000);
+        TANK_VOID = b.comment("Buckets a Void-bound Tank holds.").defineInRange("voidBuckets", 2048, 1, 1000000);
         WISDOM_RANGE = b.comment("How many blocks a tank with a Wisdom Sigil reaches for experience: machines' work, the Quarry and loose orbs.").defineInRange("wisdomRange", 8, 2, 32);
         b.pop();
         b.push("sifting");
@@ -237,6 +268,14 @@ public final class ServerConfig {
         BLUEPRINT_CORE_BUILDS = b.comment("An awake Rune Core builds the Builder's Stakes in its range from its storage.").define("coreBuilds", true);
         b.pop();
         SPEC = b.build();
+    }
+
+    private static List<ForgeConfigSpec.IntValue> rates(ForgeConfigSpec.Builder b, String text, String key, int[] def, int most) {
+        String[] metals = {"Copper", "Emberbrass", "Moonsilver", "Cinderite", "Voidstone"}; List<ForgeConfigSpec.IntValue> out = new java.util.ArrayList<>();
+        b.push(key);
+        for (int i = 0; i < metals.length; i++) out.add(b.comment(String.format(text, metals[i])).defineInRange(metals[i].toLowerCase(java.util.Locale.ROOT), def[i], 1, most));
+        b.pop();
+        return List.copyOf(out);
     }
 
     /** The seasoning step for a machine that has made {@code made} items (0 to the number of steps). */

@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "CBC"
+ ],
+ "key": {
+  "C": {
+   "tag": "forge:ingots/copper"
+  },
+  "B": {
+   "item": "minecraft:bucket"
+  }
+ },
+ "result": {
+  "item": "aof_industry:copper_fluid_pipe",
+  "count": 8
+ }
+}

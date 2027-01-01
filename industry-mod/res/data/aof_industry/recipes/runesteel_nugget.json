@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "tag": "forge:ingots/runesteel"
+  }
+ ],
+ "result": {
+  "item": "aof_industry:runesteel_nugget",
+  "count": 9
+ }
+}
