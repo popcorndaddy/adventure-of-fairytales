@@ -1,0 +1,24 @@
+{
+ "type": "aof_industry:brushing_finds",
+ "conditions": [],
+ "tables": [
+  "minecraft:archaeology/desert_well",
+  "minecraft:archaeology/desert_pyramid",
+  "minecraft:archaeology/trail_ruins_common",
+  "minecraft:archaeology/trail_ruins_rare",
+  "minecraft:archaeology/ocean_ruin_cold",
+  "minecraft:archaeology/ocean_ruin_warm",
+  "betterarcheology:archeology/desert_sand",
+  "betterarcheology:archeology/fossiliferous_dirt_chicken",
+  "betterarcheology:archeology/fossiliferous_dirt_creeper",
+  "betterarcheology:archeology/fossiliferous_dirt_guardian",
+  "betterarcheology:archeology/fossiliferous_dirt_jungle",
+  "betterarcheology:archeology/fossiliferous_dirt_sheep",
+  "betterarcheology:archeology/fossiliferous_dirt_villager",
+  "betterarcheology:archeology/fossiliferous_dirt_wolf",
+  "betterarcheology:archeology/mesa_red_sand",
+  "betterarcheology:archeology/plains_gravel",
+  "betterarcheology:archeology/sussand_underwater",
+  "betterarcheology:archeology/taiga_dirt"
+ ]
+}

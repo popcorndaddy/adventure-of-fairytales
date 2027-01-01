@@ -1,0 +1,14 @@
+{
+ "type": "aof_industry:metal_cutting",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "iceandfire"
+  }
+ ],
+ "ingredient": {
+  "tag": "aof_industry:metal_decor/dragonsteel"
+ },
+ "result": "aof_industry:dragonsteel_tiles",
+ "count": 1
+}

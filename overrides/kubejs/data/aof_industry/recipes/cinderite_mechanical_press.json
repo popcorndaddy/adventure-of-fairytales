@@ -1,0 +1,29 @@
+{
+  "type": "aof_industry:tier_upgrade",
+  "category": "misc",
+  "pattern": [
+    "PGP",
+    "DCD",
+    "PFP"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/cinderite"
+    },
+    "G": {
+      "tag": "forge:ingots/brass"
+    },
+    "D": {
+      "tag": "forge:ingots/cobalt"
+    },
+    "C": {
+      "item": "aof_industry:moonsilver_mechanical_press"
+    },
+    "F": {
+      "tag": "forge:gears/emberbrass"
+    }
+  },
+  "result": {
+    "item": "aof_industry:cinderite_mechanical_press"
+  }
+}

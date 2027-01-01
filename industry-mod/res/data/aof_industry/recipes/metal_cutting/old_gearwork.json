@@ -1,0 +1,8 @@
+{
+ "type": "aof_industry:metal_cutting",
+ "ingredient": {
+  "item": "aof_industry:gear_fragment"
+ },
+ "result": "aof_industry:old_gearwork",
+ "count": 2
+}

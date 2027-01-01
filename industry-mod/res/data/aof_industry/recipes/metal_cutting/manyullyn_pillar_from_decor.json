@@ -1,0 +1,14 @@
+{
+ "type": "aof_industry:metal_cutting",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "ingredient": {
+  "tag": "aof_industry:metal_decor/manyullyn"
+ },
+ "result": "aof_industry:manyullyn_pillar",
+ "count": 1
+}

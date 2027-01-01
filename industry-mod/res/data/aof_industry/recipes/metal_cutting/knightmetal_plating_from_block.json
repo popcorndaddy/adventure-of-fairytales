@@ -1,0 +1,14 @@
+{
+ "type": "aof_industry:metal_cutting",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "twilightforest"
+  }
+ ],
+ "ingredient": {
+  "item": "twilightforest:knightmetal_block"
+ },
+ "result": "aof_industry:knightmetal_plating",
+ "count": 8
+}

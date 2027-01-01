@@ -288,13 +288,14 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
                 all.addAll(chunk.getBlockEntities().values());
             }
         int[] c = {worldPosition.getX(), worldPosition.getY(), worldPosition.getZ()};
-        joined.clear();
+        joined.clear(); java.util.Set<String> colours = new java.util.HashSet<>();
         for (BlockEntity be : all) {
             BlockPos p = be.getBlockPos();
             if (be == this || be instanceof CorePylonBlockEntity || keep.contains(be.getBlockPos())) continue;   // kept ones: the Core can't see them
             if (handlerAt(level, p, true) == null) continue;
             if (!CoreRules.inRange(new int[]{p.getX(), p.getY(), p.getZ()}, c, reach)) continue;
             if (ServerConfig.CORE_MOST_CONTAINERS.get() > 0 && joined.size() >= ServerConfig.CORE_MOST_CONTAINERS.get()) continue;
+            if (!com.aof.industry.compat.EnderChests.usable(be, this, colours)) continue;
             joined.add(p.immutable());
         }
         List<BlockPos> more = new ArrayList<>(); int most = ServerConfig.CORE_EXTRA_PYLONS.get();

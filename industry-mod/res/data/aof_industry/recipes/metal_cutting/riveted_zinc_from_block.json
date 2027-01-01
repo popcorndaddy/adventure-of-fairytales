@@ -1,0 +1,14 @@
+{
+ "type": "aof_industry:metal_cutting",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "ingredient": {
+  "tag": "forge:storage_blocks/zinc"
+ },
+ "result": "aof_industry:riveted_zinc",
+ "count": 8
+}

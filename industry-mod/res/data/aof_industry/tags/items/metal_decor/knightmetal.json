@@ -1,0 +1,29 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "aof_industry:knightmetal_plating",
+   "required": false
+  },
+  {
+   "id": "aof_industry:riveted_knightmetal",
+   "required": false
+  },
+  {
+   "id": "aof_industry:cut_knightmetal",
+   "required": false
+  },
+  {
+   "id": "aof_industry:knightmetal_checker_plate",
+   "required": false
+  },
+  {
+   "id": "aof_industry:knightmetal_tiles",
+   "required": false
+  },
+  {
+   "id": "aof_industry:knightmetal_pillar",
+   "required": false
+  }
+ ]
+}

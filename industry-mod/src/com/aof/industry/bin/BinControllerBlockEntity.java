@@ -85,6 +85,8 @@ public final class BinControllerBlockEntity extends BlockEntity implements MenuP
             if (s.getBlock() instanceof ItemPipeBlock) { if (seen.add(n)) StorageNet.piped(level, n, seen, had, blocks, found, null); }
             else touching(n, seen, had, blocks, found, 0);
         }
+        Set<String> colours = new HashSet<>();
+        for (int i = 0; i < blocks.size(); i++) if (!com.aof.industry.compat.EnderChests.usable(level.getBlockEntity(blocks.get(i)), this, colours)) { blocks.remove(i); found.remove(i--); }
         places = blocks; stores = found;
     }
     /** Bins side by side join without pipes, like drawers do; a chest joins when it touches the controller or one of them. */

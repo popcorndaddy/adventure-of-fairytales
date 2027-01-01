@@ -1,0 +1,33 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "iceandfire:dragonsteel_fire_block",
+   "required": false
+  },
+  {
+   "id": "iceandfire:dragonsteel_ice_block",
+   "required": false
+  },
+  {
+   "id": "iceandfire:dragonsteel_lightning_block",
+   "required": false
+  },
+  {
+   "id": "iceandfire:dragonsteel_astral_block",
+   "required": false
+  },
+  {
+   "id": "iceandfire:dragonsteel_dune_block",
+   "required": false
+  },
+  {
+   "id": "iceandfire:dragonsteel_thorn_block",
+   "required": false
+  },
+  {
+   "id": "iceandfire:dragonsteel_umbral_block",
+   "required": false
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "content": {
+  "aof_industry_obj_emberbrass_gear": {
+   "type": "item",
+   "content": "aof_industry:emberbrass_gear",
+   "amount": {
+    "min": 1,
+    "max": 6
+   },
+   "unitWorth": 1800
+  },
+  "aof_industry_obj_iron_plate": {
+   "type": "item",
+   "content": "aof_industry:iron_plate",
+   "amount": {
+    "min": 4,
+    "max": 24
+   },
+   "unitWorth": 950
+  },
+  "aof_industry_obj_steel_ingot": {
+   "type": "item",
+   "content": "aof_industry:steel_ingot",
+   "amount": {
+    "min": 2,
+    "max": 16
+   },
+   "unitWorth": 1600
+  }
+ }
+}

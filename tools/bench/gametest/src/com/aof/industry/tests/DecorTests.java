@@ -108,7 +108,7 @@ public class DecorTests {
     @InGame(ticks = 20)
     public static void everyDecorBlockCanBeMade(GameTestHelper h) {
         var made = new java.util.HashSet<net.minecraft.world.item.Item>(); for (var r : h.getLevel().getRecipeManager().getRecipes()) { var o = r.getResultItem(h.getLevel().registryAccess()); if (!o.isEmpty()) made.add(o.getItem()); }
-        var not = new java.util.ArrayList<String>(); Decor.BLOCKS.forEach((n, x) -> { if (!made.contains(x.get().asItem())) not.add(n); }); Registry.GLOBES.forEach((n, x) -> { if (Registry.GLOBE_PLACES.get(n).isEmpty() && !made.contains(x.get().asItem())) not.add(n); });
+        var not = new java.util.ArrayList<String>(); Decor.BLOCKS.forEach((n, x) -> { if (!Decor.hidden(n) && !made.contains(x.get().asItem())) not.add(n); }); Registry.GLOBES.forEach((n, x) -> { if (Registry.GLOBE_PLACES.get(n).isEmpty() && !made.contains(x.get().asItem())) not.add(n); });
         is(not.isEmpty(), "no recipe: " + not); h.succeed();
     }
     @InGame(ticks = 900)

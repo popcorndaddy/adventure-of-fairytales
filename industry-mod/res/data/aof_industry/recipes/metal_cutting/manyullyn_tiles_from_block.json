@@ -1,0 +1,14 @@
+{
+ "type": "aof_industry:metal_cutting",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "ingredient": {
+  "tag": "forge:storage_blocks/manyullyn"
+ },
+ "result": "aof_industry:manyullyn_tiles",
+ "count": 8
+}

@@ -46,6 +46,13 @@ public final class Decor {
     public static final List<String> PATTERNS = List.of("%s_plating", "riveted_%s", "cut_%s", "%s_checker_plate", "%s_tiles", "%s_pillar");
     public static final Map<String, RegistryObject<Block>> BLOCKS = new LinkedHashMap<>();
 
+    /** Other mods' metals with the same six patterns, and the mod each comes from: always there, but only listed and made when it is. */
+    public static final Map<String, String> OTHERS = new LinkedHashMap<>();
+    static { for (String s : new String[]{"brass create", "zinc create", "cobalt tconstruct", "manyullyn tconstruct", "ironwood twilightforest", "knightmetal twilightforest", "zanite aether", "gravitite aether", "silver iceandfire", "dragonsteel iceandfire"}) { String[] t = s.split(" "); OTHERS.put(t[0], t[1]); } }
+    private static final Map<String, String> MADE_OF = new java.util.HashMap<>();
+    /** A block of a metal whose mod isn't installed. */
+    public static boolean hidden(String id) { String m = MADE_OF.get(id); return m != null && !net.minecraftforge.fml.ModList.get().isLoaded(OTHERS.get(m)); }
+
     private static BlockBehaviour.Properties metal(String m) {
         return BlockBehaviour.Properties.copy(switch (m) { case "gold" -> net.minecraft.world.level.block.Blocks.GOLD_BLOCK; case "copper" -> net.minecraft.world.level.block.Blocks.COPPER_BLOCK; default -> net.minecraft.world.level.block.Blocks.IRON_BLOCK; }).strength(3f, 6f);
     }
@@ -66,6 +73,8 @@ public final class Decor {
             add(m + "_railing", () -> new Railing(metal(m).noOcclusion()));
             add(m + "_catwalk_stairs", () -> new Stairs(metal(m).noOcclusion()));
         }
+        for (String m : OTHERS.keySet()) for (String p : PATTERNS) { String n = String.format(p, m); MADE_OF.put(n, m); add(n, p.endsWith("pillar") ? () -> new net.minecraft.world.level.block.RotatedPillarBlock(metal(m)) : () -> new Block(metal(m))); }
+        add("old_gearwork", () -> new Block(metal("copper"))); add("meshed_old_gearwork", () -> new Block(metal("copper")));
         Supplier<BlockBehaviour.Properties> slate = () -> BlockBehaviour.Properties.copy(net.minecraft.world.level.block.Blocks.POLISHED_DEEPSLATE);
         BLOCKS.put("resonant_slate", Registry.RESONANT_SLATE);                     // the same stone that grows round Resonance pockets
         for (String s : List.of("cobbled_resonant_slate", "polished_resonant_slate", "resonant_slate_bricks", "resonant_slate_tiles", "chiseled_resonant_slate")) {

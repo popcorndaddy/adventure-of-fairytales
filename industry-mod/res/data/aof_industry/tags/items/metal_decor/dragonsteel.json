@@ -1,0 +1,29 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "aof_industry:dragonsteel_plating",
+   "required": false
+  },
+  {
+   "id": "aof_industry:riveted_dragonsteel",
+   "required": false
+  },
+  {
+   "id": "aof_industry:cut_dragonsteel",
+   "required": false
+  },
+  {
+   "id": "aof_industry:dragonsteel_checker_plate",
+   "required": false
+  },
+  {
+   "id": "aof_industry:dragonsteel_tiles",
+   "required": false
+  },
+  {
+   "id": "aof_industry:dragonsteel_pillar",
+   "required": false
+  }
+ ]
+}

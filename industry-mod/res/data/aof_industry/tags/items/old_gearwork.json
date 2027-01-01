@@ -1,0 +1,7 @@
+{
+ "replace": false,
+ "values": [
+  "aof_industry:old_gearwork",
+  "aof_industry:meshed_old_gearwork"
+ ]
+}

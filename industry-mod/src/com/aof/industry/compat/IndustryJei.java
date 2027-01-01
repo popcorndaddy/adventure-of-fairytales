@@ -87,6 +87,7 @@ public final class IndustryJei implements IModPlugin {
         info(r, Registry.KETTLE.get(), "jei.aof_industry.info.kettle"); info(r, Registry.TEACUP.get(), "jei.aof_industry.info.teacup"); info(r, Registry.MUSIC_BOX.get(), "jei.aof_industry.info.music_box");
         Registry.CYLINDERS.forEach((n, c) -> info(r, c.get(), "jei.aof_industry.info." + (n.equals("cinder") ? "old_cylinder" : "music_cylinder")));
         info(r, Registry.LETTER.get(), "jei.aof_industry.info.letter"); info(r, Registry.MAILBOX.get(), "jei.aof_industry.info.mailbox"); info(r, Registry.PIN_BOARD.get(), "jei.aof_industry.info.pin_board"); info(r, Registry.STICKER_BASE.get(), "jei.aof_industry.info.sticker_base"); info(r, Registry.STICKY_NOTE.get(), "jei.aof_industry.info.sticky_note");
+        for (var i : List.of(Registry.GEAR_FRAGMENT, Registry.LOST_BLUEPRINT)) info(r, i.get(), "jei.aof_industry.info." + i.getId().getPath());
         for (var l : Registry.SKY_LANTERNS) info(r, l.get(), "jei.aof_industry.info.sky_lantern");
         Registry.GLOBES.values().forEach(g -> info(r, g.get(), "jei.aof_industry.info.snow_globe"));
         for (var i : java.util.List.of(Registry.CLOCKWORK_SHAPE, Registry.CHAIN_SHAPE, Registry.LENS_SHAPE)) info(r, i.get(), "jei.aof_industry.info.rare_shapes");

@@ -88,6 +88,9 @@ def run():
     e.put(4, 4, 4, 'aof_industry:broken_telescope[facing=north]')
     for (x, z) in ((2, 2), (6, 2), (2, 6)): e.put(x, 2, z, 'minecraft:end_rod[facing=up]')
     for d in (w, n, e): d.b.finish()
+    for r, kind, zone, k in ((w, 'suspicious_gravel', lambda x, z: z <= -2 and 3 <= x <= 7, 3), (n, 'suspicious_gravel', lambda x, z: z <= -1, 3), (e, 'suspicious_sand', lambda x, z: z <= 0, 3)):       # a few brushable blocks in the ground out front
+        b = r.b.b; spots = sorted(p for p, s in b.items() if p[1] == 0 and zone(p[0], p[2]) and (p[0], 1, p[2]) not in b and parse(s)[0].split(':')[1] in ('dirt_path', 'gravel', 'coarse_dirt', 'grass_block', 'netherrack', 'blackstone', 'end_stone', 'rooted_dirt', 'polished_blackstone', 'soul_soil', 'crimson_nylium'))
+        for i in range(k): b[spots[(i * 2 + 1) * len(spots) // (k * 2)]] = f'minecraft:{kind}[dusted=0]'
     return w, n, e
 
 
@@ -102,7 +105,9 @@ def trim(r, kind):
     return r
 
 
-NBT = {'minecraft:chest': lambda k, i: {'id': 'minecraft:chest', 'LootTable': f'aof_industry:chests/workshop_{k}' + ('' if i == 0 else '_store')},
+_DUG = lambda k, i: {'id': 'minecraft:brushable_block', 'LootTable': 'aof_industry:archaeology/workshop'}
+NBT = {'minecraft:suspicious_gravel': _DUG, 'minecraft:suspicious_sand': _DUG,
+       'minecraft:chest': lambda k, i: {'id': 'minecraft:chest', 'LootTable': f'aof_industry:chests/workshop_{k}' + ('' if i == 0 else '_store')},
        'minecraft:barrel': lambda k, i: {'id': 'minecraft:barrel', 'LootTable': f'aof_industry:chests/workshop_{k}_store'},
        'minecraft:lectern': lambda k, i: {'id': 'minecraft:lectern', 'Page': 0, 'Book': {'id': 'aof_industry:workshop_notes', 'Count': ('b', 1), 'tag': {'Workshop': k}}}}
 

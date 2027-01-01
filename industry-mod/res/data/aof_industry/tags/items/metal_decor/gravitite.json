@@ -1,0 +1,29 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "aof_industry:gravitite_plating",
+   "required": false
+  },
+  {
+   "id": "aof_industry:riveted_gravitite",
+   "required": false
+  },
+  {
+   "id": "aof_industry:cut_gravitite",
+   "required": false
+  },
+  {
+   "id": "aof_industry:gravitite_checker_plate",
+   "required": false
+  },
+  {
+   "id": "aof_industry:gravitite_tiles",
+   "required": false
+  },
+  {
+   "id": "aof_industry:gravitite_pillar",
+   "required": false
+  }
+ ]
+}

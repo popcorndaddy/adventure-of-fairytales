@@ -1,0 +1,29 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "aof_industry:silver_plating",
+   "required": false
+  },
+  {
+   "id": "aof_industry:riveted_silver",
+   "required": false
+  },
+  {
+   "id": "aof_industry:cut_silver",
+   "required": false
+  },
+  {
+   "id": "aof_industry:silver_checker_plate",
+   "required": false
+  },
+  {
+   "id": "aof_industry:silver_tiles",
+   "required": false
+  },
+  {
+   "id": "aof_industry:silver_pillar",
+   "required": false
+  }
+ ]
+}

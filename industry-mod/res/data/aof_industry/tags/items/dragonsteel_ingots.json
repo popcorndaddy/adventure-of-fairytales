@@ -1,0 +1,33 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "iceandfire:dragonsteel_fire_ingot",
+   "required": false
+  },
+  {
+   "id": "iceandfire:dragonsteel_ice_ingot",
+   "required": false
+  },
+  {
+   "id": "iceandfire:dragonsteel_lightning_ingot",
+   "required": false
+  },
+  {
+   "id": "iceandfire:dragonsteel_astral_ingot",
+   "required": false
+  },
+  {
+   "id": "iceandfire:dragonsteel_dune_ingot",
+   "required": false
+  },
+  {
+   "id": "iceandfire:dragonsteel_thorn_ingot",
+   "required": false
+  },
+  {
+   "id": "iceandfire:dragonsteel_umbral_ingot",
+   "required": false
+  }
+ ]
+}

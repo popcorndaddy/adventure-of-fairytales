@@ -1,0 +1,29 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "aof_industry:ironwood_plating",
+   "required": false
+  },
+  {
+   "id": "aof_industry:riveted_ironwood",
+   "required": false
+  },
+  {
+   "id": "aof_industry:cut_ironwood",
+   "required": false
+  },
+  {
+   "id": "aof_industry:ironwood_checker_plate",
+   "required": false
+  },
+  {
+   "id": "aof_industry:ironwood_tiles",
+   "required": false
+  },
+  {
+   "id": "aof_industry:ironwood_pillar",
+   "required": false
+  }
+ ]
+}

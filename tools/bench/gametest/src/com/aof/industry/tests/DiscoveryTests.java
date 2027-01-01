@@ -104,4 +104,13 @@ public class DiscoveryTests {
             var r = RandomSource.create(3); for (int i = 0; i < 20; i++) { var o = t.get(5)[0].getOffer(v, r); is(o != null && BlueprintItem.plan(o.getResult(), h.getLevel()) != null, "a blueprint"); String n = BlueprintItem.recipe(o.getResult()).getPath(); is(!List.of("clock_tower", "nether_outpost", "end_watch", "castle_keep").contains(n.substring(n.lastIndexOf('/') + 1)), "never a found-only one"); }
         });
     }
+    @InGame(ticks = 20)
+    public static void ruinsGiveUpOldThings(GameTestHelper h) {
+        var l = h.getLevel(); double was = com.aof.industry.ServerConfig.BRUSH_CHANCE.get(); com.aof.industry.ServerConfig.BRUSH_CHANCE.set(1.0);
+        var t = l.getServer().getLootData().getLootTable(new ResourceLocation("minecraft", "archaeology/desert_well")); var p = new net.minecraft.world.level.storage.loot.LootParams.Builder(l).withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, net.minecraft.world.phys.Vec3.ZERO).create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.CHEST);
+        var seen = new java.util.HashSet<net.minecraft.world.item.Item>(); for (int i = 0; i < 300; i++) { var got = t.getRandomItems(p, i + 1L); is(got.size() == 1, "one thing each: " + got); seen.add(got.get(0).getItem()); } com.aof.industry.ServerConfig.BRUSH_CHANCE.set(was);
+        is(seen.equals(java.util.Set.of(Registry.GEAR_FRAGMENT.get(), Registry.LOST_BLUEPRINT.get(), Registry.CYLINDERS.get("cinder").get())), "all three: " + seen); is(l.getServer().getLootData().getLootTable(new ResourceLocation("aof_industry", "archaeology/workshop")) != net.minecraft.world.level.storage.loot.LootTable.EMPTY, "the workshops' own");
+        var who = DecorTests.hand(h, new net.minecraft.world.item.ItemStack(Registry.LOST_BLUEPRINT.get())); who.getInventory().setItem(5, new net.minecraft.world.item.ItemStack(Registry.CLOCKWORK_SHAPE.get())); who.getInventory().setItem(6, new net.minecraft.world.item.ItemStack(Registry.CHAIN_SHAPE.get()));
+        var got = who.getMainHandItem().use(l, who, net.minecraft.world.InteractionHand.MAIN_HAND).getObject(); is(got.is(Registry.LENS_SHAPE.get()), "the one you don't have: " + got); h.succeed();
+    }
 }

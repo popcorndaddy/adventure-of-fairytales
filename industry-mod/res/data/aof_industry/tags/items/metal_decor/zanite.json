@@ -1,0 +1,29 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "aof_industry:zanite_plating",
+   "required": false
+  },
+  {
+   "id": "aof_industry:riveted_zanite",
+   "required": false
+  },
+  {
+   "id": "aof_industry:cut_zanite",
+   "required": false
+  },
+  {
+   "id": "aof_industry:zanite_checker_plate",
+   "required": false
+  },
+  {
+   "id": "aof_industry:zanite_tiles",
+   "required": false
+  },
+  {
+   "id": "aof_industry:zanite_pillar",
+   "required": false
+  }
+ ]
+}

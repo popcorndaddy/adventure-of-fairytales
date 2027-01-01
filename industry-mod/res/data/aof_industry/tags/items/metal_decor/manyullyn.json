@@ -1,0 +1,29 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "aof_industry:manyullyn_plating",
+   "required": false
+  },
+  {
+   "id": "aof_industry:riveted_manyullyn",
+   "required": false
+  },
+  {
+   "id": "aof_industry:cut_manyullyn",
+   "required": false
+  },
+  {
+   "id": "aof_industry:manyullyn_checker_plate",
+   "required": false
+  },
+  {
+   "id": "aof_industry:manyullyn_tiles",
+   "required": false
+  },
+  {
+   "id": "aof_industry:manyullyn_pillar",
+   "required": false
+  }
+ ]
+}

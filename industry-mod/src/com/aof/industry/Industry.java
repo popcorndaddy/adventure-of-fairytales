@@ -27,6 +27,7 @@ public final class Industry {
         MinecraftForge.EVENT_BUS.addListener(com.aof.industry.ore.SiftingTableBlock::brushing);
         MinecraftForge.EVENT_BUS.addListener(com.aof.industry.bin.BinBlock::leftClick);
         MinecraftForge.EVENT_BUS.addListener(DebugCommand::register);
+        MinecraftForge.EVENT_BUS.addListener(com.aof.industry.compat.EnderChests::placed);
         MinecraftForge.EVENT_BUS.addListener(com.aof.industry.mail.PostOffice::tick);
         MinecraftForge.EVENT_BUS.addListener(com.aof.industry.discovery.Workshops::takeNotes);
         MinecraftForge.EVENT_BUS.addListener(com.aof.industry.discovery.Artificers::trades);

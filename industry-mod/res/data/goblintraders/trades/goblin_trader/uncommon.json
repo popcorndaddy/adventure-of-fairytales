@@ -1,0 +1,33 @@
+{
+ "replace": false,
+ "trades": [
+  {
+   "type": "goblintraders:basic",
+   "experience": 4,
+   "max_trades": 12,
+   "offer_item": {
+    "count": 2,
+    "item": "aof_industry:emberbrass_gear"
+   },
+   "payment_item": {
+    "count": 3,
+    "item": "minecraft:emerald"
+   },
+   "price_multiplier": 0.0
+  },
+  {
+   "type": "goblintraders:basic",
+   "experience": 4,
+   "max_trades": 12,
+   "offer_item": {
+    "count": 3,
+    "item": "aof_industry:steel_plate"
+   },
+   "payment_item": {
+    "count": 3,
+    "item": "minecraft:emerald"
+   },
+   "price_multiplier": 0.0
+  }
+ ]
+}

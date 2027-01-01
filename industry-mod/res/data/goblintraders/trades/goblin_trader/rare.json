@@ -1,0 +1,47 @@
+{
+ "replace": false,
+ "trades": [
+  {
+   "type": "goblintraders:basic",
+   "experience": 12,
+   "max_trades": 2,
+   "offer_item": {
+    "count": 1,
+    "item": "aof_industry:music_cylinder_tinker"
+   },
+   "payment_item": {
+    "count": 6,
+    "item": "minecraft:emerald"
+   },
+   "price_multiplier": 0.0
+  },
+  {
+   "type": "goblintraders:basic",
+   "experience": 12,
+   "max_trades": 2,
+   "offer_item": {
+    "count": 1,
+    "item": "aof_industry:music_cylinder_brass"
+   },
+   "payment_item": {
+    "count": 6,
+    "item": "minecraft:emerald"
+   },
+   "price_multiplier": 0.0
+  },
+  {
+   "type": "goblintraders:basic",
+   "experience": 12,
+   "max_trades": 2,
+   "offer_item": {
+    "count": 1,
+    "item": "aof_industry:music_cylinder_spindle"
+   },
+   "payment_item": {
+    "count": 6,
+    "item": "minecraft:emerald"
+   },
+   "price_multiplier": 0.0
+  }
+ ]
+}

@@ -352,7 +352,7 @@ public final class Registry {
             () -> BlockEntityType.Builder.of(com.aof.industry.blueprint.BuildersStakeBlockEntity::new, BUILDERS_STAKE.get()).build(null));
     public static final DeferredRegister<com.mojang.serialization.Codec<? extends net.minecraftforge.common.loot.IGlobalLootModifier>> LOOT_MODIFIERS =
             DeferredRegister.create(ForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, Industry.MODID);
-    static { LOOT_MODIFIERS.register("chest_finds", com.aof.industry.music.ChestFinds.CODEC); }
+    static { LOOT_MODIFIERS.register("chest_finds", com.aof.industry.music.ChestFinds.CODEC); LOOT_MODIFIERS.register("brushing_finds", com.aof.industry.discovery.BrushFinds.CODEC); }
     public static final RegistryObject<com.mojang.serialization.Codec<com.aof.industry.blueprint.FoundBlueprints>> FOUND_BLUEPRINTS =
             LOOT_MODIFIERS.register("found_blueprints", com.aof.industry.blueprint.FoundBlueprints.CODEC);
 
@@ -479,6 +479,7 @@ public final class Registry {
     public static final RegistryObject<Item> WORKSHOP_NOTES = ITEMS.register("workshop_notes", () -> new com.aof.industry.discovery.WorkshopNotesItem(new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Block> BROKEN_TELESCOPE = block("broken_telescope", () -> new com.aof.industry.discovery.TelescopeBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).strength(1.5f, 3f).sound(SoundType.METAL).noOcclusion()));
+    public static final RegistryObject<Item> GEAR_FRAGMENT = item("gear_fragment"), LOST_BLUEPRINT = ITEMS.register("lost_blueprint", () -> new com.aof.industry.discovery.LostBlueprintItem(new Item.Properties().stacksTo(16).rarity(net.minecraft.world.item.Rarity.RARE)));
     public static final RegistryObject<Item> CLOCKWORK = item("clockwork"), CINDERITE_CHAIN = item("cinderite_chain"), VOID_LENS = item("void_lens");
     // ---- gear (the full pass, batch 6): made on the anvil ----
     public static final RegistryObject<Item> BUILDERS_WAND = ITEMS.register("builders_wand", () -> new com.aof.industry.gear.BuildersWandItem(new Item.Properties().stacksTo(1)));
@@ -541,7 +542,7 @@ public final class Registry {
     public static final RegistryObject<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.aof_industry"))
             .icon(() -> new ItemStack(MOONSILVER_INGOT.get()))
-            .displayItems((params, out) -> ITEMS.getEntries().forEach(e -> { if (e == WORKSHOP_NOTES) for (var k : com.aof.industry.discovery.Workshops.Kind.values()) out.accept(com.aof.industry.discovery.WorkshopNotesItem.of(k)); else if (e == PICTURE_STICKER) { } else if (GLOBES.entrySet().stream().anyMatch(g -> g.getValue().getId().equals(e.getId()) && !GLOBE_PLACES.get(g.getKey()).isEmpty() && !net.minecraftforge.fml.ModList.get().isLoaded(GLOBE_PLACES.get(g.getKey())))) { } else if (e != BLUEPRINT && !Registry.CUT.contains(e)) out.accept(e.get()); }))   // a Blueprint needs a building on it
+            .displayItems((params, out) -> ITEMS.getEntries().forEach(e -> { if (e == WORKSHOP_NOTES) for (var k : com.aof.industry.discovery.Workshops.Kind.values()) out.accept(com.aof.industry.discovery.WorkshopNotesItem.of(k)); else if (e == PICTURE_STICKER || com.aof.industry.decor.Decor.hidden(e.getId().getPath())) { } else if (GLOBES.entrySet().stream().anyMatch(g -> g.getValue().getId().equals(e.getId()) && !GLOBE_PLACES.get(g.getKey()).isEmpty() && !net.minecraftforge.fml.ModList.get().isLoaded(GLOBE_PLACES.get(g.getKey())))) { } else if (e != BLUEPRINT && !Registry.CUT.contains(e)) out.accept(e.get()); }))   // a Blueprint needs a building on it
             .build());
 
     // ---- cut in the full pass: only what's left of them in old worlds (cut/CutBlock) ----

@@ -15,7 +15,7 @@ def patterns(m,N,art,block,ingot,cond=None,skip=()):
         b=i%m
         if k in skip: made.append(skip[k]); continue
         made.append(ID+b); tex(f'v2:{art}_{k}',b)
-        if k=='pillar': tex(f'v2:{art}_pillar_top',b+'_top'); column(b,b,b+'_top')
+        if k=='pillar': tex(f'v2:{art}_pillar_top' if texsrc(f'v2:{art}_pillar_top').exists() else f'v2:{art}_ptop',b+'_top'); column(b,b,b+'_top')
         else: cube(b,b); simple(b)
         done(b,t%N)
     tag(f'aof_industry/items/metal_decor/{m}',*(made if not cond else [{'id':x,'required':False} for x in made]))
