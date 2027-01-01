@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "axis=y": {
+   "model": "aof_industry:block/copper_pillar"
+  },
+  "axis=z": {
+   "model": "aof_industry:block/copper_pillar",
+   "x": 90
+  },
+  "axis=x": {
+   "model": "aof_industry:block/copper_pillar",
+   "x": 90,
+   "y": 90
+  }
+ }
+}

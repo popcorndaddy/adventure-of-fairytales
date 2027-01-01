@@ -1,0 +1,631 @@
+{
+ "multipart": [
+  {
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_pane"
+   }
+  },
+  {
+   "when": {
+    "up": "false"
+   },
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_up"
+   }
+  },
+  {
+   "when": {
+    "down": "false"
+   },
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_down"
+   }
+  },
+  {
+   "when": {
+    "east": "false"
+   },
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_east"
+   }
+  },
+  {
+   "when": {
+    "west": "false"
+   },
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_west"
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "up": "false"
+     },
+     {
+      "east": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_up_east"
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "up": "false"
+     },
+     {
+      "west": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_up_west"
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "down": "false"
+     },
+     {
+      "east": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_down_east"
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "down": "false"
+     },
+     {
+      "west": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_down_west"
+   }
+  },
+  {
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_pane",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "up": "false"
+   },
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_up",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "down": "false"
+   },
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_down",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "south": "false"
+   },
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_east",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "north": "false"
+   },
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_west",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "up": "false"
+     },
+     {
+      "south": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_up_east",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "up": "false"
+     },
+     {
+      "north": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_up_west",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "down": "false"
+     },
+     {
+      "south": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_down_east",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "down": "false"
+     },
+     {
+      "north": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_down_west",
+    "y": 90
+   }
+  },
+  {
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_pane",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "up": "false"
+   },
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_up",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "down": "false"
+   },
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_down",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "west": "false"
+   },
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_east",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "east": "false"
+   },
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_west",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "up": "false"
+     },
+     {
+      "west": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_up_east",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "up": "false"
+     },
+     {
+      "east": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_up_west",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "down": "false"
+     },
+     {
+      "west": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_down_east",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "down": "false"
+     },
+     {
+      "east": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_down_west",
+    "y": 180
+   }
+  },
+  {
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_pane",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "up": "false"
+   },
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_up",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "down": "false"
+   },
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_down",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "north": "false"
+   },
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_east",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "south": "false"
+   },
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_west",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "up": "false"
+     },
+     {
+      "north": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_up_east",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "up": "false"
+     },
+     {
+      "south": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_up_west",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "down": "false"
+     },
+     {
+      "north": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_down_east",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "down": "false"
+     },
+     {
+      "south": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_down_west",
+    "y": 270
+   }
+  },
+  {
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_pane",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "north": "false"
+   },
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_up",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "south": "false"
+   },
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_down",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "east": "false"
+   },
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_east",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "west": "false"
+   },
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_west",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "north": "false"
+     },
+     {
+      "east": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_up_east",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "north": "false"
+     },
+     {
+      "west": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_up_west",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "south": "false"
+     },
+     {
+      "east": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_down_east",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "south": "false"
+     },
+     {
+      "west": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_down_west",
+    "x": 90
+   }
+  },
+  {
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_pane",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "south": "false"
+   },
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_up",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "north": "false"
+   },
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_down",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "east": "false"
+   },
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_east",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "west": "false"
+   },
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_west",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "south": "false"
+     },
+     {
+      "east": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_up_east",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "south": "false"
+     },
+     {
+      "west": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_up_west",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "north": "false"
+     },
+     {
+      "east": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_down_east",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "north": "false"
+     },
+     {
+      "west": "false"
+     }
+    ]
+   },
+   "apply": {
+    "model": "aof_industry:block/moonsilver_framed_glass_down_west",
+    "x": 270
+   }
+  }
+ ]
+}

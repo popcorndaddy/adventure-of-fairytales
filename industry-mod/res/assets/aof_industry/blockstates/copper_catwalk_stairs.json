@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "aof_industry:block/copper_catwalk_stairs"
+  },
+  "facing=east": {
+   "model": "aof_industry:block/copper_catwalk_stairs",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "aof_industry:block/copper_catwalk_stairs",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "aof_industry:block/copper_catwalk_stairs",
+   "y": 270
+  }
+ }
+}

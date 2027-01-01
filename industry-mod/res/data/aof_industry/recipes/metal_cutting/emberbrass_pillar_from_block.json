@@ -1,0 +1,8 @@
+{
+ "type": "aof_industry:metal_cutting",
+ "ingredient": {
+  "tag": "forge:storage_blocks/emberbrass"
+ },
+ "result": "aof_industry:emberbrass_pillar",
+ "count": 8
+}

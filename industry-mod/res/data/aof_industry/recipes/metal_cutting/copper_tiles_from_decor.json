@@ -1,0 +1,8 @@
+{
+ "type": "aof_industry:metal_cutting",
+ "ingredient": {
+  "tag": "aof_industry:metal_decor/copper"
+ },
+ "result": "aof_industry:copper_tiles",
+ "count": 1
+}

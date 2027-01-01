@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "the_bumblezone"
+  }
+ ],
+ "category": "misc",
+ "pattern": [
+  " G ",
+  "GXG",
+  "WWW"
+ ],
+ "key": {
+  "G": {
+   "tag": "forge:glass/colorless"
+  },
+  "X": {
+   "item": "the_bumblezone:porous_honeycomb_block"
+  },
+  "W": {
+   "item": "minecraft:dark_oak_planks"
+  }
+ },
+ "result": {
+  "item": "aof_industry:snow_globe_bumblezone"
+ }
+}

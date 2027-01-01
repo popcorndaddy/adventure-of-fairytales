@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "GGG",
+  "GMG",
+  "GGG"
+ ],
+ "key": {
+  "G": {
+   "tag": "forge:glass/colorless"
+  },
+  "M": {
+   "tag": "forge:ingots/steel"
+  }
+ },
+ "result": {
+  "item": "aof_industry:steel_framed_glass",
+  "count": 8
+ }
+}

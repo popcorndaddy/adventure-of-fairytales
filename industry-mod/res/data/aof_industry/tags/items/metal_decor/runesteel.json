@@ -1,0 +1,11 @@
+{
+ "replace": false,
+ "values": [
+  "aof_industry:runesteel_plating",
+  "aof_industry:riveted_runesteel",
+  "aof_industry:cut_runesteel",
+  "aof_industry:runesteel_checker_plate",
+  "aof_industry:runesteel_tiles",
+  "aof_industry:runesteel_pillar"
+ ]
+}

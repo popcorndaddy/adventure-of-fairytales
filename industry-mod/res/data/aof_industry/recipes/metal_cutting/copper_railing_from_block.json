@@ -1,0 +1,8 @@
+{
+ "type": "aof_industry:metal_cutting",
+ "ingredient": {
+  "tag": "forge:storage_blocks/copper"
+ },
+ "result": "aof_industry:copper_railing",
+ "count": 16
+}

@@ -1,0 +1,11 @@
+{
+ "replace": false,
+ "values": [
+  "aof_industry:iron_framed_glass",
+  "aof_industry:copper_framed_glass",
+  "aof_industry:gold_framed_glass",
+  "aof_industry:emberbrass_framed_glass",
+  "aof_industry:moonsilver_framed_glass",
+  "aof_industry:steel_framed_glass"
+ ]
+}

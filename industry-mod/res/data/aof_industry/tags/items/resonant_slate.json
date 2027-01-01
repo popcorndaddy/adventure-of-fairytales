@@ -1,0 +1,11 @@
+{
+ "replace": false,
+ "values": [
+  "aof_industry:cobbled_resonant_slate",
+  "aof_industry:polished_resonant_slate",
+  "aof_industry:resonant_slate_bricks",
+  "aof_industry:resonant_slate_tiles",
+  "aof_industry:chiseled_resonant_slate",
+  "aof_industry:resonant_slate"
+ ]
+}

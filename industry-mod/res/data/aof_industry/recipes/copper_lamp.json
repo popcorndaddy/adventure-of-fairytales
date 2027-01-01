@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " N ",
+  "RGR",
+  " N "
+ ],
+ "key": {
+  "N": {
+   "tag": "forge:ingots/copper"
+  },
+  "R": {
+   "tag": "forge:dusts/redstone"
+  },
+  "G": {
+   "tag": "forge:dusts/glowstone"
+  }
+ },
+ "result": {
+  "item": "aof_industry:copper_lamp",
+  "count": 2
+ }
+}

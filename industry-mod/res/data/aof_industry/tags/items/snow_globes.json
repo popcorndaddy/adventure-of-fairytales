@@ -1,0 +1,22 @@
+{
+ "replace": false,
+ "values": [
+  "aof_industry:snow_globe_plains",
+  "aof_industry:snow_globe_taiga",
+  "aof_industry:snow_globe_desert",
+  "aof_industry:snow_globe_jungle",
+  "aof_industry:snow_globe_cherry_grove",
+  "aof_industry:snow_globe_badlands",
+  "aof_industry:snow_globe_swamp",
+  "aof_industry:snow_globe_mushroom_fields",
+  "aof_industry:snow_globe_ocean",
+  "aof_industry:snow_globe_deep_dark",
+  "aof_industry:snow_globe_nether",
+  "aof_industry:snow_globe_end",
+  "aof_industry:snow_globe_twilight",
+  "aof_industry:snow_globe_aether",
+  "aof_industry:snow_globe_alexs_caves",
+  "aof_industry:snow_globe_bumblezone",
+  "aof_industry:snow_globe_otherside"
+ ]
+}

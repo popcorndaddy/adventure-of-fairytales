@@ -1,0 +1,44 @@
+{
+ "multipart": [
+  {
+   "apply": {
+    "model": "aof_industry:block/copper_catwalk"
+   }
+  },
+  {
+   "when": {
+    "north": "true"
+   },
+   "apply": {
+    "model": "aof_industry:block/copper_catwalk_railing"
+   }
+  },
+  {
+   "when": {
+    "east": "true"
+   },
+   "apply": {
+    "model": "aof_industry:block/copper_catwalk_railing",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "south": "true"
+   },
+   "apply": {
+    "model": "aof_industry:block/copper_catwalk_railing",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "west": "true"
+   },
+   "apply": {
+    "model": "aof_industry:block/copper_catwalk_railing",
+    "y": 270
+   }
+  }
+ ]
+}

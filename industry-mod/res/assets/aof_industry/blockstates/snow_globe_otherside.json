@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "aof_industry:block/snow_globe_otherside"
+  },
+  "facing=east": {
+   "model": "aof_industry:block/snow_globe_otherside",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "aof_industry:block/snow_globe_otherside",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "aof_industry:block/snow_globe_otherside",
+   "y": 270
+  }
+ }
+}

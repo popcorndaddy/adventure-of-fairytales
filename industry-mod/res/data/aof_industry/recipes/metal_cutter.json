@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " I ",
+  "SSS",
+  "I I"
+ ],
+ "key": {
+  "I": {
+   "tag": "forge:ingots/iron"
+  },
+  "S": {
+   "item": "minecraft:smooth_stone"
+  }
+ },
+ "result": {
+  "item": "aof_industry:metal_cutter"
+ }
+}

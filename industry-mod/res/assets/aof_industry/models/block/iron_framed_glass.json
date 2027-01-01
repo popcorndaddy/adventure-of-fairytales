@@ -1,0 +1,1 @@
+{"parent": "minecraft:block/cube_all", "render_type": "minecraft:cutout", "textures": {"all": "aof_industry:block/iron_framed_glass"}}

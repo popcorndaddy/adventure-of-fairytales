@@ -1,0 +1,8 @@
+{
+ "type": "aof_industry:metal_cutting",
+ "ingredient": {
+  "tag": "aof_industry:metal_decor/runesteel"
+ },
+ "result": "aof_industry:cut_runesteel",
+ "count": 1
+}

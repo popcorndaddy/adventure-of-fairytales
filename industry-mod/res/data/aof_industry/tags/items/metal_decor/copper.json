@@ -1,0 +1,11 @@
+{
+ "replace": false,
+ "values": [
+  "aof_industry:copper_plating",
+  "aof_industry:riveted_copper",
+  "minecraft:cut_copper",
+  "aof_industry:copper_checker_plate",
+  "aof_industry:copper_tiles",
+  "aof_industry:copper_pillar"
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": {
+  "tag": "aof_industry:resonant_slate"
+ },
+ "result": "aof_industry:chiseled_resonant_slate",
+ "count": 1
+}

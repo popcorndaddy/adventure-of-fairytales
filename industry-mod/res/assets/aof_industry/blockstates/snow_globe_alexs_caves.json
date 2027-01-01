@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "aof_industry:block/snow_globe_alexs_caves"
+  },
+  "facing=east": {
+   "model": "aof_industry:block/snow_globe_alexs_caves",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "aof_industry:block/snow_globe_alexs_caves",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "aof_industry:block/snow_globe_alexs_caves",
+   "y": 270
+  }
+ }
+}

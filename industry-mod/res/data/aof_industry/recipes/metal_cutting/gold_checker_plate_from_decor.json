@@ -1,0 +1,8 @@
+{
+ "type": "aof_industry:metal_cutting",
+ "ingredient": {
+  "tag": "aof_industry:metal_decor/gold"
+ },
+ "result": "aof_industry:gold_checker_plate",
+ "count": 1
+}

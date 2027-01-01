@@ -1,0 +1,11 @@
+{
+ "replace": false,
+ "values": [
+  "aof_industry:gold_plating",
+  "aof_industry:riveted_gold",
+  "aof_industry:cut_gold",
+  "aof_industry:gold_checker_plate",
+  "aof_industry:gold_tiles",
+  "aof_industry:gold_pillar"
+ ]
+}

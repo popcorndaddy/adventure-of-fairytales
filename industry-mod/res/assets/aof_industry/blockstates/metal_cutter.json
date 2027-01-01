@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=north,other=false": {
+   "model": "aof_industry:block/metal_cutter_left"
+  },
+  "facing=north,other=true": {
+   "model": "aof_industry:block/metal_cutter_right"
+  },
+  "facing=east,other=false": {
+   "model": "aof_industry:block/metal_cutter_left",
+   "y": 90
+  },
+  "facing=east,other=true": {
+   "model": "aof_industry:block/metal_cutter_right",
+   "y": 90
+  },
+  "facing=south,other=false": {
+   "model": "aof_industry:block/metal_cutter_left",
+   "y": 180
+  },
+  "facing=south,other=true": {
+   "model": "aof_industry:block/metal_cutter_right",
+   "y": 180
+  },
+  "facing=west,other=false": {
+   "model": "aof_industry:block/metal_cutter_left",
+   "y": 270
+  },
+  "facing=west,other=true": {
+   "model": "aof_industry:block/metal_cutter_right",
+   "y": 270
+  }
+ }
+}

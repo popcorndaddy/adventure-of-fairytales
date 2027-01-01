@@ -1,0 +1,8 @@
+{
+ "type": "aof_industry:metal_cutting",
+ "ingredient": {
+  "tag": "forge:ingots/copper"
+ },
+ "result": "aof_industry:copper_checker_plate",
+ "count": 1
+}

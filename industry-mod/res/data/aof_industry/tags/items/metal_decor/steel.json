@@ -1,0 +1,11 @@
+{
+ "replace": false,
+ "values": [
+  "aof_industry:steel_plating",
+  "aof_industry:riveted_steel",
+  "aof_industry:cut_steel",
+  "aof_industry:steel_checker_plate",
+  "aof_industry:steel_tiles",
+  "aof_industry:steel_pillar"
+ ]
+}

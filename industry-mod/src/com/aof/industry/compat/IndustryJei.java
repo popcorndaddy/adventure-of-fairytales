@@ -44,6 +44,7 @@ public final class IndustryJei implements IModPlugin {
     public static final RecipeType<ChanceCategory.Roll> BRUSHING = RecipeType.create("aof_industry", "brushing_finds", ChanceCategory.Roll.class);
     public static final RecipeType<com.aof.industry.rune.RuneRitualRecipe> RUNE_RITUAL = RecipeType.create("aof_industry", "rune_ritual", com.aof.industry.rune.RuneRitualRecipe.class);
     public static final RecipeType<com.aof.industry.blueprint.BlueprintRecipe> BLUEPRINTS = RecipeType.create("aof_industry", "blueprint", com.aof.industry.blueprint.BlueprintRecipe.class);
+    public static final RecipeType<com.aof.industry.decor.MetalCutting> CUTTING = RecipeType.create("aof_industry", "metal_cutting", com.aof.industry.decor.MetalCutting.class);
     public static final RecipeType<com.aof.industry.anvil.GearForgingRecipe> GEAR = RecipeType.create("aof_industry", "gear_forging", com.aof.industry.anvil.GearForgingRecipe.class);
     public static final RecipeType<com.aof.industry.anvil.HammeringRecipe> HAMMERING = RecipeType.create("aof_industry", "hammering", com.aof.industry.anvil.HammeringRecipe.class);
 
@@ -54,6 +55,7 @@ public final class IndustryJei implements IModPlugin {
                 new PressCategory(r.getJeiHelpers().getGuiHelper(), ALLOYING, Registry.ALLOY_CRUCIBLE.get(), "jei.aof_industry.alloying"),
                 new PressCategory(r.getJeiHelpers().getGuiHelper(), CRUSHING, Registry.CRUSHER.get(), "jei.aof_industry.crushing"),
                 new GearCategory(r.getJeiHelpers().getGuiHelper()), new SiftCategory(r.getJeiHelpers().getGuiHelper()));
+        r.addRecipeCategories(new CuttingCategory(r.getJeiHelpers().getGuiHelper()));
         r.addRecipeCategories(new HammerCategory(r.getJeiHelpers().getGuiHelper()));
         r.addRecipeCategories(new RitualCategory(r.getJeiHelpers().getGuiHelper()));
         r.addRecipeCategories(new BlueprintCategory(r.getJeiHelpers().getGuiHelper()));
@@ -67,6 +69,7 @@ public final class IndustryJei implements IModPlugin {
         if (level != null) r.addRecipes(ALLOYING, level.getRecipeManager().getAllRecipesFor(Registry.ALLOYING.get()));
         if (level != null) r.addRecipes(CRUSHING, level.getRecipeManager().getAllRecipesFor(Registry.CRUSHING.get()));
         if (level != null) r.addRecipes(SIFTING, level.getRecipeManager().getAllRecipesFor(Registry.SIFTING.get()));
+        if (level != null) r.addRecipes(CUTTING, level.getRecipeManager().getAllRecipesFor(Registry.METAL_CUTTING.get()));
         r.addRecipes(HAMMERING, hammering(level));
         if (level != null) r.addRecipes(GEAR, level.getRecipeManager().getAllRecipesFor(Registry.GEAR_FORGING.get()));
         if (level != null) r.addRecipes(RUNE_RITUAL, level.getRecipeManager().getAllRecipesFor(Registry.RUNE_RITUAL.get()));
@@ -76,6 +79,11 @@ public final class IndustryJei implements IModPlugin {
                 .sorted(java.util.Comparator.comparing((com.aof.industry.blueprint.BlueprintRecipe b) -> b.found()).thenComparing(b -> com.aof.industry.blueprint.BlueprintItem.buildingName(b.getId()).getString())).toList());
         info(r, Registry.ARTIFICERS_ANVIL.get(), "jei.aof_industry.info.anvil");
         info(r, Registry.ARTIFICERS_WRENCH.get(), "jei.aof_industry.info.wrench");
+        info(r, Registry.METAL_CUTTER.get(), "jei.aof_industry.info.metal_cutter"); info(r, Registry.TELESCOPE.get(), "jei.aof_industry.info.telescope"); info(r, Registry.WALL_CLOCK.get(), "jei.aof_industry.info.wall_clock");
+        info(r, Registry.TOOL_RACK.get(), "jei.aof_industry.info.tool_rack"); info(r, Registry.RAIN_BARREL.get(), "jei.aof_industry.info.rain_barrel");
+        for (String m : List.of("iron", "copper")) info(r, com.aof.industry.decor.Decor.BLOCKS.get(m + "_railing").get(), "jei.aof_industry.info.railing");
+        for (var l : Registry.SKY_LANTERNS) info(r, l.get(), "jei.aof_industry.info.sky_lantern");
+        Registry.GLOBES.values().forEach(g -> info(r, g.get(), "jei.aof_industry.info.snow_globe"));
         for (var i : java.util.List.of(Registry.CLOCKWORK_SHAPE, Registry.CHAIN_SHAPE, Registry.LENS_SHAPE)) info(r, i.get(), "jei.aof_industry.info.rare_shapes");
         info(r, Registry.WORKSHOP_NOTES.get(), "jei.aof_industry.info.workshop_notes");
         info(r, Registry.PARTS_POUCH.get(), "jei.aof_industry.info.pouch"); info(r, Registry.VOID_POUCH.get(), "jei.aof_industry.info.void_pouch"); info(r, Registry.VOID_LINK.get(), "jei.aof_industry.info.void_link");
@@ -193,6 +201,7 @@ public final class IndustryJei implements IModPlugin {
 
     @Override public void registerRecipeCatalysts(IRecipeCatalystRegistration r) {
         for (ItemLike p : presses()) r.addRecipeCatalyst(new ItemStack(p), PRESSING);
+        r.addRecipeCatalyst(new ItemStack(Registry.METAL_CUTTER.get()), CUTTING);
         r.addRecipeCatalyst(new ItemStack(Registry.ALLOY_CRUCIBLE.get()), ALLOYING);
         r.addRecipeCatalyst(new ItemStack(Registry.CRUSHER.get()), CRUSHING);
         r.addRecipeCatalyst(new ItemStack(Registry.SIFTING_TABLE.get()), SIFTING);

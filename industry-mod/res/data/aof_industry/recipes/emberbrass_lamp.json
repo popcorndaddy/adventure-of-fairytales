@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " N ",
+  "RGR",
+  " N "
+ ],
+ "key": {
+  "N": {
+   "tag": "forge:nuggets/emberbrass"
+  },
+  "R": {
+   "tag": "forge:dusts/redstone"
+  },
+  "G": {
+   "tag": "forge:dusts/glowstone"
+  }
+ },
+ "result": {
+  "item": "aof_industry:emberbrass_lamp",
+  "count": 2
+ }
+}

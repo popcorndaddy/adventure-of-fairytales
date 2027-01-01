@@ -217,7 +217,7 @@ public final class Registry {
         return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).forceSolidOn().noOcclusion().sound(sound).strength(1.5f)
                 .lightLevel(s -> com.aof.industry.resonance.ResonanceCrystalBlock.Drainable.light(s, light)).pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY);
     }
-    public static final RegistryObject<Block> RESONANT_SLATE = block("resonant_slate", () -> new Block(BlockBehaviour.Properties.of()
+    public static final RegistryObject<Block> RESONANT_SLATE = block("resonant_slate", () -> new net.minecraft.world.level.block.RotatedPillarBlock(BlockBehaviour.Properties.of()
             .mapColor(MapColor.DEEPSLATE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(3.0f, 6.0f).sound(SoundType.DEEPSLATE)));
     /** Quiet underfoot (calcite's sound, not amethyst's chime), so a pocket stays silent until a compass finds it. */
     public static final RegistryObject<Block> RESONANCE_BLOCK = block("resonance_block", () -> new Block(BlockBehaviour.Properties.of()
@@ -423,6 +423,31 @@ public final class Registry {
     public static final RegistryObject<Item> ARTIFICERS_WRENCH = ITEMS.register("artificers_wrench", () -> new com.aof.industry.wrench.WrenchItem(new Item.Properties()));
     public static final RegistryObject<Item> PARTS_POUCH = ITEMS.register("parts_pouch", () -> new com.aof.industry.pouch.PartsPouchItem(false, new Item.Properties()));
     public static final RegistryObject<Item> VOID_POUCH = ITEMS.register("void_pouch", () -> new com.aof.industry.pouch.PartsPouchItem(true, new Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE)));
+    // ---- decor and fun (full pass, batch 9) ----
+    public static final RegistryObject<Block> METAL_CUTTER = block("metal_cutter", () -> new com.aof.industry.decor.MetalCutterBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion()));
+    public static final RegistryObject<MenuType<com.aof.industry.decor.MetalCutterMenu>> METAL_CUTTER_MENU = MENUS.register("metal_cutter", () -> new MenuType<>(com.aof.industry.decor.MetalCutterMenu::new, net.minecraft.world.flag.FeatureFlags.VANILLA_SET));
+    public static final RegistryObject<RecipeType<com.aof.industry.decor.MetalCutting>> METAL_CUTTING = RECIPE_TYPES.register("metal_cutting", () -> RecipeType.simple(new ResourceLocation(Industry.MODID, "metal_cutting")));
+    public static final RegistryObject<RecipeSerializer<com.aof.industry.decor.MetalCutting>> METAL_CUTTING_SERIALIZER = SERIALIZERS.register("metal_cutting", com.aof.industry.decor.MetalCutting.Serializer::new);
+    static { com.aof.industry.decor.Decor.init(); }
+    private static BlockBehaviour.Properties wooden() { return BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.5f, 3f).sound(SoundType.WOOD).noOcclusion().ignitedByLava(); }
+    public static final RegistryObject<Block> TELESCOPE = block("telescope", () -> new com.aof.industry.decor.Pieces.Telescope(BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).strength(1.5f, 3f).sound(SoundType.METAL).noOcclusion()));
+    public static final RegistryObject<Block> WALL_CLOCK = block("wall_clock", () -> new com.aof.industry.decor.Pieces.WallClock(wooden().noCollission()));
+    public static final RegistryObject<BlockEntityType<com.aof.industry.decor.Pieces.WallClockEntity>> WALL_CLOCK_BE = BLOCK_ENTITIES.register("wall_clock", () -> BlockEntityType.Builder.of(com.aof.industry.decor.Pieces.WallClockEntity::new, WALL_CLOCK.get()).build(null));
+    public static final RegistryObject<Block> TOOL_RACK = block("tool_rack", () -> new com.aof.industry.decor.Pieces.ToolRack(wooden().noCollission()));
+    public static final RegistryObject<BlockEntityType<com.aof.industry.decor.Pieces.ToolRackEntity>> TOOL_RACK_BE = BLOCK_ENTITIES.register("tool_rack", () -> BlockEntityType.Builder.of(com.aof.industry.decor.Pieces.ToolRackEntity::new, TOOL_RACK.get()).build(null));
+    public static final RegistryObject<Block> RAIN_BARREL = block("rain_barrel", () -> new com.aof.industry.decor.Pieces.RainBarrel(wooden().strength(2.5f)));
+    public static final RegistryObject<BlockEntityType<com.aof.industry.decor.Pieces.RainBarrelEntity>> RAIN_BARREL_BE = BLOCK_ENTITIES.register("rain_barrel", () -> BlockEntityType.Builder.of(com.aof.industry.decor.Pieces.RainBarrelEntity::new, RAIN_BARREL.get()).build(null));
+    /** Small, medium and large. */
+    public static final java.util.List<RegistryObject<Block>> SKY_LANTERNS = java.util.List.of(lantern("small_sky_lantern", 3, 5.5, 13.25, 11), lantern("sky_lantern", 4, 4, 14.75, 13), lantern("large_sky_lantern", 5, 2.5, 16, 15));
+    private static RegistryObject<Block> lantern(String n, double side, double low, double high, int light) {
+        return block(n, () -> new com.aof.industry.decor.Pieces.SkyLantern(BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).instabreak().sound(SoundType.BAMBOO).noOcclusion().noCollission().lightLevel(s -> light), side, low, high), b -> new com.aof.industry.decor.Pieces.LanternItem(b, new Item.Properties()));
+    }
+    public static final RegistryObject<RecipeSerializer<com.aof.industry.decor.Pieces.LanternDye>> LANTERN_DYE = SERIALIZERS.register("sky_lantern_dye", () -> new net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer<>(com.aof.industry.decor.Pieces.LanternDye::new));
+    /** One for each place, and the mod whose world it shows ("" for vanilla's). */
+    public static final java.util.Map<String, String> GLOBE_PLACES = com.aof.industry.decor.Decor.globes();
+    public static final java.util.Map<String, RegistryObject<Block>> GLOBES = new java.util.LinkedHashMap<>();
+    static { GLOBE_PLACES.keySet().forEach(k -> GLOBES.put(k, block("snow_globe_" + k, () -> new com.aof.industry.decor.Pieces.SnowGlobe(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(.5f).sound(SoundType.GLASS).noOcclusion().lightLevel(s -> k.equals("nether") ? 4 : 0))))); }
+
     // ---- discovery (full pass, batch 8): the abandoned workshops' rare shapes, notes and the End's broken telescope ----
     public static final RegistryObject<Item> CLOCKWORK_SHAPE = rareShape("clockwork_shape"), CHAIN_SHAPE = rareShape("chain_shape"), LENS_SHAPE = rareShape("lens_shape");
     private static RegistryObject<Item> rareShape(String n) { return ITEMS.register(n, () -> new com.aof.industry.press.ShapeItem(new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.UNCOMMON))); }
@@ -491,7 +516,7 @@ public final class Registry {
     public static final RegistryObject<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.aof_industry"))
             .icon(() -> new ItemStack(MOONSILVER_INGOT.get()))
-            .displayItems((params, out) -> ITEMS.getEntries().forEach(e -> { if (e == WORKSHOP_NOTES) for (var k : com.aof.industry.discovery.Workshops.Kind.values()) out.accept(com.aof.industry.discovery.WorkshopNotesItem.of(k)); else if (e != BLUEPRINT && !Registry.CUT.contains(e)) out.accept(e.get()); }))   // a Blueprint needs a building on it
+            .displayItems((params, out) -> ITEMS.getEntries().forEach(e -> { if (e == WORKSHOP_NOTES) for (var k : com.aof.industry.discovery.Workshops.Kind.values()) out.accept(com.aof.industry.discovery.WorkshopNotesItem.of(k)); else if (GLOBES.entrySet().stream().anyMatch(g -> g.getValue().getId().equals(e.getId()) && !GLOBE_PLACES.get(g.getKey()).isEmpty() && !net.minecraftforge.fml.ModList.get().isLoaded(GLOBE_PLACES.get(g.getKey())))) { } else if (e != BLUEPRINT && !Registry.CUT.contains(e)) out.accept(e.get()); }))   // a Blueprint needs a building on it
             .build());
 
     // ---- cut in the full pass: only what's left of them in old worlds (cut/CutBlock) ----
@@ -506,8 +531,8 @@ public final class Registry {
         CUT.add(ITEMS.register(name, () -> new com.aof.industry.cut.CutBlock.Held(b.get(), parts, makes)));
     }
 
-    private static RegistryObject<Block> block(String name, Supplier<Block> sup) { return block(name, sup, b -> new BlockItem(b, new Item.Properties())); }
-    private static RegistryObject<Block> block(String name, Supplier<Block> sup, java.util.function.Function<Block, ? extends Item> item) {
+    public static RegistryObject<Block> block(String name, Supplier<? extends Block> sup) { return block(name, sup, b -> new BlockItem(b, new Item.Properties())); }
+    private static RegistryObject<Block> block(String name, Supplier<? extends Block> sup, java.util.function.Function<Block, ? extends Item> item) {
         RegistryObject<Block> b = BLOCKS.register(name, sup);
         ITEMS.register(name, () -> item.apply(b.get()));
         return b;

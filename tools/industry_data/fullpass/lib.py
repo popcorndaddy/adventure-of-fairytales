@@ -25,6 +25,10 @@ def model(src,dst,names={},swap={},kind='block',edit=None,cutout=False,prefix=''
         if v.split(':')[0] in('v2','b2','b1'):
             x=v.split(':',1)[1]; v=tex(v,names.get(x,prefix+x))
         t[k]=v
+    for e in d['elements']:                                    # a few were drawn with the texture named on the face itself
+        for f in e['faces'].values():
+            if not f['texture'].startswith('#'):
+                v=f['texture']; x=v.split(':',1)[1]; k=x.split('/')[-1]; t[k]=v if v.startswith('minecraft:') else tex(v,names.get(x,prefix+x)); f['texture']='#'+k
     d['textures']=t; d={'parent':parent,**d} if parent else d
     if cutout: d['render_type']='minecraft:cutout'
     if edit: d=edit(d) or d

@@ -1,0 +1,8 @@
+{
+ "type": "aof_industry:metal_cutting",
+ "ingredient": {
+  "tag": "forge:ingots/gold"
+ },
+ "result": "aof_industry:gold_pillar",
+ "count": 1
+}

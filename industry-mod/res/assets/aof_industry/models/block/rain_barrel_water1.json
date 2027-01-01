@@ -1,0 +1,1 @@
+{"render_type": "minecraft:translucent", "textures": {"w": "aof_industry:block/rain_water", "particle": "aof_industry:block/rain_water"}, "elements": [{"from": [2.5, 4.5, 2.5], "to": [13.5, 4.5, 13.5], "faces": {"up": {"texture": "#w", "uv": [2.5, 2.5, 13.5, 13.5]}}}]}

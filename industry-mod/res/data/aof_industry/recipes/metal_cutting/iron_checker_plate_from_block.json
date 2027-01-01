@@ -1,0 +1,8 @@
+{
+ "type": "aof_industry:metal_cutting",
+ "ingredient": {
+  "tag": "forge:storage_blocks/iron"
+ },
+ "result": "aof_industry:iron_checker_plate",
+ "count": 8
+}

@@ -1,0 +1,8 @@
+{
+ "type": "aof_industry:metal_cutting",
+ "ingredient": {
+  "tag": "aof_industry:metal_decor/moonsilver"
+ },
+ "result": "aof_industry:moonsilver_tiles",
+ "count": 1
+}

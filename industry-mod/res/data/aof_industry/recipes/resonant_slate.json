@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "DDD",
+  "DSD",
+  "DDD"
+ ],
+ "key": {
+  "D": {
+   "item": "minecraft:cobbled_deepslate"
+  },
+  "S": {
+   "item": "aof_industry:resonance_shard"
+  }
+ },
+ "result": {
+  "item": "aof_industry:resonant_slate",
+  "count": 8
+ }
+}

@@ -1,0 +1,1 @@
+{"parent": "minecraft:block/block", "render_type": "minecraft:cutout", "textures": {"dialg": "aof_industry:block/clock_game", "particle": "aof_industry:block/clock_game"}, "elements": [{"from": [3.5, 5.5, 13.4], "to": [12.5, 14.5, 13.4], "faces": {"north": {"texture": "#dialg", "uv": [3, 2, 13, 13]}}}]}

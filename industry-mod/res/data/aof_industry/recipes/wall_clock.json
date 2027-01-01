@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " P ",
+  "PCP",
+  " P "
+ ],
+ "key": {
+  "P": {
+   "item": "minecraft:dark_oak_planks"
+  },
+  "C": {
+   "item": "minecraft:clock"
+  }
+ },
+ "result": {
+  "item": "aof_industry:wall_clock"
+ }
+}

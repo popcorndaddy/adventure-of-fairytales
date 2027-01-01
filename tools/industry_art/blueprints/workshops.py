@@ -96,7 +96,7 @@ def trim(r, kind):
     b = r.b.b; x0, x1, z0, z1 = {'overworld': (0, 10, 0, 7), 'nether': (0, 10, 0, 8), 'end': (-2, 10, -2, 10)}[kind]
     for (x, y, z), s in list(b.items()):
         nme = parse(s)[0]
-        if y == 0 and not (x0 <= x <= x1 and z0 <= z <= z1) and nme in ('minecraft:grass_block', 'minecraft:rooted_dirt', 'minecraft:netherrack', 'minecraft:crimson_nylium', 'minecraft:end_stone', 'minecraft:dirt'): del b[(x, y, z)]
+        if y == 0 and (x, 1, z) not in b and not (x0 <= x <= x1 and z0 <= z <= z1) and nme in ('minecraft:grass_block', 'minecraft:rooted_dirt', 'minecraft:netherrack', 'minecraft:crimson_nylium', 'minecraft:end_stone', 'minecraft:dirt'): del b[(x, y, z)]
         if nme.endswith('_carpet') and (x, y - 1, z) not in b: del b[(x, y, z)]; continue        # the moss the preview laid over the hole in the roof
         if nme == 'minecraft:chorus_plant': b[(x, y, z)] = st('chorus_plant', down='true', up='true', north='false', south='false', east='false', west='false')
     return r

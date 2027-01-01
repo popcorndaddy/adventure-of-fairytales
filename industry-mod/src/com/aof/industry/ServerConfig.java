@@ -70,6 +70,7 @@ public final class ServerConfig {
     public static final ForgeConfigSpec.IntValue BLUEPRINT_LARGEST, BLUEPRINT_STORAGE_RANGE, BLUEPRINT_BUILDS_PER_SECOND;
     public static final ForgeConfigSpec.DoubleValue BLUEPRINT_FOUND_CHANCE;
     public static final ForgeConfigSpec.BooleanValue WORKSHOPS;
+    public static final ForgeConfigSpec.IntValue RAIN_BARREL;
     /** How far apart the workshops are, in chunks: Overworld, Nether, End. */
     public static final List<ForgeConfigSpec.IntValue> WORKSHOP_SPACING;
     public static final ForgeConfigSpec.BooleanValue BLUEPRINT_KEEP_STORAGE, BLUEPRINT_CORE_BUILDS;
@@ -310,6 +311,9 @@ public final class ServerConfig {
                 .defineInRange("strokes", 8, 1, 100);
         SIFT_FINDS = b.comment("Chance for each crushed ore brushed by hand to turn up a find (0.03 = 3%). A Sifter finds half as often, and never the very rare finds.")
                 .defineInRange("findChance", 0.03, 0.0, 1.0);
+        b.pop();
+        b.push("decor");
+        RAIN_BARREL = b.comment("Water a Rain Barrel gathers each time rain is counted on it, in mB (about every three and a half minutes of rain; it holds 4000).").defineInRange("rainBarrelFill", 1000, 1, 4000);
         b.pop();
         b.push("workshops");
         WORKSHOPS = b.comment("Abandoned workshops are built in new chunks. Which biomes they stand in and what's in their chests are data files: tags/worldgen/biome/has_workshop_* and loot_tables/chests/workshop_*.").define("enabled", true);

@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=north,game=true": {
+   "model": "aof_industry:block/wall_clock_game"
+  },
+  "facing=north,game=false": {
+   "model": "aof_industry:block/wall_clock"
+  },
+  "facing=east,game=true": {
+   "model": "aof_industry:block/wall_clock_game",
+   "y": 90
+  },
+  "facing=east,game=false": {
+   "model": "aof_industry:block/wall_clock",
+   "y": 90
+  },
+  "facing=south,game=true": {
+   "model": "aof_industry:block/wall_clock_game",
+   "y": 180
+  },
+  "facing=south,game=false": {
+   "model": "aof_industry:block/wall_clock",
+   "y": 180
+  },
+  "facing=west,game=true": {
+   "model": "aof_industry:block/wall_clock_game",
+   "y": 270
+  },
+  "facing=west,game=false": {
+   "model": "aof_industry:block/wall_clock",
+   "y": 270
+  }
+ }
+}

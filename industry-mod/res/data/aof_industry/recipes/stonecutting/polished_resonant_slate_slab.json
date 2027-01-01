@@ -1,0 +1,8 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": {
+  "tag": "aof_industry:resonant_slate"
+ },
+ "result": "aof_industry:polished_resonant_slate_slab",
+ "count": 2
+}

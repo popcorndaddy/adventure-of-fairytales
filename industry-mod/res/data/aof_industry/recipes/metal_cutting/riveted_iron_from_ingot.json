@@ -1,0 +1,8 @@
+{
+ "type": "aof_industry:metal_cutting",
+ "ingredient": {
+  "tag": "forge:ingots/iron"
+ },
+ "result": "aof_industry:riveted_iron",
+ "count": 1
+}

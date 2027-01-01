@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "alexscaves"
+  }
+ ],
+ "category": "misc",
+ "pattern": [
+  " G ",
+  "GXG",
+  "WWW"
+ ],
+ "key": {
+  "G": {
+   "tag": "forge:glass/colorless"
+  },
+  "X": {
+   "item": "alexscaves:galena"
+  },
+  "W": {
+   "item": "minecraft:dark_oak_planks"
+  }
+ },
+ "result": {
+  "item": "aof_industry:snow_globe_alexs_caves"
+ }
+}

@@ -14,6 +14,7 @@ public final class ClientSetup {
 
     public static void init(IEventBus modBus) {
         modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(() -> {
+            MenuScreens.register(Registry.METAL_CUTTER_MENU.get(), MetalCutterScreen::new);
             MenuScreens.register(Registry.POUCH_MENU.get(), PouchScreen::new);
             MenuScreens.register(Registry.TOOL_BELT_MENU.get(), ToolBeltScreen::new); GearClient.looks();
             MenuScreens.register(Registry.ASSEMBLER_MENU.get(), AssemblerScreen::new);
@@ -47,6 +48,7 @@ public final class ClientSetup {
             e.registerBlockEntityRenderer(Registry.HARVESTER_BE.get(), c -> new FarmRenderers.Reel<>(FarmRenderers.REEL, 7, 4));
             e.registerBlockEntityRenderer(Registry.TREE_FELLER_BE.get(), c -> new FarmRenderers.Reel<>(FarmRenderers.BLADE, 12, 8));
             e.registerBlockEntityRenderer(Registry.RANCHER_BE.get(), FarmRenderers.Shears::new); e.registerBlockEntityRenderer(Registry.SPRINKLER_BE.get(), FarmRenderers.Sprinkler::new);
+            e.registerBlockEntityRenderer(Registry.WALL_CLOCK_BE.get(), PieceRenderers.Clock::new); e.registerBlockEntityRenderer(Registry.TOOL_RACK_BE.get(), PieceRenderers.Rack::new);
             e.registerBlockEntityRenderer(Registry.SIFTER_BE.get(), OreRenderers.Sifter::new);
             e.registerBlockEntityRenderer(Registry.SIFTING_TABLE_BE.get(), OreRenderers.Table::new);
             e.registerBlockEntityRenderer(Registry.RESONANCE_ATTUNER_BE.get(), AttunerRenderer::new);
@@ -76,6 +78,7 @@ public final class ClientSetup {
             for (var m : new net.minecraft.resources.ResourceLocation[]{BeltRenderer.BRACKET, BeltRenderer.FORK_BAR, BeltRenderer.FORK_ARM, BeltRenderer.FORK_ARM_TALL}) e.register(m);
             for (var m : OreRenderers.MODELS) e.register(m);
             for (var m : FarmRenderers.MODELS) e.register(m);
+            for (var m : PieceRenderers.MODELS) e.register(m);
             for (var m : BinRenderers.models()) e.register(m);
             e.register(FilterRenderer.GRATE);
             e.register(AttunerRenderer.RING); e.register(AttunerRenderer.CRYSTAL);

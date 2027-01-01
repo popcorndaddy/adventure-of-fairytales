@@ -21,6 +21,9 @@
   "aof_industry:dark_oak_bin_2",
   "aof_industry:dark_oak_bin_4",
   "aof_industry:compactor",
-  "aof_industry:bin_controller"
+  "aof_industry:bin_controller",
+  "aof_industry:wall_clock",
+  "aof_industry:tool_rack",
+  "aof_industry:rain_barrel"
  ]
 }

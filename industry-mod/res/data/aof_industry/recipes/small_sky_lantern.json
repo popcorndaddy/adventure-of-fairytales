@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " P ",
+  "PLP"
+ ],
+ "key": {
+  "P": {
+   "item": "minecraft:paper"
+  },
+  "L": {
+   "item": "minecraft:lantern"
+  }
+ },
+ "result": {
+  "item": "aof_industry:small_sky_lantern"
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "lit=false": {
+   "model": "aof_industry:block/moonsilver_lamp"
+  },
+  "lit=true": {
+   "model": "aof_industry:block/moonsilver_lamp_on"
+  }
+ }
+}

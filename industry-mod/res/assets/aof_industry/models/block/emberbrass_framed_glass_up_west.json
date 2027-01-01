@@ -1,0 +1,1 @@
+{"render_type": "minecraft:cutout", "textures": {"a": "aof_industry:block/emberbrass_framed_glass", "particle": "aof_industry:block/emberbrass_framed_glass"}, "elements": [{"from": [0, 14, 0], "to": [2, 16, 16], "faces": {"north": {"uv": [14, 0, 16, 2], "texture": "#a", "cullface": "north"}}}]}

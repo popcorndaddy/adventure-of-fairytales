@@ -1,0 +1,8 @@
+{
+ "type": "aof_industry:metal_cutting",
+ "ingredient": {
+  "tag": "forge:storage_blocks/runesteel"
+ },
+ "result": "aof_industry:runesteel_checker_plate",
+ "count": 8
+}

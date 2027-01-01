@@ -1,0 +1,52 @@
+{
+ "variants": {
+  "color=white": {
+   "model": "aof_industry:block/sky_lantern"
+  },
+  "color=orange": {
+   "model": "aof_industry:block/sky_lantern_orange"
+  },
+  "color=magenta": {
+   "model": "aof_industry:block/sky_lantern_magenta"
+  },
+  "color=light_blue": {
+   "model": "aof_industry:block/sky_lantern_light_blue"
+  },
+  "color=yellow": {
+   "model": "aof_industry:block/sky_lantern_yellow"
+  },
+  "color=lime": {
+   "model": "aof_industry:block/sky_lantern_lime"
+  },
+  "color=pink": {
+   "model": "aof_industry:block/sky_lantern_pink"
+  },
+  "color=gray": {
+   "model": "aof_industry:block/sky_lantern_gray"
+  },
+  "color=light_gray": {
+   "model": "aof_industry:block/sky_lantern_light_gray"
+  },
+  "color=cyan": {
+   "model": "aof_industry:block/sky_lantern_cyan"
+  },
+  "color=purple": {
+   "model": "aof_industry:block/sky_lantern_purple"
+  },
+  "color=blue": {
+   "model": "aof_industry:block/sky_lantern_blue"
+  },
+  "color=brown": {
+   "model": "aof_industry:block/sky_lantern_brown"
+  },
+  "color=green": {
+   "model": "aof_industry:block/sky_lantern_green"
+  },
+  "color=red": {
+   "model": "aof_industry:block/sky_lantern_red"
+  },
+  "color=black": {
+   "model": "aof_industry:block/sky_lantern_black"
+  }
+ }
+}

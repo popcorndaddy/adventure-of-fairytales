@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "aof_industry:block/polished_resonant_slate_slab"
+  },
+  "type=top": {
+   "model": "aof_industry:block/polished_resonant_slate_slab_top"
+  },
+  "type=double": {
+   "model": "aof_industry:block/polished_resonant_slate"
+  }
+ }
+}

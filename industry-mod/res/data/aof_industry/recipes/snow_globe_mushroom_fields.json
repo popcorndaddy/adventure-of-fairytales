@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " G ",
+  "GXG",
+  "WWW"
+ ],
+ "key": {
+  "G": {
+   "tag": "forge:glass/colorless"
+  },
+  "X": {
+   "item": "minecraft:red_mushroom"
+  },
+  "W": {
+   "item": "minecraft:dark_oak_planks"
+  }
+ },
+ "result": {
+  "item": "aof_industry:snow_globe_mushroom_fields"
+ }
+}

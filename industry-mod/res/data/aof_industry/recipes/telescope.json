@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "GYG",
+  " S ",
+  "S S"
+ ],
+ "key": {
+  "G": {
+   "tag": "forge:ingots/gold"
+  },
+  "Y": {
+   "item": "minecraft:spyglass"
+  },
+  "S": {
+   "tag": "forge:rods/wooden"
+  }
+ },
+ "result": {
+  "item": "aof_industry:telescope"
+ }
+}

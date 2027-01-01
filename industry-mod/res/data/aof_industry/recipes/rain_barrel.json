@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "B",
+  "C"
+ ],
+ "key": {
+  "B": {
+   "tag": "forge:barrels/wooden"
+  },
+  "C": {
+   "tag": "forge:ingots/copper"
+  }
+ },
+ "result": {
+  "item": "aof_industry:rain_barrel"
+ }
+}

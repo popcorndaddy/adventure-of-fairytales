@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PPP",
+  "N N"
+ ],
+ "key": {
+  "P": {
+   "item": "minecraft:spruce_planks"
+  },
+  "N": {
+   "tag": "forge:nuggets/iron"
+  }
+ },
+ "result": {
+  "item": "aof_industry:tool_rack"
+ }
+}

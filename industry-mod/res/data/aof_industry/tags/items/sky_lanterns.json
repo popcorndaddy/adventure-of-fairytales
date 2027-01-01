@@ -1,0 +1,8 @@
+{
+ "replace": false,
+ "values": [
+  "aof_industry:small_sky_lantern",
+  "aof_industry:sky_lantern",
+  "aof_industry:large_sky_lantern"
+ ]
+}

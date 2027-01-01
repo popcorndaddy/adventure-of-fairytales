@@ -1,21 +1,16 @@
 {
-  "variants": {
-    "": [
-      {
-        "model": "aof_industry:block/resonant_slate"
-      },
-      {
-        "model": "aof_industry:block/resonant_slate",
-        "y": 90
-      },
-      {
-        "model": "aof_industry:block/resonant_slate",
-        "y": 180
-      },
-      {
-        "model": "aof_industry:block/resonant_slate",
-        "y": 270
-      }
-    ]
+ "variants": {
+  "axis=y": {
+   "model": "aof_industry:block/resonant_slate"
+  },
+  "axis=z": {
+   "model": "aof_industry:block/resonant_slate",
+   "x": 90
+  },
+  "axis=x": {
+   "model": "aof_industry:block/resonant_slate",
+   "x": 90,
+   "y": 90
   }
+ }
 }

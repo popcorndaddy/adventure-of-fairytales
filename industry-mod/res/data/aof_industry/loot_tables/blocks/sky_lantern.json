@@ -1,0 +1,46 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "conditions": [
+    {
+     "condition": "minecraft:survives_explosion"
+    }
+   ],
+   "entries": [
+    {
+     "type": "minecraft:alternatives",
+     "children": [
+      {
+       "type": "minecraft:item",
+       "name": "aof_industry:sky_lantern",
+       "conditions": [
+        {
+         "condition": "minecraft:block_state_property",
+         "block": "aof_industry:sky_lantern",
+         "properties": {
+          "color": "white"
+         }
+        }
+       ]
+      },
+      {
+       "type": "minecraft:item",
+       "name": "aof_industry:sky_lantern",
+       "functions": [
+        {
+         "function": "minecraft:copy_state",
+         "block": "aof_industry:sky_lantern",
+         "properties": [
+          "color"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

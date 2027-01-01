@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "aof_industry:block/resonant_slate_tile_slab"
+  },
+  "type=top": {
+   "model": "aof_industry:block/resonant_slate_tile_slab_top"
+  },
+  "type=double": {
+   "model": "aof_industry:block/resonant_slate_tiles"
+  }
+ }
+}

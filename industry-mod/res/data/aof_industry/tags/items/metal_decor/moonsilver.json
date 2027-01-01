@@ -1,0 +1,11 @@
+{
+ "replace": false,
+ "values": [
+  "aof_industry:moonsilver_plating",
+  "aof_industry:riveted_moonsilver",
+  "aof_industry:cut_moonsilver",
+  "aof_industry:moonsilver_checker_plate",
+  "aof_industry:moonsilver_tiles",
+  "aof_industry:moonsilver_pillar"
+ ]
+}

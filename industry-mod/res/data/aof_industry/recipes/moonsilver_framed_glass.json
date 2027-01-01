@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "GGG",
+  "GMG",
+  "GGG"
+ ],
+ "key": {
+  "G": {
+   "tag": "forge:glass/colorless"
+  },
+  "M": {
+   "tag": "forge:ingots/moonsilver"
+  }
+ },
+ "result": {
+  "item": "aof_industry:moonsilver_framed_glass",
+  "count": 8
+ }
+}
