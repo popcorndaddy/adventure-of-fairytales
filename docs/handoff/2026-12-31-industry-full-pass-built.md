@@ -25,5 +25,10 @@ Industry **1.18.0**, Weather **1.1.0** (Weather Ward hook). All 12 batches of th
 - Art the owner hasn't previewed: 8 extra Snow Globes, 8 extra Sky Lantern colours, 6 sticker shapes, the extra cylinders and teas,
   3 rare blueprints, Old Gearwork, the Chain Line recolour, the grapple claw. Also new: 10 songs and the workshop notes' text.
 
+## Installed on Colten's PC (31 Dec, game closed)
+28 files copied, the four jars' hashes match this branch. Saves and the replaced files are backed up in the instance's
+`Claude outputs/backup-31dec-before-industry-1.18`; the old jars are in the Recycle Bin.
+`Update Pack.bat` follows the released branch, so running it before this is merged would put the old version back.
+
 ## Next
 Owner's in-game look. Nothing has been merged to `unpack-pack`, no pack version or zip was made.
