@@ -94,6 +94,7 @@ public final class ClientSetup {
         modBus.addListener((net.minecraftforge.client.event.RegisterColorHandlersEvent.Item e) ->
                 e.register((s, i) -> i == 1 ? com.aof.industry.voidlink.VoidLinkItem.colour(s).getFireworkColor() : -1, Registry.VOID_LINK.get()));   // the pair's ring
         modBus.addListener(OrbKeys::register); modBus.addListener(GearClient::keys);
+        MinecraftForge.EVENT_BUS.addListener(MusicBoxPlayer::tick);
         MinecraftForge.EVENT_BUS.addListener(GearClient::tick); MinecraftForge.EVENT_BUS.addListener(GearClient::scroll); MinecraftForge.EVENT_BUS.addListener(GearClient::outline);
         MinecraftForge.EVENT_BUS.addListener(OrbKeys::tick);
         MinecraftForge.EVENT_BUS.addListener(BeltPreview::render);

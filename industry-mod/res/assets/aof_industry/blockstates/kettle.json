@@ -1,0 +1,64 @@
+{
+ "variants": {
+  "facing=north,low=true,ready=true": {
+   "model": "aof_industry:block/kettle_low"
+  },
+  "facing=north,low=true,ready=false": {
+   "model": "aof_industry:block/kettle_low"
+  },
+  "facing=north,low=false,ready=true": {
+   "model": "aof_industry:block/kettle"
+  },
+  "facing=north,low=false,ready=false": {
+   "model": "aof_industry:block/kettle"
+  },
+  "facing=east,low=true,ready=true": {
+   "model": "aof_industry:block/kettle_low",
+   "y": 90
+  },
+  "facing=east,low=true,ready=false": {
+   "model": "aof_industry:block/kettle_low",
+   "y": 90
+  },
+  "facing=east,low=false,ready=true": {
+   "model": "aof_industry:block/kettle",
+   "y": 90
+  },
+  "facing=east,low=false,ready=false": {
+   "model": "aof_industry:block/kettle",
+   "y": 90
+  },
+  "facing=south,low=true,ready=true": {
+   "model": "aof_industry:block/kettle_low",
+   "y": 180
+  },
+  "facing=south,low=true,ready=false": {
+   "model": "aof_industry:block/kettle_low",
+   "y": 180
+  },
+  "facing=south,low=false,ready=true": {
+   "model": "aof_industry:block/kettle",
+   "y": 180
+  },
+  "facing=south,low=false,ready=false": {
+   "model": "aof_industry:block/kettle",
+   "y": 180
+  },
+  "facing=west,low=true,ready=true": {
+   "model": "aof_industry:block/kettle_low",
+   "y": 270
+  },
+  "facing=west,low=true,ready=false": {
+   "model": "aof_industry:block/kettle_low",
+   "y": 270
+  },
+  "facing=west,low=false,ready=true": {
+   "model": "aof_industry:block/kettle",
+   "y": 270
+  },
+  "facing=west,low=false,ready=false": {
+   "model": "aof_industry:block/kettle",
+   "y": 270
+  }
+ }
+}

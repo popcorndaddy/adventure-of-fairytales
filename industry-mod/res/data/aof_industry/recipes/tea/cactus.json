@@ -1,0 +1,11 @@
+{
+ "type": "aof_industry:tea",
+ "ingredients": [
+  {
+   "item": "minecraft:cactus"
+  }
+ ],
+ "result": {
+  "item": "aof_industry:cactus_tea"
+ }
+}

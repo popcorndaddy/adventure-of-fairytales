@@ -1,0 +1,11 @@
+{
+ "type": "aof_industry:tea",
+ "ingredients": [
+  {
+   "item": "minecraft:chorus_fruit"
+  }
+ ],
+ "result": {
+  "item": "aof_industry:chorus_tea"
+ }
+}

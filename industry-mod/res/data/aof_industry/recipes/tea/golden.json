@@ -1,0 +1,11 @@
+{
+ "type": "aof_industry:tea",
+ "ingredients": [
+  {
+   "item": "minecraft:glistering_melon_slice"
+  }
+ ],
+ "result": {
+  "item": "aof_industry:golden_tea"
+ }
+}

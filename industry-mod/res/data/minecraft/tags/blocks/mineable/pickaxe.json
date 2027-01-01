@@ -163,6 +163,7 @@
   "aof_industry:resonant_slate_tile_slab",
   "aof_industry:resonant_slate_tile_wall",
   "aof_industry:chiseled_resonant_slate",
-  "aof_industry:telescope"
+  "aof_industry:telescope",
+  "aof_industry:kettle"
  ]
 }

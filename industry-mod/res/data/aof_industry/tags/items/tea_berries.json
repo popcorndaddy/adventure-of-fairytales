@@ -1,0 +1,10 @@
+{
+ "replace": false,
+ "values": [
+  "minecraft:sweet_berries",
+  {
+   "id": "#forge:berries",
+   "required": false
+  }
+ ]
+}

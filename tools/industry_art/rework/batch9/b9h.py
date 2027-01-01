@@ -10,6 +10,7 @@ for col,base in (('magenta','c74ebd'),('gray','474f52'),('light_gray','9d9d97'),
 # ---- Music Cylinders
 c=open(ART+'/b9g.py').read(); k=dict(O=O,Image=Image); exec(c[c.index('def hx'):c.index('def sprite')]+c[c.index('def ramp_from'):c.index('for nm,base')],k)
 for nm,base in (('spindle','f38baa'),('lantern','fed83d'),('brass','f9801d'),('sprocket','169c9c'),('cinder','a02818'),('kettle','5e7c16')): k['cylinder'](nm,base)
+for nm,base in (('cog','b02e26'),('starlit','3c44aa'),('ember','5a1a40'),('tinker','8932b8'),('drift','3ab3da')): k['cylinder'](nm,base)     # the approved ones, as they were
 k['cylinder']('rivet','474f52')                                                  # rivet's green went to kettle: a grey rivet
 # ---- teas
 CUP=None; exec(b[b.index('CUP=["'):b.index('EMPTY=')]); POR=['6a6a7a','8a8a9a','a8a8b8','c6c6d2','dadae4','eaeaf2','f5f5fa','ffffff']

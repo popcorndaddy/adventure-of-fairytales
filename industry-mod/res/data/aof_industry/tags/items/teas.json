@@ -1,0 +1,23 @@
+{
+ "replace": false,
+ "values": [
+  "aof_industry:leaf_tea",
+  "aof_industry:blossom_tea",
+  "aof_industry:berry_tea",
+  "aof_industry:glowberry_tea",
+  "aof_industry:kelp_tea",
+  "aof_industry:cactus_tea",
+  "aof_industry:fern_tea",
+  "aof_industry:mushroom_tea",
+  "aof_industry:azalea_tea",
+  "aof_industry:honey_tea",
+  "aof_industry:spore_tea",
+  "aof_industry:grain_tea",
+  "aof_industry:crimson_tea",
+  "aof_industry:warped_tea",
+  "aof_industry:chorus_tea",
+  "aof_industry:torchflower_tea",
+  "aof_industry:golden_tea",
+  "aof_industry:herbal_tea"
+ ]
+}

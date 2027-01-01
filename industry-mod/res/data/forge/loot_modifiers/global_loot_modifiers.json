@@ -1,6 +1,7 @@
 {
-  "replace": false,
-  "entries": [
-    "aof_industry:found_blueprints"
-  ]
+ "replace": false,
+ "entries": [
+  "aof_industry:found_blueprints",
+  "aof_industry:music_cylinders"
+ ]
 }

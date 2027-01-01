@@ -70,7 +70,8 @@ public final class ServerConfig {
     public static final ForgeConfigSpec.IntValue BLUEPRINT_LARGEST, BLUEPRINT_STORAGE_RANGE, BLUEPRINT_BUILDS_PER_SECOND;
     public static final ForgeConfigSpec.DoubleValue BLUEPRINT_FOUND_CHANCE;
     public static final ForgeConfigSpec.BooleanValue WORKSHOPS;
-    public static final ForgeConfigSpec.IntValue RAIN_BARREL;
+    public static final ForgeConfigSpec.IntValue RAIN_BARREL, KETTLE_SECONDS;
+    public static final ForgeConfigSpec.DoubleValue CYLINDER_CHANCE;
     /** How far apart the workshops are, in chunks: Overworld, Nether, End. */
     public static final List<ForgeConfigSpec.IntValue> WORKSHOP_SPACING;
     public static final ForgeConfigSpec.BooleanValue BLUEPRINT_KEEP_STORAGE, BLUEPRINT_CORE_BUILDS;
@@ -314,6 +315,8 @@ public final class ServerConfig {
         b.pop();
         b.push("decor");
         RAIN_BARREL = b.comment("Water a Rain Barrel gathers each time rain is counted on it, in mB (about every three and a half minutes of rain; it holds 4000).").defineInRange("rainBarrelFill", 1000, 1, 4000);
+        KETTLE_SECONDS = b.comment("Seconds a Kettle takes to brew over heat.").defineInRange("kettleSeconds", 20, 1, 3600);
+        CYLINDER_CHANCE = b.comment("Chance for each chest that can hold a Music Cylinder to have one (0.08 = 8%). Which chests: loot_modifiers/music_cylinders.json.").defineInRange("cylinderChance", 0.08, 0.0, 1.0);
         b.pop();
         b.push("workshops");
         WORKSHOPS = b.comment("Abandoned workshops are built in new chunks. Which biomes they stand in and what's in their chests are data files: tags/worldgen/biome/has_workshop_* and loot_tables/chests/workshop_*.").define("enabled", true);

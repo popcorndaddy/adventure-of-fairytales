@@ -1,0 +1,18 @@
+{
+ "replace": false,
+ "values": [
+  "minecraft:wheat",
+  {
+   "id": "#forge:grain",
+   "required": false
+  },
+  {
+   "id": "#forge:crops/wheat",
+   "required": false
+  },
+  {
+   "id": "#forge:crops/rice",
+   "required": false
+  }
+ ]
+}

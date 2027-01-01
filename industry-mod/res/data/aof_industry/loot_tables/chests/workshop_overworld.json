@@ -129,6 +129,16 @@
      ]
     }
    ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:tag",
+     "name": "aof_industry:music_cylinders",
+     "expand": true
+    }
+   ]
   }
  ]
 }

@@ -1,0 +1,16 @@
+{
+ "replace": false,
+ "values": [
+  "aof_industry:music_cylinder_cog",
+  "aof_industry:music_cylinder_starlit",
+  "aof_industry:music_cylinder_rivet",
+  "aof_industry:music_cylinder_tinker",
+  "aof_industry:music_cylinder_ember",
+  "aof_industry:music_cylinder_spindle",
+  "aof_industry:music_cylinder_lantern",
+  "aof_industry:music_cylinder_brass",
+  "aof_industry:music_cylinder_drift",
+  "aof_industry:music_cylinder_sprocket",
+  "aof_industry:music_cylinder_kettle"
+ ]
+}

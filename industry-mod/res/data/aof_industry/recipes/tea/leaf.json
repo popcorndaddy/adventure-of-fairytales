@@ -1,0 +1,11 @@
+{
+ "type": "aof_industry:tea",
+ "ingredients": [
+  {
+   "tag": "aof_industry:tea_leaves"
+  }
+ ],
+ "result": {
+  "item": "aof_industry:leaf_tea"
+ }
+}

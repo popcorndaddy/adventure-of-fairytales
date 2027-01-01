@@ -1,0 +1,12 @@
+{
+ "type": "aof_industry:tea",
+ "ingredients": [
+  {
+   "item": "minecraft:glow_berries"
+  }
+ ],
+ "result": {
+  "item": "aof_industry:glowberry_tea"
+ },
+ "order": 5
+}

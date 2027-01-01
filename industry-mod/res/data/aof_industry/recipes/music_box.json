@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " G ",
+  "PNP"
+ ],
+ "key": {
+  "G": {
+   "tag": "forge:nuggets/gold"
+  },
+  "P": {
+   "item": "minecraft:dark_oak_planks"
+  },
+  "N": {
+   "item": "minecraft:note_block"
+  }
+ },
+ "result": {
+  "item": "aof_industry:music_box"
+ }
+}

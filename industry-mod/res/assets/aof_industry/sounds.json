@@ -1,80 +1,194 @@
 {
-  "machine.press.stamp": {
-    "subtitle": "subtitles.aof_industry.machine.press.stamp",
-    "sounds": [
-      "aof_industry:press_stamp"
-    ]
-  },
-  "machine.press.lift": {
-    "subtitle": "subtitles.aof_industry.machine.press.lift",
-    "sounds": [
-      "aof_industry:press_lift"
-    ]
-  },
-  "anvil.strike": {
-    "subtitle": "subtitles.aof_industry.anvil.strike",
-    "sounds": [
-      {
-        "name": "minecraft:random/anvil_use",
-        "volume": 0.75
-      }
-    ]
-  },
-  "anvil.strike_beat": {
-    "subtitle": "subtitles.aof_industry.anvil.strike_beat",
-    "sounds": [
-      {
-        "name": "minecraft:random/anvil_use",
-        "volume": 1.0,
-        "pitch": 1.12
-      }
-    ]
-  },
-  "anvil.beat": {
-    "subtitle": "subtitles.aof_industry.anvil.beat",
-    "sounds": [
-      {
-        "name": "minecraft:block/campfire/crackle1",
-        "volume": 0.6
-      },
-      {
-        "name": "minecraft:block/campfire/crackle2",
-        "volume": 0.6
-      },
-      {
-        "name": "minecraft:block/campfire/crackle3",
-        "volume": 0.6
-      },
-      {
-        "name": "minecraft:block/campfire/crackle4",
-        "volume": 0.6
-      },
-      {
-        "name": "minecraft:block/campfire/crackle5",
-        "volume": 0.6
-      },
-      {
-        "name": "minecraft:block/campfire/crackle6",
-        "volume": 0.6
-      }
-    ]
-  },
-  "anvil.done": {
-    "subtitle": "subtitles.aof_industry.anvil.done",
-    "sounds": [
-      {
-        "name": "minecraft:random/anvil_land",
-        "volume": 0.45,
-        "pitch": 1.3
-      }
-    ]
-  },
-  "quarry.start": {
-    "subtitle": "subtitles.aof_industry.quarry.start",
-    "sounds": [ { "name": "minecraft:block/beacon/activate", "volume": 0.8, "pitch": 1.15 } ]
-  },
-  "quarry.stop": {
-    "subtitle": "subtitles.aof_industry.quarry.stop",
-    "sounds": [ { "name": "minecraft:block/beacon/deactivate", "volume": 0.8, "pitch": 1.15 } ]
-  }
+ "machine.press.stamp": {
+  "subtitle": "subtitles.aof_industry.machine.press.stamp",
+  "sounds": [
+   "aof_industry:press_stamp"
+  ]
+ },
+ "machine.press.lift": {
+  "subtitle": "subtitles.aof_industry.machine.press.lift",
+  "sounds": [
+   "aof_industry:press_lift"
+  ]
+ },
+ "anvil.strike": {
+  "subtitle": "subtitles.aof_industry.anvil.strike",
+  "sounds": [
+   {
+    "name": "minecraft:random/anvil_use",
+    "volume": 0.75
+   }
+  ]
+ },
+ "anvil.strike_beat": {
+  "subtitle": "subtitles.aof_industry.anvil.strike_beat",
+  "sounds": [
+   {
+    "name": "minecraft:random/anvil_use",
+    "volume": 1.0,
+    "pitch": 1.12
+   }
+  ]
+ },
+ "anvil.beat": {
+  "subtitle": "subtitles.aof_industry.anvil.beat",
+  "sounds": [
+   {
+    "name": "minecraft:block/campfire/crackle1",
+    "volume": 0.6
+   },
+   {
+    "name": "minecraft:block/campfire/crackle2",
+    "volume": 0.6
+   },
+   {
+    "name": "minecraft:block/campfire/crackle3",
+    "volume": 0.6
+   },
+   {
+    "name": "minecraft:block/campfire/crackle4",
+    "volume": 0.6
+   },
+   {
+    "name": "minecraft:block/campfire/crackle5",
+    "volume": 0.6
+   },
+   {
+    "name": "minecraft:block/campfire/crackle6",
+    "volume": 0.6
+   }
+  ]
+ },
+ "anvil.done": {
+  "subtitle": "subtitles.aof_industry.anvil.done",
+  "sounds": [
+   {
+    "name": "minecraft:random/anvil_land",
+    "volume": 0.45,
+    "pitch": 1.3
+   }
+  ]
+ },
+ "quarry.start": {
+  "subtitle": "subtitles.aof_industry.quarry.start",
+  "sounds": [
+   {
+    "name": "minecraft:block/beacon/activate",
+    "volume": 0.8,
+    "pitch": 1.15
+   }
+  ]
+ },
+ "quarry.stop": {
+  "subtitle": "subtitles.aof_industry.quarry.stop",
+  "sounds": [
+   {
+    "name": "minecraft:block/beacon/deactivate",
+    "volume": 0.8,
+    "pitch": 1.15
+   }
+  ]
+ },
+ "music.cog": {
+  "sounds": [
+   {
+    "name": "aof_industry:music/cog",
+    "stream": true
+   }
+  ]
+ },
+ "music.starlit": {
+  "sounds": [
+   {
+    "name": "aof_industry:music/starlit",
+    "stream": true
+   }
+  ]
+ },
+ "music.rivet": {
+  "sounds": [
+   {
+    "name": "aof_industry:music/rivet",
+    "stream": true
+   }
+  ]
+ },
+ "music.tinker": {
+  "sounds": [
+   {
+    "name": "aof_industry:music/tinker",
+    "stream": true
+   }
+  ]
+ },
+ "music.ember": {
+  "sounds": [
+   {
+    "name": "aof_industry:music/ember",
+    "stream": true
+   }
+  ]
+ },
+ "music.spindle": {
+  "sounds": [
+   {
+    "name": "aof_industry:music/spindle",
+    "stream": true
+   }
+  ]
+ },
+ "music.lantern": {
+  "sounds": [
+   {
+    "name": "aof_industry:music/lantern",
+    "stream": true
+   }
+  ]
+ },
+ "music.brass": {
+  "sounds": [
+   {
+    "name": "aof_industry:music/brass",
+    "stream": true
+   }
+  ]
+ },
+ "music.drift": {
+  "sounds": [
+   {
+    "name": "aof_industry:music/drift",
+    "stream": true
+   }
+  ]
+ },
+ "music.sprocket": {
+  "sounds": [
+   {
+    "name": "aof_industry:music/sprocket",
+    "stream": true
+   }
+  ]
+ },
+ "music.kettle": {
+  "sounds": [
+   {
+    "name": "aof_industry:music/kettle",
+    "stream": true
+   }
+  ]
+ },
+ "music.cinder": {
+  "sounds": [
+   {
+    "name": "aof_industry:music/cinder",
+    "stream": true
+   }
+  ]
+ },
+ "kettle.whistle": {
+  "subtitle": "subtitles.aof_industry.kettle.whistle",
+  "sounds": [
+   "aof_industry:kettle_whistle"
+  ]
+ }
 }

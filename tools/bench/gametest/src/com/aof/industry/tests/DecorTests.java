@@ -111,4 +111,32 @@ public class DecorTests {
         var not = new java.util.ArrayList<String>(); Decor.BLOCKS.forEach((n, x) -> { if (!made.contains(x.get().asItem())) not.add(n); }); Registry.GLOBES.forEach((n, x) -> { if (Registry.GLOBE_PLACES.get(n).isEmpty() && !made.contains(x.get().asItem())) not.add(n); });
         is(not.isEmpty(), "no recipe: " + not); h.succeed();
     }
+    @InGame(ticks = 900)
+    public static void theKettleMakesTeaOnACampfire(GameTestHelper h) {
+        h.setBlock(at(2, 1, 2), Blocks.CAMPFIRE); h.setBlock(at(2, 2, 2), Registry.KETTLE.get()); com.aof.industry.tea.KettleBlockEntity k = be(h, at(2, 2, 2)); BlockPos p = at(2, 2, 2);
+        h.setBlock(at(2, 1, 1), Blocks.STONE); h.getLevel().setBlock(h.absolutePos(p), h.getBlockState(p).updateShape(Direction.DOWN, Blocks.CAMPFIRE.defaultBlockState(), h.getLevel(), h.absolutePos(p), h.absolutePos(at(2, 1, 2))), 3); is(h.getBlockState(p).getValue(com.aof.industry.tea.KettleBlock.LOW), "it sits down in the logs");
+        var who = hand(h, new ItemStack(Items.POPPY)); click(h, who, p, Direction.UP, .5, .1, .5); is(who.getMainHandItem().getCount() == 1 && k.in.isEmpty(), "no water, no tea");
+        for (ItemStack s : new ItemStack[]{new ItemStack(Items.WATER_BUCKET), new ItemStack(Items.POPPY), new ItemStack(Items.SUGAR), new ItemStack(Items.MILK_BUCKET)}) { who.setItemInHand(InteractionHand.MAIN_HAND, s); click(h, who, p, Direction.UP, .5, .1, .5); }
+        is(k.water == 4 && k.in.size() == 1 && k.sugar && k.milk, "filled"); who.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.OAK_LEAVES)); click(h, who, p, Direction.UP, .5, .1, .5); is(k.in.size() == 1, "a poppy and leaves make nothing"); who.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.HONEY_BOTTLE)); click(h, who, p, Direction.UP, .5, .1, .5); is(k.in.size() == 2, "but honey goes with a flower");
+        h.runAfterDelay(430, () -> {
+            is(h.getBlockState(p).getValue(com.aof.industry.tea.KettleBlock.READY), "it whistles"); who.getInventory().clearContent(); who.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Registry.TEACUP.get(), 4)); for (int i = 0; i < 4; i++) { ItemStack cups = who.getMainHandItem(); click(h, who, p, Direction.UP, .5, .1, .5); }
+            ItemStack tea = ItemStack.EMPTY; for (ItemStack s : who.getInventory().items) if (s.is(Registry.TEAS.get("honey").get())) tea = s; is(who.getInventory().countItem(Registry.TEAS.get("honey").get()) == 4 && com.aof.industry.tea.TeaItem.has(tea, "Milk") && com.aof.industry.tea.TeaItem.has(tea, "Sugar"), "four cups of sweet Honey Tea with milk: " + who.getInventory().items); is(k.water == 0 && !h.getBlockState(p).getValue(com.aof.industry.tea.KettleBlock.READY), "and it's empty");
+            var v = h.spawn(net.minecraft.world.entity.EntityType.PIG, at(4, 1, 4)); v.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.POISON, 600)); v.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.BLINDNESS, 600));
+            ItemStack left = tea.copyWithCount(1).finishUsingItem(h.getLevel(), v); var r = v.getEffect(net.minecraft.world.effect.MobEffects.REGENERATION); is(left.is(Registry.TEACUP.get()), "the cup comes back"); is(r != null && r.getDuration() == 300 && !v.hasEffect(net.minecraft.world.effect.MobEffects.POISON) && !v.hasEffect(net.minecraft.world.effect.MobEffects.BLINDNESS), "and it does what it says: " + v.getActiveEffects()); h.succeed();
+        });
+    }
+    @InGame(ticks = 20)
+    public static void everyTeaHasItsOwnPlant(GameTestHelper h) {
+        var l = h.getLevel(); var want = new java.util.LinkedHashMap<net.minecraft.world.item.Item, String>(); want.put(Items.OAK_LEAVES, "leaf"); want.put(Items.POPPY, "blossom"); want.put(Items.SWEET_BERRIES, "berry"); want.put(Items.GLOW_BERRIES, "glowberry"); want.put(Items.KELP, "kelp"); want.put(Items.CACTUS, "cactus"); want.put(Items.FERN, "fern"); want.put(Items.RED_MUSHROOM, "mushroom");
+        want.put(Items.AZALEA_LEAVES, "azalea"); want.put(Items.SPORE_BLOSSOM, "spore"); want.put(Items.WHEAT, "grain"); want.put(Items.CRIMSON_FUNGUS, "crimson"); want.put(Items.WARPED_ROOTS, "warped"); want.put(Items.CHORUS_FRUIT, "chorus"); want.put(Items.TORCHFLOWER, "torchflower"); want.put(Items.GLISTERING_MELON_SLICE, "golden");
+        want.forEach((i, t) -> { var r = com.aof.industry.tea.TeaRecipe.find(l, java.util.List.of(new ItemStack(i))); is(r != null && r.out().is(Registry.TEAS.get(t).get()), i + " makes " + t + " tea, got " + (r == null ? null : r.id())); }); h.succeed();
+    }
+    @InGame(ticks = 20)
+    public static void theMusicBoxTakesACylinder(GameTestHelper h) {
+        var who = hand(h, ItemStack.EMPTY); ItemStack box = new ItemStack(Registry.MUSIC_BOX.get()), cog = new ItemStack(Registry.CYLINDERS.get("cog").get()); var held = new ItemStack[]{cog};
+        var cursor = new net.minecraft.world.entity.SlotAccess() { public ItemStack get() { return held[0]; } public boolean set(ItemStack s) { held[0] = s; return true; } }; var slot = new net.minecraft.world.inventory.Slot(who.getInventory(), 3, 0, 0);
+        is(box.overrideOtherStackedOnMe(held[0], slot, net.minecraft.world.inventory.ClickAction.SECONDARY, who, cursor) && held[0].isEmpty() && com.aof.industry.music.MusicBoxItem.playing(box) == cog.getItem(), "in, and playing");
+        held[0] = new ItemStack(Registry.CYLINDERS.get("cinder").get()); box.overrideOtherStackedOnMe(held[0], slot, net.minecraft.world.inventory.ClickAction.SECONDARY, who, cursor); is(held[0].is(cog.getItem()), "swapped");
+        who.setItemInHand(InteractionHand.MAIN_HAND, box); box.use(h.getLevel(), who, InteractionHand.MAIN_HAND); is(com.aof.industry.music.MusicBoxItem.playing(box) == null && !com.aof.industry.music.MusicBoxItem.cylinder(box).isEmpty(), "stopped"); who.setShiftKeyDown(true); box.use(h.getLevel(), who, InteractionHand.MAIN_HAND); who.setShiftKeyDown(false); is(!box.hasTag() && who.getInventory().countItem(Registry.CYLINDERS.get("cinder").get()) == 1, "and out"); h.succeed();
+    }
 }

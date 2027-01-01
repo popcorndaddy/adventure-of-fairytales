@@ -352,6 +352,7 @@ public final class Registry {
             () -> BlockEntityType.Builder.of(com.aof.industry.blueprint.BuildersStakeBlockEntity::new, BUILDERS_STAKE.get()).build(null));
     public static final DeferredRegister<com.mojang.serialization.Codec<? extends net.minecraftforge.common.loot.IGlobalLootModifier>> LOOT_MODIFIERS =
             DeferredRegister.create(ForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, Industry.MODID);
+    static { LOOT_MODIFIERS.register("chest_finds", com.aof.industry.music.ChestFinds.CODEC); }
     public static final RegistryObject<com.mojang.serialization.Codec<com.aof.industry.blueprint.FoundBlueprints>> FOUND_BLUEPRINTS =
             LOOT_MODIFIERS.register("found_blueprints", com.aof.industry.blueprint.FoundBlueprints.CODEC);
 
@@ -443,6 +444,21 @@ public final class Registry {
         return block(n, () -> new com.aof.industry.decor.Pieces.SkyLantern(BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).instabreak().sound(SoundType.BAMBOO).noOcclusion().noCollission().lightLevel(s -> light), side, low, high), b -> new com.aof.industry.decor.Pieces.LanternItem(b, new Item.Properties()));
     }
     public static final RegistryObject<RecipeSerializer<com.aof.industry.decor.Pieces.LanternDye>> LANTERN_DYE = SERIALIZERS.register("sky_lantern_dye", () -> new net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer<>(com.aof.industry.decor.Pieces.LanternDye::new));
+    // the Music Box and its songs (client/MusicBoxPlayer plays them); the last is the Old Cylinder's, only ever found by brushing
+    public static final java.util.List<String> SONGS = java.util.List.of("cog", "starlit", "rivet", "tinker", "ember", "spindle", "lantern", "brass", "drift", "sprocket", "kettle", "cinder");
+    public static final java.util.Map<String, RegistryObject<Item>> CYLINDERS = new java.util.LinkedHashMap<>();
+    static { for (String n : SONGS) { var snd = sound("music." + n); CYLINDERS.put(n, ITEMS.register(n.equals("cinder") ? "old_cylinder" : "music_cylinder_" + n, () -> new com.aof.industry.music.MusicCylinderItem(n, snd, new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE)))); } }
+    public static final RegistryObject<Item> MUSIC_BOX = ITEMS.register("music_box", () -> new com.aof.industry.music.MusicBoxItem(new Item.Properties().stacksTo(1)));
+    // the Kettle, its cups and teas
+    public static final net.minecraft.tags.TagKey<Block> KETTLE_HEAT = net.minecraft.tags.TagKey.create(Registries.BLOCK, new ResourceLocation(Industry.MODID, "kettle_heat"));
+    public static final RegistryObject<net.minecraft.sounds.SoundEvent> KETTLE_WHISTLE = sound("kettle.whistle");
+    public static final RegistryObject<Block> KETTLE = block("kettle", () -> new com.aof.industry.tea.KettleBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(1f, 3f).sound(SoundType.COPPER).noOcclusion()));
+    public static final RegistryObject<BlockEntityType<com.aof.industry.tea.KettleBlockEntity>> KETTLE_BE = BLOCK_ENTITIES.register("kettle", () -> BlockEntityType.Builder.of(com.aof.industry.tea.KettleBlockEntity::new, KETTLE.get()).build(null));
+    public static final RegistryObject<Item> UNFIRED_TEACUP = item("unfired_teacup"), TEACUP = item("teacup");
+    public static final java.util.Map<String, RegistryObject<Item>> TEAS = new java.util.LinkedHashMap<>();
+    static { for (String n : com.aof.industry.tea.TeaItem.KINDS.keySet()) TEAS.put(n, ITEMS.register(n + "_tea", () -> new com.aof.industry.tea.TeaItem(n, new Item.Properties()))); }
+    public static final RegistryObject<RecipeType<com.aof.industry.tea.TeaRecipe>> TEA = RECIPE_TYPES.register("tea", () -> RecipeType.simple(new ResourceLocation(Industry.MODID, "tea")));
+    public static final RegistryObject<RecipeSerializer<com.aof.industry.tea.TeaRecipe>> TEA_SERIALIZER = SERIALIZERS.register("tea", com.aof.industry.tea.TeaRecipe.Serializer::new);
     /** One for each place, and the mod whose world it shows ("" for vanilla's). */
     public static final java.util.Map<String, String> GLOBE_PLACES = com.aof.industry.decor.Decor.globes();
     public static final java.util.Map<String, RegistryObject<Block>> GLOBES = new java.util.LinkedHashMap<>();

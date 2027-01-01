@@ -1,0 +1,11 @@
+{
+ "type": "aof_industry:tea",
+ "ingredients": [
+  {
+   "tag": "aof_industry:tea_berries"
+  }
+ ],
+ "result": {
+  "item": "aof_industry:berry_tea"
+ }
+}

@@ -29,6 +29,9 @@ public final class Industry {
         MinecraftForge.EVENT_BUS.addListener(DebugCommand::register);
         MinecraftForge.EVENT_BUS.addListener(com.aof.industry.discovery.Workshops::takeNotes);
         MinecraftForge.EVENT_BUS.addListener(com.aof.industry.discovery.Artificers::trades);
+        MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.village.WandererTradesEvent e) -> e.getRareTrades().add((v, r) -> {           // a cylinder, never the Old one
+            String song = Registry.SONGS.get(r.nextInt(Registry.SONGS.size() - 1));
+            return new net.minecraft.world.item.trading.MerchantOffer(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.EMERALD, 8), new net.minecraft.world.item.ItemStack(Registry.CYLINDERS.get(song).get()), 1, 1, .05f); }));
         bus.addListener((net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent e) -> com.aof.industry.ward.Wards.hook());
         MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.server.ServerStoppedEvent e) -> com.aof.industry.ward.Wards.forget());
         MinecraftForge.EVENT_BUS.addListener(com.aof.industry.pouch.PartsPouchItem::pickUp);

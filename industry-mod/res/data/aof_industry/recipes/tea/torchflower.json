@@ -1,0 +1,12 @@
+{
+ "type": "aof_industry:tea",
+ "ingredients": [
+  {
+   "item": "minecraft:torchflower"
+  }
+ ],
+ "result": {
+  "item": "aof_industry:torchflower_tea"
+ },
+ "order": 5
+}

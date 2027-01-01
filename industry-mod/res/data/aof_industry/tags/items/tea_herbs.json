@@ -1,0 +1,33 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "hexerei:dried_sage",
+   "required": false
+  },
+  {
+   "id": "hexerei:dried_mugwort_leaves",
+   "required": false
+  },
+  {
+   "id": "hexerei:dried_mugwort_flowers",
+   "required": false
+  },
+  {
+   "id": "hexerei:dried_yellow_dock_leaves",
+   "required": false
+  },
+  {
+   "id": "hexerei:dried_yellow_dock_flowers",
+   "required": false
+  },
+  {
+   "id": "hexerei:dried_mandrake_flowers",
+   "required": false
+  },
+  {
+   "id": "hexerei:dried_belladonna_flowers",
+   "required": false
+  }
+ ]
+}
