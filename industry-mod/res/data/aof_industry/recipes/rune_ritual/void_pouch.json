@@ -1,0 +1,21 @@
+{
+ "type": "aof_industry:rune_ritual",
+ "centre": {
+  "item": "aof_industry:parts_pouch"
+ },
+ "pedestals": [
+  {
+   "item": "aof_industry:voidstone_shard"
+  },
+  {
+   "item": "aof_industry:voidstone_shard"
+  },
+  {
+   "item": "minecraft:ender_pearl"
+  }
+ ],
+ "resonance": 6000,
+ "result": {
+  "item": "aof_industry:void_pouch"
+ }
+}

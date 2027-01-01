@@ -74,7 +74,7 @@ public final class IndustryJei implements IModPlugin {
                 .sorted(java.util.Comparator.comparing((com.aof.industry.blueprint.BlueprintRecipe b) -> b.found()).thenComparing(b -> com.aof.industry.blueprint.BlueprintItem.buildingName(b.getId()).getString())).toList());
         info(r, Registry.ARTIFICERS_ANVIL.get(), "jei.aof_industry.info.anvil");
         info(r, Registry.ARTIFICERS_WRENCH.get(), "jei.aof_industry.info.wrench");
-        info(r, Registry.PARTS_POUCH.get(), "jei.aof_industry.info.pouch");
+        info(r, Registry.PARTS_POUCH.get(), "jei.aof_industry.info.pouch"); info(r, Registry.VOID_POUCH.get(), "jei.aof_industry.info.void_pouch"); info(r, Registry.VOID_LINK.get(), "jei.aof_industry.info.void_link");
         info(r, Registry.HAND_CRANK.get(), "jei.aof_industry.info.hand_crank");
         info(r, Registry.WATER_WHEEL.get(), "jei.aof_industry.info.water_wheel");
         info(r, Registry.ALLOY_CRUCIBLE.get(), "jei.aof_industry.info.crucible");

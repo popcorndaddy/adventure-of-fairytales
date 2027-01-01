@@ -74,6 +74,7 @@
   "aof_industry:pump",
   "aof_industry:moonsilver_quarry_pillar",
   "aof_industry:cinderite_quarry_pillar",
-  "aof_industry:voidstone_quarry_pillar"
+  "aof_industry:voidstone_quarry_pillar",
+  "aof_industry:void_link"
  ]
 }

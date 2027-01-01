@@ -38,7 +38,7 @@ public class HeatPipeBlock extends Block {
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(SIDES); b.add(HOT); }
 
     static boolean links(BlockGetter l, BlockPos p) {
-        return l.getBlockState(p).getBlock() instanceof HeatPipeBlock || l.getBlockEntity(p) instanceof MachineBlockEntity;
+        return l.getBlockState(p).getBlock() instanceof HeatPipeBlock || l.getBlockEntity(p) instanceof MachineBlockEntity || l.getBlockState(p).getBlock() instanceof com.aof.industry.voidlink.VoidLinkBlock;
     }
 
     private BlockState connect(BlockState s, BlockGetter l, BlockPos p) {

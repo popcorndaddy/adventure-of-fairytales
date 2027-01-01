@@ -28,9 +28,13 @@ public final class ShaftBlockEntity extends TurnNode {
     @Override protected void power(Level level) {
         EmberBoilerBlockEntity f = forge();
         if (f == null || !ServerConfig.ROTATION.get()) return;
-        Belts.Net net = Belts.net(level, worldPosition); boolean wanted = false;
-        for (Belts.End e : net.machines)
-            if (level.isLoaded(e.pos()) && level.getBlockEntity(e.pos()) instanceof MachineBlockEntity m && m.canTurnFrom(e.face()) && m.wantsTurning()) { wanted = true; break; }
+        Belts.Net net = Belts.net(level, worldPosition); boolean wanted = wants(level, net);
+        for (Belts.Far x : net.far) wanted |= wants(x.level(), x.net());
         if (wanted && f.spin(12)) drive(level, net, worldPosition, 12, ServerConfig.ENGINE_SPEED.get(), false, ServerConfig.MACHINES_PER_FLYWHEEL.get());
+    }
+    private static boolean wants(Level level, Belts.Net net) {
+        for (Belts.End e : net.machines)
+            if (level.isLoaded(e.pos()) && level.getBlockEntity(e.pos()) instanceof MachineBlockEntity m && m.canTurnFrom(e.face()) && m.wantsTurning()) return true;
+        return false;
     }
 }

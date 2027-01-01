@@ -411,7 +411,15 @@ public final class Registry {
     public static final RegistryObject<Item> SPEED_UPGRADE = upgrade("speed_upgrade", 4);
     public static final RegistryObject<Item> EFFICIENCY_UPGRADE = upgrade("efficiency_upgrade", 4);
     public static final RegistryObject<Item> ARTIFICERS_WRENCH = ITEMS.register("artificers_wrench", () -> new com.aof.industry.wrench.WrenchItem(new Item.Properties()));
-    public static final RegistryObject<Item> PARTS_POUCH = ITEMS.register("parts_pouch", () -> new com.aof.industry.pouch.PartsPouchItem(new Item.Properties()));
+    public static final RegistryObject<Item> PARTS_POUCH = ITEMS.register("parts_pouch", () -> new com.aof.industry.pouch.PartsPouchItem(false, new Item.Properties()));
+    public static final RegistryObject<Item> VOID_POUCH = ITEMS.register("void_pouch", () -> new com.aof.industry.pouch.PartsPouchItem(true, new Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE)));
+    public static final RegistryObject<Item> CLOCKWORK = item("clockwork"), CINDERITE_CHAIN = item("cinderite_chain"), VOID_LENS = item("void_lens");
+    // ---- Void Links (the full pass, batch 5) ----
+    public static final RegistryObject<Block> VOID_LINK = block("void_link", () -> new com.aof.industry.voidlink.VoidLinkBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(0.8f, 6f).sound(SoundType.AMETHYST).noOcclusion().lightLevel(x -> 6).pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)),
+            b -> new com.aof.industry.voidlink.VoidLinkItem(b, new Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE)));
+    public static final RegistryObject<BlockEntityType<com.aof.industry.voidlink.VoidLinkBlockEntity>> VOID_LINK_BE = BLOCK_ENTITIES.register("void_link",
+            () -> BlockEntityType.Builder.of(com.aof.industry.voidlink.VoidLinkBlockEntity::new, VOID_LINK.get()).build(null));
     public static final RegistryObject<MenuType<com.aof.industry.pouch.PouchMenu>> POUCH_MENU = MENUS.register("parts_pouch",
             () -> IForgeMenuType.create(com.aof.industry.pouch.PouchMenu::new));
 

@@ -6,6 +6,7 @@ import com.aof.industry.machine.MachineBlockEntity;
 import com.aof.industry.machine.Upgrade;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.level.Level;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -27,12 +28,14 @@ import java.util.Set;
 public final class EmberBoilerBlockEntity extends MachineBlockEntity {
     public static final int FUEL = 0, UPG = 1, SIZE = 2;
 
-    private final List<BlockPos> machines = new ArrayList<>();
-    private Set<BlockPos> pipes = new HashSet<>(), hotPipes = new HashSet<>();
+    /** A machine or a pipe, here or through a Void Link in any dimension. */
+    private record Spot(Level level, BlockPos pos) { net.minecraft.world.level.block.entity.BlockEntity machine() { return level.isLoaded(pos) && level.getBlockEntity(pos) instanceof MachineBlockEntity m ? m : null; } }
+    private final List<Spot> machines = new ArrayList<>();
+    private Set<Spot> pipes = new HashSet<>(), hotPipes = new HashSet<>();
     private int rescan, heating;
     private double using;
     /** When each machine last had work, and how long it's kept warm afterwards. */
-    private final java.util.Map<BlockPos, Long> lastWork = new java.util.HashMap<>();
+    private final java.util.Map<Spot, Long> lastWork = new java.util.HashMap<>();
     private static final int COOL_TICKS = 40;
 
 
@@ -67,7 +70,7 @@ public final class EmberBoilerBlockEntity extends MachineBlockEntity {
     /** What it burns for all its machines together, and their items between them. */
     @Override public com.aof.industry.power.PowerReading power() {
         double perTick = 0, cost = HeatNet.SHARED * Upgrade.fuelRate(0, upgrades(Upgrade.EFFICIENCY)), spent = 0; boolean waiting = false;
-        for (BlockPos p : machines) if (level.getBlockEntity(p) instanceof MachineBlockEntity m) {
+        for (Spot p : machines) if (p.machine() instanceof MachineBlockEntity m) {
             double t = m.ticksEach(1);
             if (t > 0) { waiting = true; perTick += 1 / t; spent += Upgrade.fuelRate(m.upgrades(Upgrade.SPEED), m.upgrades(Upgrade.EFFICIENCY)) * cost; }
         }
@@ -75,8 +78,13 @@ public final class EmberBoilerBlockEntity extends MachineBlockEntity {
         return new com.aof.industry.power.PowerReading(fuelLeft(), fuelFull(), using * 20, perTick <= 0 ? 0 : spent / perTick, s);
     }
 
-    /** Which machines it heats (refreshed every second). */
+    /** Which machines it heats (refreshed every second): along its pipes, and along those a Void Link on one of them leads to. */
     private void scan() {
+        machines.clear(); Set<Spot> found = new HashSet<>();
+        scan(level, worldPosition, found, true);
+        lastWork.keySet().retainAll(machines); pipes = found;
+    }
+    private void scan(Level level, BlockPos from, Set<Spot> hot, boolean links) {
         HeatNet.World w = new HeatNet.World() {
             public boolean pipe(long p) { BlockPos b = BlockPos.of(p); return level.isLoaded(b) && level.getBlockState(b).getBlock() instanceof HeatPipeBlock; }
             public boolean machine(long p) {
@@ -89,12 +97,18 @@ public final class EmberBoilerBlockEntity extends MachineBlockEntity {
                 return out;
             }
         };
-        HeatNet.Found f = HeatNet.find(worldPosition.asLong(), w, blazing ? com.aof.industry.ServerConfig.HEAT_REACH_BLAZING.get() : com.aof.industry.ServerConfig.HEAT_REACH.get(), com.aof.industry.ServerConfig.FORGE_MACHINES.get());
-        machines.clear();
-        for (long m : f.machines()) machines.add(BlockPos.of(m));
-        lastWork.keySet().retainAll(machines);
-        pipes = new HashSet<>();
-        for (long p : f.pipes()) pipes.add(BlockPos.of(p));
+        int most = com.aof.industry.ServerConfig.FORGE_MACHINES.get() - machines.size(); if (most <= 0) return;
+        HeatNet.Found f = HeatNet.find(from.asLong(), w, blazing ? com.aof.industry.ServerConfig.HEAT_REACH_BLAZING.get() : com.aof.industry.ServerConfig.HEAT_REACH.get(), most);
+        for (long m : f.machines()) { Spot x = new Spot(level, BlockPos.of(m)); if (!machines.contains(x)) machines.add(x); }
+        List<BlockPos> ends = new ArrayList<>(); ends.add(from);
+        for (long p : f.pipes()) { ends.add(BlockPos.of(p)); hot.add(new Spot(level, BlockPos.of(p))); }
+        if (!links) { if (level.getBlockState(from).getBlock() instanceof HeatPipeBlock) hot.add(new Spot(level, from)); return; }
+        for (BlockPos p : ends) for (var link : com.aof.industry.voidlink.VoidLinkBlockEntity.on(level, p)) {
+            var o = link.other(); if (o == null) continue;
+            BlockPos at = o.host(); Level far = o.getLevel(); if (!far.isLoaded(at)) continue;
+            if (far.getBlockEntity(at) instanceof MachineBlockEntity m) { Spot x = new Spot(far, at); if (m.acceptsHeat() && machines.size() < com.aof.industry.ServerConfig.FORGE_MACHINES.get() && !machines.contains(x)) machines.add(x); }
+            else if (far.getBlockState(at).getBlock() instanceof HeatPipeBlock) scan(far, at, hot, false);
+        }
     }
 
     @Override
@@ -102,14 +116,14 @@ public final class EmberBoilerBlockEntity extends MachineBlockEntity {
         if (--rescan <= 0) {
             rescan = 20; scan();
             boolean fuelled = burnLeft > 0 || burnTime(items.get(FUEL)) > 0;
-            if (fuelled) for (BlockPos p : machines) if (level.getBlockEntity(p) instanceof MachineBlockEntity m) m.linked(25);
+            if (fuelled) for (Spot p : machines) if (p.machine() instanceof MachineBlockEntity m) m.linked(25);
         }
         List<MachineBlockEntity> want = new ArrayList<>();
         List<Double> demand = new ArrayList<>();
         long now = level.getGameTime();
         double total = 0;
-        for (BlockPos p : machines) {
-            if (level.getBlockEntity(p) instanceof MachineBlockEntity m) {
+        for (Spot p : machines) {
+            if (p.machine() instanceof MachineBlockEntity m) {
                 double d = m.takeHeatDemand();
                 if (d > 0) { lastWork.put(p, now); total += d; }
                 // a machine stays warm for a moment after its last job, so pipes don't flicker between two crafts
@@ -145,9 +159,9 @@ public final class EmberBoilerBlockEntity extends MachineBlockEntity {
     }
 
     /** Pipes carrying heat glow; the rest go dark. Only changed pipes are touched. */
-    private void glowPipes(Set<BlockPos> now) {
-        for (BlockPos p : hotPipes) if (!now.contains(p)) HeatPipeBlock.setHot(level, p, false);
-        for (BlockPos p : now) if (!hotPipes.contains(p)) HeatPipeBlock.setHot(level, p, true);
+    private void glowPipes(Set<Spot> now) {
+        for (Spot p : hotPipes) if (!now.contains(p) && p.level().isLoaded(p.pos())) HeatPipeBlock.setHot(p.level(), p.pos(), false);
+        for (Spot p : now) if (!hotPipes.contains(p) && p.level().isLoaded(p.pos())) HeatPipeBlock.setHot(p.level(), p.pos(), true);
         hotPipes = new HashSet<>(now);
     }
 

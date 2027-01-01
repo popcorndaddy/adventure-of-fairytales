@@ -193,8 +193,24 @@ public final class Belts {
         return n instanceof TurnNode t ? t.connects(d) : n instanceof WaterWheelBlockEntity w && d.getAxis() == w.front().getAxis();
     }
     /** Everything joined by belts and shafts to the wheel or post at {@code start}. */
-    public static final class Net { public final Set<BlockPos> nodes = new LinkedHashSet<>(); public final Set<End> machines = new LinkedHashSet<>(); public int wheels; }
+    public static final class Net { public final Set<BlockPos> nodes = new LinkedHashSet<>(); public final Set<End> machines = new LinkedHashSet<>(); public int wheels;
+        /** What Void Links on this line lead to, in any dimension. */
+        public final List<Far> far = new java.util.ArrayList<>();
+        public boolean idle() { return machines.isEmpty() && far.stream().allMatch(f -> f.net.machines.isEmpty()); }
+    }
+    public record Far(Level level, Net net) {}
     public static Net net(Level level, BlockPos start) {
+        Net n = walk(level, start);
+        for (BlockPos p : n.nodes) for (var link : com.aof.industry.voidlink.VoidLinkBlockEntity.on(level, p)) {
+            if (!(level.getBlockEntity(p) instanceof BeltNode b) || b instanceof TurnNode t && !t.connects(link.facing())) continue;
+            var o = link.other(); if (o == null) continue;
+            BlockPos at = o.host(); Level l = o.getLevel(); if (!l.isLoaded(at) || l == level && n.nodes.contains(at)) continue;
+            if (l.getBlockEntity(at) instanceof BeltNode f && (!(f instanceof TurnNode t) || t.connects(o.facing()))) n.far.add(new Far(l, walk(l, at)));
+            else if (l.getBlockEntity(at) instanceof MachineBlockEntity m && m.takesBelt(o.facing())) { Net one = new Net(); one.machines.add(new End(at, o.facing())); n.far.add(new Far(l, one)); }
+        }
+        return n;
+    }
+    private static Net walk(Level level, BlockPos start) {
         Net n = new Net(); ArrayDeque<BlockPos> q = new ArrayDeque<>(); Set<BlockPos> seen = new HashSet<>();
         java.util.Map<BlockPos, Double> used = new java.util.HashMap<>();             // how much of a line's length is used up (1 = all of it)
         q.add(start); seen.add(start);

@@ -17,7 +17,23 @@ import java.util.List;
 
 /** The Parts Pouch (Chapter 1): 9 slots that only take parts (the aof_industry:parts tag). Right-click to open it. */
 public class PartsPouchItem extends Item {
-    public PartsPouchItem(Properties p) { super(p.stacksTo(1)); }
+    /** The Void Pouch also takes parts its owner walks over. */
+    public final boolean gathers;
+    public PartsPouchItem(boolean gathers, Properties p) { super(p.stacksTo(1)); this.gathers = gathers; }
+
+    /** Picking up a part with a Void Pouch on you puts it straight in the pouch. */
+    public static void pickUp(net.minecraftforge.event.entity.player.EntityItemPickupEvent e) {
+        ItemStack s = e.getItem().getItem(); Player p = e.getEntity();
+        if (!PouchMenu.isPart(s) || p.containerMenu instanceof PouchMenu) return;
+        int was = s.getCount();
+        for (int i = 0; i < p.getInventory().getContainerSize() && !s.isEmpty(); i++) {
+            ItemStack pouch = p.getInventory().getItem(i);
+            if (pouch.getItem() instanceof PartsPouchItem it && it.gathers) s.setCount(PouchMenu.insert(pouch, s.copy()).getCount());
+        }
+        if (s.getCount() == was) return;
+        p.level().playSound(null, p.blockPosition(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.2f, 1.6f);
+        e.getItem().setItem(s); if (s.isEmpty()) { e.getItem().discard(); e.setCanceled(true); }
+    }
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player p, InteractionHand hand) {
@@ -34,7 +50,7 @@ public class PartsPouchItem extends Item {
     @Override
     public void appendHoverText(ItemStack s, Level l, List<Component> tip, TooltipFlag f) {
         int n = PouchMenu.count(s);
-        tip.add(Component.translatable("tooltip.aof_industry.pouch").withStyle(net.minecraft.ChatFormatting.GRAY));
+        tip.add(Component.translatable(gathers ? "tooltip.aof_industry.pouch.void" : "tooltip.aof_industry.pouch").withStyle(net.minecraft.ChatFormatting.GRAY));
         if (n > 0) tip.add(Component.translatable("tooltip.aof_industry.pouch.holds", n).withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
     }
 }

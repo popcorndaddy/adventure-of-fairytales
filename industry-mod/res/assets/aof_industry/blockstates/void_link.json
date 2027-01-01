@@ -1,0 +1,420 @@
+{
+ "variants": {
+  "color=white,facing=up": {
+   "model": "aof_industry:block/void_link_white"
+  },
+  "color=white,facing=down": {
+   "model": "aof_industry:block/void_link_white",
+   "x": 180
+  },
+  "color=white,facing=north": {
+   "model": "aof_industry:block/void_link_white",
+   "x": 90
+  },
+  "color=white,facing=east": {
+   "model": "aof_industry:block/void_link_white",
+   "x": 90,
+   "y": 90
+  },
+  "color=white,facing=south": {
+   "model": "aof_industry:block/void_link_white",
+   "x": 90,
+   "y": 180
+  },
+  "color=white,facing=west": {
+   "model": "aof_industry:block/void_link_white",
+   "x": 90,
+   "y": 270
+  },
+  "color=orange,facing=up": {
+   "model": "aof_industry:block/void_link_orange"
+  },
+  "color=orange,facing=down": {
+   "model": "aof_industry:block/void_link_orange",
+   "x": 180
+  },
+  "color=orange,facing=north": {
+   "model": "aof_industry:block/void_link_orange",
+   "x": 90
+  },
+  "color=orange,facing=east": {
+   "model": "aof_industry:block/void_link_orange",
+   "x": 90,
+   "y": 90
+  },
+  "color=orange,facing=south": {
+   "model": "aof_industry:block/void_link_orange",
+   "x": 90,
+   "y": 180
+  },
+  "color=orange,facing=west": {
+   "model": "aof_industry:block/void_link_orange",
+   "x": 90,
+   "y": 270
+  },
+  "color=magenta,facing=up": {
+   "model": "aof_industry:block/void_link_magenta"
+  },
+  "color=magenta,facing=down": {
+   "model": "aof_industry:block/void_link_magenta",
+   "x": 180
+  },
+  "color=magenta,facing=north": {
+   "model": "aof_industry:block/void_link_magenta",
+   "x": 90
+  },
+  "color=magenta,facing=east": {
+   "model": "aof_industry:block/void_link_magenta",
+   "x": 90,
+   "y": 90
+  },
+  "color=magenta,facing=south": {
+   "model": "aof_industry:block/void_link_magenta",
+   "x": 90,
+   "y": 180
+  },
+  "color=magenta,facing=west": {
+   "model": "aof_industry:block/void_link_magenta",
+   "x": 90,
+   "y": 270
+  },
+  "color=light_blue,facing=up": {
+   "model": "aof_industry:block/void_link_light_blue"
+  },
+  "color=light_blue,facing=down": {
+   "model": "aof_industry:block/void_link_light_blue",
+   "x": 180
+  },
+  "color=light_blue,facing=north": {
+   "model": "aof_industry:block/void_link_light_blue",
+   "x": 90
+  },
+  "color=light_blue,facing=east": {
+   "model": "aof_industry:block/void_link_light_blue",
+   "x": 90,
+   "y": 90
+  },
+  "color=light_blue,facing=south": {
+   "model": "aof_industry:block/void_link_light_blue",
+   "x": 90,
+   "y": 180
+  },
+  "color=light_blue,facing=west": {
+   "model": "aof_industry:block/void_link_light_blue",
+   "x": 90,
+   "y": 270
+  },
+  "color=yellow,facing=up": {
+   "model": "aof_industry:block/void_link_yellow"
+  },
+  "color=yellow,facing=down": {
+   "model": "aof_industry:block/void_link_yellow",
+   "x": 180
+  },
+  "color=yellow,facing=north": {
+   "model": "aof_industry:block/void_link_yellow",
+   "x": 90
+  },
+  "color=yellow,facing=east": {
+   "model": "aof_industry:block/void_link_yellow",
+   "x": 90,
+   "y": 90
+  },
+  "color=yellow,facing=south": {
+   "model": "aof_industry:block/void_link_yellow",
+   "x": 90,
+   "y": 180
+  },
+  "color=yellow,facing=west": {
+   "model": "aof_industry:block/void_link_yellow",
+   "x": 90,
+   "y": 270
+  },
+  "color=lime,facing=up": {
+   "model": "aof_industry:block/void_link_lime"
+  },
+  "color=lime,facing=down": {
+   "model": "aof_industry:block/void_link_lime",
+   "x": 180
+  },
+  "color=lime,facing=north": {
+   "model": "aof_industry:block/void_link_lime",
+   "x": 90
+  },
+  "color=lime,facing=east": {
+   "model": "aof_industry:block/void_link_lime",
+   "x": 90,
+   "y": 90
+  },
+  "color=lime,facing=south": {
+   "model": "aof_industry:block/void_link_lime",
+   "x": 90,
+   "y": 180
+  },
+  "color=lime,facing=west": {
+   "model": "aof_industry:block/void_link_lime",
+   "x": 90,
+   "y": 270
+  },
+  "color=pink,facing=up": {
+   "model": "aof_industry:block/void_link_pink"
+  },
+  "color=pink,facing=down": {
+   "model": "aof_industry:block/void_link_pink",
+   "x": 180
+  },
+  "color=pink,facing=north": {
+   "model": "aof_industry:block/void_link_pink",
+   "x": 90
+  },
+  "color=pink,facing=east": {
+   "model": "aof_industry:block/void_link_pink",
+   "x": 90,
+   "y": 90
+  },
+  "color=pink,facing=south": {
+   "model": "aof_industry:block/void_link_pink",
+   "x": 90,
+   "y": 180
+  },
+  "color=pink,facing=west": {
+   "model": "aof_industry:block/void_link_pink",
+   "x": 90,
+   "y": 270
+  },
+  "color=gray,facing=up": {
+   "model": "aof_industry:block/void_link_gray"
+  },
+  "color=gray,facing=down": {
+   "model": "aof_industry:block/void_link_gray",
+   "x": 180
+  },
+  "color=gray,facing=north": {
+   "model": "aof_industry:block/void_link_gray",
+   "x": 90
+  },
+  "color=gray,facing=east": {
+   "model": "aof_industry:block/void_link_gray",
+   "x": 90,
+   "y": 90
+  },
+  "color=gray,facing=south": {
+   "model": "aof_industry:block/void_link_gray",
+   "x": 90,
+   "y": 180
+  },
+  "color=gray,facing=west": {
+   "model": "aof_industry:block/void_link_gray",
+   "x": 90,
+   "y": 270
+  },
+  "color=light_gray,facing=up": {
+   "model": "aof_industry:block/void_link_light_gray"
+  },
+  "color=light_gray,facing=down": {
+   "model": "aof_industry:block/void_link_light_gray",
+   "x": 180
+  },
+  "color=light_gray,facing=north": {
+   "model": "aof_industry:block/void_link_light_gray",
+   "x": 90
+  },
+  "color=light_gray,facing=east": {
+   "model": "aof_industry:block/void_link_light_gray",
+   "x": 90,
+   "y": 90
+  },
+  "color=light_gray,facing=south": {
+   "model": "aof_industry:block/void_link_light_gray",
+   "x": 90,
+   "y": 180
+  },
+  "color=light_gray,facing=west": {
+   "model": "aof_industry:block/void_link_light_gray",
+   "x": 90,
+   "y": 270
+  },
+  "color=cyan,facing=up": {
+   "model": "aof_industry:block/void_link_cyan"
+  },
+  "color=cyan,facing=down": {
+   "model": "aof_industry:block/void_link_cyan",
+   "x": 180
+  },
+  "color=cyan,facing=north": {
+   "model": "aof_industry:block/void_link_cyan",
+   "x": 90
+  },
+  "color=cyan,facing=east": {
+   "model": "aof_industry:block/void_link_cyan",
+   "x": 90,
+   "y": 90
+  },
+  "color=cyan,facing=south": {
+   "model": "aof_industry:block/void_link_cyan",
+   "x": 90,
+   "y": 180
+  },
+  "color=cyan,facing=west": {
+   "model": "aof_industry:block/void_link_cyan",
+   "x": 90,
+   "y": 270
+  },
+  "color=purple,facing=up": {
+   "model": "aof_industry:block/void_link_purple"
+  },
+  "color=purple,facing=down": {
+   "model": "aof_industry:block/void_link_purple",
+   "x": 180
+  },
+  "color=purple,facing=north": {
+   "model": "aof_industry:block/void_link_purple",
+   "x": 90
+  },
+  "color=purple,facing=east": {
+   "model": "aof_industry:block/void_link_purple",
+   "x": 90,
+   "y": 90
+  },
+  "color=purple,facing=south": {
+   "model": "aof_industry:block/void_link_purple",
+   "x": 90,
+   "y": 180
+  },
+  "color=purple,facing=west": {
+   "model": "aof_industry:block/void_link_purple",
+   "x": 90,
+   "y": 270
+  },
+  "color=blue,facing=up": {
+   "model": "aof_industry:block/void_link_blue"
+  },
+  "color=blue,facing=down": {
+   "model": "aof_industry:block/void_link_blue",
+   "x": 180
+  },
+  "color=blue,facing=north": {
+   "model": "aof_industry:block/void_link_blue",
+   "x": 90
+  },
+  "color=blue,facing=east": {
+   "model": "aof_industry:block/void_link_blue",
+   "x": 90,
+   "y": 90
+  },
+  "color=blue,facing=south": {
+   "model": "aof_industry:block/void_link_blue",
+   "x": 90,
+   "y": 180
+  },
+  "color=blue,facing=west": {
+   "model": "aof_industry:block/void_link_blue",
+   "x": 90,
+   "y": 270
+  },
+  "color=brown,facing=up": {
+   "model": "aof_industry:block/void_link_brown"
+  },
+  "color=brown,facing=down": {
+   "model": "aof_industry:block/void_link_brown",
+   "x": 180
+  },
+  "color=brown,facing=north": {
+   "model": "aof_industry:block/void_link_brown",
+   "x": 90
+  },
+  "color=brown,facing=east": {
+   "model": "aof_industry:block/void_link_brown",
+   "x": 90,
+   "y": 90
+  },
+  "color=brown,facing=south": {
+   "model": "aof_industry:block/void_link_brown",
+   "x": 90,
+   "y": 180
+  },
+  "color=brown,facing=west": {
+   "model": "aof_industry:block/void_link_brown",
+   "x": 90,
+   "y": 270
+  },
+  "color=green,facing=up": {
+   "model": "aof_industry:block/void_link_green"
+  },
+  "color=green,facing=down": {
+   "model": "aof_industry:block/void_link_green",
+   "x": 180
+  },
+  "color=green,facing=north": {
+   "model": "aof_industry:block/void_link_green",
+   "x": 90
+  },
+  "color=green,facing=east": {
+   "model": "aof_industry:block/void_link_green",
+   "x": 90,
+   "y": 90
+  },
+  "color=green,facing=south": {
+   "model": "aof_industry:block/void_link_green",
+   "x": 90,
+   "y": 180
+  },
+  "color=green,facing=west": {
+   "model": "aof_industry:block/void_link_green",
+   "x": 90,
+   "y": 270
+  },
+  "color=red,facing=up": {
+   "model": "aof_industry:block/void_link_red"
+  },
+  "color=red,facing=down": {
+   "model": "aof_industry:block/void_link_red",
+   "x": 180
+  },
+  "color=red,facing=north": {
+   "model": "aof_industry:block/void_link_red",
+   "x": 90
+  },
+  "color=red,facing=east": {
+   "model": "aof_industry:block/void_link_red",
+   "x": 90,
+   "y": 90
+  },
+  "color=red,facing=south": {
+   "model": "aof_industry:block/void_link_red",
+   "x": 90,
+   "y": 180
+  },
+  "color=red,facing=west": {
+   "model": "aof_industry:block/void_link_red",
+   "x": 90,
+   "y": 270
+  },
+  "color=black,facing=up": {
+   "model": "aof_industry:block/void_link_black"
+  },
+  "color=black,facing=down": {
+   "model": "aof_industry:block/void_link_black",
+   "x": 180
+  },
+  "color=black,facing=north": {
+   "model": "aof_industry:block/void_link_black",
+   "x": 90
+  },
+  "color=black,facing=east": {
+   "model": "aof_industry:block/void_link_black",
+   "x": 90,
+   "y": 90
+  },
+  "color=black,facing=south": {
+   "model": "aof_industry:block/void_link_black",
+   "x": 90,
+   "y": 180
+  },
+  "color=black,facing=west": {
+   "model": "aof_industry:block/void_link_black",
+   "x": 90,
+   "y": 270
+  }
+ }
+}

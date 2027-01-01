@@ -23,7 +23,7 @@ public final class ServerConfig {
     public static final ForgeConfigSpec.IntValue KINDLING_PER_TICK, KINDLING_REACH, RITUAL_TANK_REACH, GATHER_RANGE, PLENTY_COST;
     public static final ForgeConfigSpec.DoubleValue PLENTY_CHANCE;
     public static final ForgeConfigSpec.IntValue CORE_MOST_CONTAINERS, CORE_EXTRA_PYLONS, CORE_HANDFUL, CORE_DRAIN_EVERY, CORE_MOST_CHUNKS;
-    public static final ForgeConfigSpec.BooleanValue CORE_EMPTIES_CONTAINERS, CORE_POWERS_MACHINES, QUARRY_SEALS, DEEP_DARK_POCKETS, OTHERSIDE_POCKETS, CAVES_POCKETS;
+    public static final ForgeConfigSpec.BooleanValue VOID_LINK_LOADS, CORE_EMPTIES_CONTAINERS, CORE_POWERS_MACHINES, QUARRY_SEALS, DEEP_DARK_POCKETS, OTHERSIDE_POCKETS, CAVES_POCKETS;
     /** How far the Core reaches with a Rough, Cut, Polished or Radiant Gem as its best. */
     public static final ForgeConfigSpec.IntValue[] GEM_REACH = new ForgeConfigSpec.IntValue[4];
     /** Steel, Moonsilver, Cinderite, Voidstone pillars. */
@@ -234,6 +234,9 @@ public final class ServerConfig {
                 .defineInRange("ticksPerPipe", 5, 1, 40);
         PIPE_LENGTH = b.comment("The most pipes an Output end looks through for somewhere to put its items.")
                 .defineInRange("maxPipes", 256, 8, 4096);
+        b.pop();
+        b.push("void_link");
+        VOID_LINK_LOADS = b.comment("Each Void Link keeps its own chunk loaded while both links of its pair are placed.").define("keepsChunkLoaded", true);
         b.pop();
         b.push("quarry");
         QUARRY_MOST_TUNNEL = b.comment("The deepest it may be set to dig; also how far a Quarry on a wall tunnels when set to Bedrock.").defineInRange("mostDepth", 128, 1, 512);

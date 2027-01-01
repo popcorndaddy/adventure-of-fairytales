@@ -638,5 +638,19 @@
   "screen.aof_industry.quarry.status.too_big": "These pillars reach %1$s x %1$s: set a smaller area or use better pillars",
   "jei.aof_industry.info.moonsilver_quarry_pillar": "Marks a corner of an Arcane Quarry. Place it where the Quarry Controller's outline shows. Moonsilver pillars let it dig up to 32 x 32 with 6 pickaxes, at 1.5 Resonance a block. They work 25% faster. The weakest of the four sets the tier.",
   "jei.aof_industry.info.cinderite_quarry_pillar": "Marks a corner of an Arcane Quarry. Place it where the Quarry Controller's outline shows. Cinderite pillars let it dig up to 48 x 48 with 9 pickaxes, at 1 Resonance a block. They work half again as fast. The weakest of the four sets the tier.",
-  "jei.aof_industry.info.voidstone_quarry_pillar": "Marks a corner of an Arcane Quarry. Place it where the Quarry Controller's outline shows. Voidstone pillars let it dig up to 96 x 96 with 12 pickaxes, at 0.5 Resonance a block. They work twice as fast. The weakest of the four sets the tier."
+  "jei.aof_industry.info.voidstone_quarry_pillar": "Marks a corner of an Arcane Quarry. Place it where the Quarry Controller's outline shows. Voidstone pillars let it dig up to 96 x 96 with 12 pickaxes, at 0.5 Resonance a block. They work twice as fast. The weakest of the four sets the tier.",
+  "block.aof_industry.void_link": "Void Link",
+  "item.aof_industry.void_pouch": "Void Pouch",
+  "item.aof_industry.clockwork": "Clockwork",
+  "item.aof_industry.cinderite_chain": "Cinderite Chain",
+  "item.aof_industry.void_lens": "Void Lens",
+  "item.aof_industry.void_link.tip": "Clips onto a block or a pipe. What goes into one comes out of the other, in any dimension",
+  "item.aof_industry.void_link.pair": "Pair: %s ring",
+  "message.aof_industry.void_link.alone": "Place the other Void Link of this pair",
+  "message.aof_industry.void_link.both": "Both Void Links of this pair are already placed",
+  "message.aof_industry.void_link.linked": "%s is linked to %s, %s, %s",
+  "message.aof_industry.void_link.takes": "Taking from %s, sending to %s, %s, %s",
+  "tooltip.aof_industry.pouch.void": "Holds parts, and picks up parts you walk over",
+  "jei.aof_industry.info.void_pouch": "A Parts Pouch that also picks up parts you walk over.",
+  "jei.aof_industry.info.void_link": "Made as a pair: what goes into one comes out of the other, items, liquids, heat and turning, across dimensions. Clips onto any block face or any pipe. Right-click one with an empty hand to make it take from the block it's on. A dye changes the pair's ring."
 }

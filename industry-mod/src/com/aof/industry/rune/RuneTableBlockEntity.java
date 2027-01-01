@@ -95,6 +95,9 @@ public class RuneTableBlockEntity extends BlockEntity {
         taken.add(centre); from.add(BlockPos.ZERO);                     // the centre item goes in last, from the table itself
         centre = ItemStack.EMPTY;
         making = found.result().copy();
+        if (making.getItem() instanceof com.aof.industry.voidlink.VoidLinkItem) com.aof.industry.voidlink.VoidLinkItem.pairUp(making, level.random);   // the two made together are a pair
+        // a Parts Pouch upgraded here keeps what it holds
+        if (taken.get(taken.size() - 1).getItem() instanceof com.aof.industry.pouch.PartsPouchItem && taken.get(taken.size() - 1).hasTag()) making.setTag(taken.get(taken.size() - 1).getTag().copy());
         // a pylon gem upgraded on the table keeps everything it holds (owner, 22 Dec: "work the same way the AE2 ones do")
         ItemStack old = taken.get(taken.size() - 1);
         if (old.getItem() instanceof com.aof.industry.runecore.GemItem && making.getItem() instanceof com.aof.industry.runecore.GemItem && old.hasTag())

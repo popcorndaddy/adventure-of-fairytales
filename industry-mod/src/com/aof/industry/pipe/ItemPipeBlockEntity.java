@@ -136,6 +136,13 @@ public class ItemPipeBlockEntity extends BlockEntity {
         return s;
     }
 
+    /** How many of {@code s} {@link #accept(ItemStack, Direction, boolean)} would take right now, through any end on that side. */
+    public int takes(ItemStack s, Direction side) {
+        if (level.getGameTime() < nextLot || trips.size() >= MAX_TRIPS || !ItemPipeBlock.link(getBlockState(), side).end() || !lets(side, s)) return 0;
+        ItemStack lot = s.copyWithCount(Math.min(s.getCount(), lot(tier())));
+        for (Routes.Route r : Routes.find(worldPosition.asLong(), world(level), ServerConfig.PIPE_LENGTH.get())) { int n = Math.min(lot(slowest(r)), room(level, r, lot, worldPosition.relative(side))); if (n > 0) return n; }
+        return 0;
+    }
     /** An Import end this pipe's run reaches: the container's position, the container, and that end's filter (null for none). */
     public record End(BlockPos at, IItemHandler items, com.aof.industry.filter.ItemFilter filter) {}
     /** Every Import end reachable from this pipe, nearest first (the Sorting Station picks one). */

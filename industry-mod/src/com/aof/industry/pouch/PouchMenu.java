@@ -30,6 +30,17 @@ public class PouchMenu extends AbstractContainerMenu {
 
     public static boolean isPart(ItemStack s) { return !s.isEmpty() && s.is(PARTS) && !(s.getItem() instanceof PartsPouchItem); }
 
+    /** What a pouch holds; changes are written back to it. */
+    public static ItemStackHandler open(ItemStack pouch) {
+        ItemStackHandler h = new ItemStackHandler(SLOTS) {
+            @Override protected void onContentsChanged(int slot) { pouch.getOrCreateTag().put("Items", serializeNBT()); }
+            @Override public boolean isItemValid(int slot, ItemStack s) { return isPart(s); }
+        };
+        if (pouch.getTag() != null && pouch.getTag().contains("Items")) h.deserializeNBT(pouch.getTag().getCompound("Items"));
+        return h;
+    }
+    public static ItemStack insert(ItemStack pouch, ItemStack s) { return net.minecraftforge.items.ItemHandlerHelper.insertItemStacked(open(pouch), s, false); }
+
     /** How many items a pouch holds (for its tooltip). */
     public static int count(ItemStack pouch) {
         ItemStackHandler h = new ItemStackHandler(SLOTS);

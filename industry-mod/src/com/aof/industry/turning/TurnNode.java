@@ -48,20 +48,25 @@ public abstract class TurnNode extends BeltNode {
 
     /** Turns everything in {@code net}: its parts, and up to {@code most} machines through the faces they're joined by. */
     public static void drive(Level level, Belts.Net net, BlockPos by, int ticks, double speed, boolean hand, int most) {
+        int n = line(level, net, by, ticks, speed, hand, most);
+        for (Belts.Far f : net.far) n += line(f.level(), f.net(), by, ticks, speed, hand, most - n);
+    }
+    private static int line(Level level, Belts.Net net, BlockPos by, int ticks, double speed, boolean hand, int most) {
         for (BlockPos p : net.nodes) {
             var be = level.getBlockEntity(p);
             if (be instanceof TurnNode n) n.turned();
             else if (be instanceof com.aof.industry.belt.BeltPostBlockEntity post) post.turnedBy(by);
         }
         int n = 0;
-        for (Belts.End e : net.machines)
-            if (level.isLoaded(e.pos()) && level.getBlockEntity(e.pos()) instanceof MachineBlockEntity m && (hand ? m.turnByHand(e.face(), ticks) : m.turn(e.face(), ticks, speed)) && ++n >= most) return;
+        if (most > 0) for (Belts.End e : net.machines)
+            if (level.isLoaded(e.pos()) && level.getBlockEntity(e.pos()) instanceof MachineBlockEntity m && (hand ? m.turnByHand(e.face(), ticks) : m.turn(e.face(), ticks, speed)) && ++n >= most) break;
+        return n;
     }
     /** A Hand Crank on a shaft, Gearbox or Flywheel turns the whole line. Returns whether it turned a machine. */
     public boolean crank(int ticks) {
         Belts.Net net = Belts.net(level, worldPosition);
         drive(level, net, worldPosition, ticks, ServerConfig.ROTATION_SPEED.get(), true, 1);
-        return !net.machines.isEmpty();
+        return !net.idle();
     }
 
     @Override protected void saveAdditional(CompoundTag t) { super.saveAdditional(t); if (turning) t.putBoolean("Turning", true); }
