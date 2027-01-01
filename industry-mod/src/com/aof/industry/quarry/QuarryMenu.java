@@ -32,7 +32,7 @@ public class QuarryMenu extends AbstractContainerMenu {
         this(id, inv, be.getBlockPos(), be.tools, be.data, false);
     }
     public static QuarryMenu client(int id, Inventory inv, FriendlyByteBuf buf) {
-        return new QuarryMenu(id, inv, buf.readBlockPos(), new ItemStackHandler(TOOLS), new SimpleContainerData(10), true);
+        return new QuarryMenu(id, inv, buf.readBlockPos(), new ItemStackHandler(TOOLS), new SimpleContainerData(11), true);
     }
     private QuarryMenu(int id, Inventory inv, BlockPos pos, IItemHandler tools, ContainerData data, boolean client) {
         super(Registry.QUARRY_MENU.get(), id);

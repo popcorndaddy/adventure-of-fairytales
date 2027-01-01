@@ -51,7 +51,7 @@ public final class ResonanceTests {
         var hand = Block.getDrops(Registry.RESONANCE_CLUSTER.get().defaultBlockState(), level, at, null, null, ItemStack.EMPTY);
         is(hand.size() == 1 && hand.get(0).getCount() == 1, "one shard by hand: " + hand);
         var heart = Block.getDrops(Registry.ECHO_BLOOM.get().defaultBlockState(), level, at, null, null, pick);
-        is(heart.size() == 1 && heart.get(0).is(Registry.RESONANT_HEART.get()), "the Echo Bloom gives a Resonant Heart: " + heart);
+        is(heart.size() == 1 && heart.get(0).is(Registry.ECHO_BLOOM.get().asItem()), "the Heart Crystal gives itself: " + heart);
         h.succeed();
     }
 

@@ -73,12 +73,11 @@ public final class ClientSetup {
             for (var m : BinRenderers.models()) e.register(m);
             e.register(FilterRenderer.GRATE);
             e.register(AttunerRenderer.RING); e.register(AttunerRenderer.CRYSTAL);
-            e.register(RuneRenderers.RING); e.register(RuneRenderers.RING_LIT);
-            for (var m : CoreRenderers.RINGS) e.register(m);
-            for (var m : CoreRenderers.RINGS_DIM) e.register(m);
+            for (var r : CoreRenderers.RINGS) for (var m : r) e.register(m);
+            for (var r : CoreRenderers.RINGS_DIM) for (var m : r) e.register(m);
             for (var m : CoreRenderers.GEMS) e.register(m);
             e.register(CoreRenderers.CRYSTAL); e.register(CoreRenderers.SHARD);
-            e.register(QuarryRenderer.GEM); e.register(QuarryRenderer.WISP);
+            e.register(QuarryRenderer.GEM);
         });
         modBus.addListener((net.minecraftforge.client.event.RegisterParticleProvidersEvent e) ->
                 { e.registerSpriteSet(Registry.ANVIL_SPARK.get(), AnvilSparkParticle.Provider::new); e.registerSpriteSet(Registry.RUNE_SMOKE.get(), RuneSmokeParticle.Provider::new);

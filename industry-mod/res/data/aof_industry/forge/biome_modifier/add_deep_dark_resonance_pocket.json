@@ -1,0 +1,8 @@
+{
+ "type": "forge:add_features",
+ "biomes": "#aof_industry:has_deep_dark_resonance_pocket",
+ "features": [
+  "aof_industry:deep_dark_resonance_pocket"
+ ],
+ "step": "local_modifications"
+}

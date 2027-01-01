@@ -37,7 +37,6 @@
   "aof_industry:core_flagstone",
   "aof_industry:rune_core",
   "aof_industry:core_pylon",
-  "aof_industry:wisp_lantern",
   "aof_industry:quarry_controller",
   "aof_industry:quarry_pillar",
   "aof_industry:copper_tank",
@@ -72,6 +71,9 @@
   "aof_industry:cinderite_tank",
   "aof_industry:void_tank",
   "aof_industry:sawmill",
-  "aof_industry:pump"
+  "aof_industry:pump",
+  "aof_industry:moonsilver_quarry_pillar",
+  "aof_industry:cinderite_quarry_pillar",
+  "aof_industry:voidstone_quarry_pillar"
  ]
 }

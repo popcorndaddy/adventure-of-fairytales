@@ -52,6 +52,7 @@ public final class EmberBoilerBlockEntity extends MachineBlockEntity {
     }
     public boolean spinning() { return spinTicks > 0; }
     @Override public boolean acceptsHeat() { return false; }
+    @Override protected boolean coreRuns() { return false; }   // it makes heat; the Core runs the machines themselves
     @Override public boolean acceptsRotation() { return false; }
     @Override protected int fuelSlot() { return FUEL; }
     @Override public boolean hasScreen() { return true; }

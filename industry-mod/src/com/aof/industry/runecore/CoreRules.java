@@ -71,30 +71,9 @@ public final class CoreRules {
         }
     }
 
-    // ---- range: the Core's own reach, stretched by Wisp Lanterns ----
-    /** Whether a point is in range: within {@code core} blocks of the Core, or within {@code lantern} of a lantern that is itself in
-     *  range (lanterns chain: one placed inside the range pushes it out around itself). Points are {x, y, z}. */
-    public static boolean inRange(int[] p, int[] corePos, int core, List<int[]> lanterns, int lantern) {
-        List<int[]> reach = reachingLanterns(corePos, core, lanterns, lantern);
-        if (dist2(p, corePos) <= (long) core * core) return true;
-        for (int[] l : reach) if (dist2(p, l) <= (long) lantern * lantern) return true;
-        return false;
-    }
-    /** The lanterns that stretch the range: those in the Core's reach, then those in theirs, and so on. */
-    public static List<int[]> reachingLanterns(int[] corePos, int core, List<int[]> lanterns, int lantern) {
-        List<int[]> in = new ArrayList<>(); boolean[] used = new boolean[lanterns.size()]; boolean grew = true;
-        while (grew) {
-            grew = false;
-            for (int i = 0; i < lanterns.size(); i++) {
-                if (used[i]) continue;
-                int[] l = lanterns.get(i);
-                boolean reached = dist2(l, corePos) <= (long) core * core;
-                for (int[] o : in) if (dist2(l, o) <= (long) lantern * lantern) { reached = true; break; }
-                if (reached) { used[i] = true; in.add(l); grew = true; }
-            }
-        }
-        return in;
-    }
+    // ---- range: as far as the Core's best gem carries it ----
+    /** Whether a point {x, y, z} is within {@code reach} blocks of the Core. */
+    public static boolean inRange(int[] p, int[] corePos, int reach) { return dist2(p, corePos) <= (long) reach * reach; }
     static long dist2(int[] a, int[] b) { long x = a[0] - b[0], y = a[1] - b[1], z = a[2] - b[2]; return x * x + y * y + z * z; }
 
     // ---- motion ----

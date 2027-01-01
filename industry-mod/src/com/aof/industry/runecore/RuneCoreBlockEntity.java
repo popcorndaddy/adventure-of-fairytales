@@ -63,7 +63,7 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
     private final List<com.aof.industry.assembler.MachineBook.Machine> machines = new ArrayList<>();
     private final List<BlockPos> assemblers = new ArrayList<>();
     private CoreStore cached; private long cachedAt = Long.MIN_VALUE;
-    private final List<BlockPos> lanterns = new ArrayList<>();
+    private final List<com.aof.industry.bin.BinControllerBlockEntity> binControllers = new ArrayList<>();
     private int scanIn, drainIn, checkIn, next, buildIn;
 
     // client only: how far it has turned to you
@@ -76,7 +76,16 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
     public boolean awake() { return state != State.ASLEEP; }
     public List<CoreFlight> flights() { return flights; }
     public Set<BlockPos> keep() { return keep; }
-    public List<BlockPos> lanterns() { return lanterns; }
+    private int reach; private long reachAt = Long.MIN_VALUE;
+    /** How far it reaches, in blocks: its best gem decides (16, 24, 32, 48). With no gem yet it reaches as far as a Rough one. */
+    public int reach() {
+        long now = level == null ? 0 : level.getGameTime();
+        if (reachAt == now) return reach;
+        int best = 0;
+        for (CorePylonBlockEntity p : pylons()) if (p.gem().getItem() instanceof GemItem g) best = Math.max(best, g.grade.ordinal());
+        reachAt = now; return reach = ServerConfig.GEM_REACH[best].get();
+    }
+    static int farthest() { int m = 0; for (var v : ServerConfig.GEM_REACH) m = Math.max(m, v.get()); return m; }
     public List<BlockPos> joined() { return joined; }
     public List<com.aof.industry.assembler.MachineBook.Machine> machines() { return machines; }
     public List<BlockPos> assemblers() { return assemblers; }
@@ -100,7 +109,7 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
         return found;
     }
     @Nullable private static RuneCoreBlockEntity look(Level level, BlockPos at) {
-        int reach = ServerConfig.CORE_RANGE.get() + ServerConfig.LANTERN_RANGE.get() * 4;
+        int reach = farthest();
         RuneCoreBlockEntity best = null; double bd = Double.MAX_VALUE; int cr = (reach >> 4) + 1;
         for (int cx = (at.getX() >> 4) - cr; cx <= (at.getX() >> 4) + cr; cx++)
             for (int cz = (at.getZ() >> 4) - cr; cz <= (at.getZ() >> 4) + cr; cz++) {
@@ -217,7 +226,7 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
         if (!(level instanceof net.minecraft.server.level.ServerLevel sl)) return;
         int most = ServerConfig.CORE_MOST_CHUNKS.get();
         List<Long> want = new ArrayList<>(); want.add(net.minecraft.world.level.ChunkPos.asLong(worldPosition.getX() >> 4, worldPosition.getZ() >> 4));
-        List<BlockPos> spots = new ArrayList<>(joined); for (var m : machines) spots.add(m.pos()); spots.addAll(lanterns);
+        List<BlockPos> spots = new ArrayList<>(joined); for (var m : machines) spots.add(m.pos());
         spots.sort(java.util.Comparator.comparingDouble(p -> p.distSqr(worldPosition)));
         for (BlockPos p : spots) { long c = net.minecraft.world.level.ChunkPos.asLong(p.getX() >> 4, p.getZ() >> 4); if (!want.contains(c)) want.add(c); }
         Set<Long> now = new HashSet<>(want.subList(0, Math.min(want.size(), most)));
@@ -266,33 +275,25 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
         scanIn = 0; setChanged(); return now;
     }
     public boolean inRange(BlockPos p) {
-        int core = ServerConfig.CORE_RANGE.get(), lantern = ServerConfig.LANTERN_RANGE.get();
-        List<int[]> ls = new ArrayList<>(); for (BlockPos l : lanterns) ls.add(new int[]{l.getX(), l.getY(), l.getZ()});
-        return CoreRules.inRange(new int[]{p.getX(), p.getY(), p.getZ()}, new int[]{worldPosition.getX(), worldPosition.getY(), worldPosition.getZ()}, core, ls, lantern);
+        return CoreRules.inRange(new int[]{p.getX(), p.getY(), p.getZ()}, new int[]{worldPosition.getX(), worldPosition.getY(), worldPosition.getZ()}, reach());
     }
 
-    /** Finds the lanterns and containers in range: the Core's own reach, stretched by Wisp Lanterns (they chain). */
+    /** Finds the containers and machines in range. */
     private void scan() {
-        int core = ServerConfig.CORE_RANGE.get(), lantern = ServerConfig.LANTERN_RANGE.get();
-        List<BlockEntity> all = new ArrayList<>(); List<int[]> ls = new ArrayList<>(); List<BlockPos> lp = new ArrayList<>();
-        int reach = core + lantern * 4, cr = (reach >> 4) + 1;
+        List<BlockEntity> all = new ArrayList<>();
+        int reach = reach(), cr = (reach >> 4) + 1;
         for (int cx = (worldPosition.getX() >> 4) - cr; cx <= (worldPosition.getX() >> 4) + cr; cx++)
             for (int cz = (worldPosition.getZ() >> 4) - cr; cz <= (worldPosition.getZ() >> 4) + cr; cz++) {
                 var chunk = level.getChunkSource().getChunkNow(cx, cz); if (chunk == null) continue;
-                for (BlockEntity be : chunk.getBlockEntities().values()) {
-                    if (be instanceof WispLanternBlockEntity) { lp.add(be.getBlockPos()); ls.add(new int[]{be.getBlockPos().getX(), be.getBlockPos().getY(), be.getBlockPos().getZ()}); }
-                    else all.add(be);
-                }
+                all.addAll(chunk.getBlockEntities().values());
             }
         int[] c = {worldPosition.getX(), worldPosition.getY(), worldPosition.getZ()};
-        List<int[]> reaching = CoreRules.reachingLanterns(c, core, ls, lantern);
-        lanterns.clear(); for (int[] l : reaching) lanterns.add(new BlockPos(l[0], l[1], l[2]));
         joined.clear();
         for (BlockEntity be : all) {
             BlockPos p = be.getBlockPos();
             if (be == this || be instanceof CorePylonBlockEntity || keep.contains(be.getBlockPos())) continue;   // kept ones: the Core can't see them
             if (handlerAt(level, p, true) == null) continue;
-            if (!CoreRules.inRange(new int[]{p.getX(), p.getY(), p.getZ()}, c, core, reaching, lantern)) continue;
+            if (!CoreRules.inRange(new int[]{p.getX(), p.getY(), p.getZ()}, c, reach)) continue;
             if (ServerConfig.CORE_MOST_CONTAINERS.get() > 0 && joined.size() >= ServerConfig.CORE_MOST_CONTAINERS.get()) continue;
             joined.add(p.immutable());
         }
@@ -302,14 +303,15 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
             BlockPos p = be.getBlockPos();
             if (!(be instanceof CorePylonBlockEntity pe) || own.contains(p)) continue;
             if (pe.core() != null && !pe.core().equals(worldPosition) && level.getBlockEntity(pe.core()) instanceof RuneCoreBlockEntity other && other.awake()) continue;
-            if (CoreRules.inRange(new int[]{p.getX(), p.getY(), p.getZ()}, c, core, reaching, lantern)) more.add(p.immutable());
+            if (CoreRules.inRange(new int[]{p.getX(), p.getY(), p.getZ()}, c, reach)) more.add(p.immutable());
         }
         more.sort(java.util.Comparator.comparingDouble(p -> p.distSqr(worldPosition)));   // nearest first, so the same ones keep joining
         joinExtra(more.size() > most ? new ArrayList<>(more.subList(0, most)) : more);
-        machines.clear(); assemblers.clear();
+        machines.clear(); assemblers.clear(); binControllers.clear();
         for (BlockEntity be : all) {
             BlockPos p = be.getBlockPos();
-            if (!CoreRules.inRange(new int[]{p.getX(), p.getY(), p.getZ()}, c, core, reaching, lantern)) continue;
+            if (!CoreRules.inRange(new int[]{p.getX(), p.getY(), p.getZ()}, c, reach)) continue;
+            if (be instanceof com.aof.industry.bin.BinControllerBlockEntity b) { binControllers.add(b); continue; }
             if (be instanceof com.aof.industry.assembler.AssemblerBlockEntity) { assemblers.add(p.immutable()); continue; }
             var k = com.aof.industry.assembler.MachineKinds.of(level, p, be.getBlockState());
             if (k != null && machines.size() < 128) machines.add(new com.aof.industry.assembler.MachineBook.Machine(p.immutable(), k));
@@ -323,10 +325,11 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
         for (int tries = 0; tries < joined.size(); tries++) {
             BlockPos p = joined.get(next++ % joined.size());
             if (keep.contains(p) || com.aof.industry.assembler.AssemblerBlockEntity.claimed(level, p)) continue;
+            if (level.getBlockEntity(p) instanceof com.aof.industry.bin.BinBlockEntity) continue;   // a Bin is where its items live
             IItemHandler h = handlerAt(level, p, true); if (h == null) continue;
             var label = level.getBlockEntity(p) instanceof MachineBlockEntity ? null : com.aof.industry.filter.ChestFilter.of(level, p);
             for (int i = 0; i < h.getSlots(); i++) {
-                ItemStack s = h.getStackInSlot(i); if (s.isEmpty() || label != null && label.names(s)) continue;   // what its label names stays
+                ItemStack s = h.getStackInSlot(i); if (s.isEmpty() || label != null && label.names(s) || home(p, s)) continue;   // what its label names stays, and so does what a Bin Controller keeps there
                 int want = (int) Math.min(gems.gemRoom(s.copyWithCount(Math.min(s.getCount(), ServerConfig.CORE_HANDFUL.get()))), Integer.MAX_VALUE);
                 want -= inAir(s); if (want <= 0) continue;
                 ItemStack got = h.extractItem(i, want, false); if (got.isEmpty()) continue;
@@ -335,6 +338,14 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
             }
         }
     }
+    /** Whether a Bin Controller in range keeps this item in that container. */
+    private boolean home(BlockPos p, ItemStack s) { for (var b : binControllers) if (!b.isRemoved() && p.equals(b.homes().get(s.getItem()))) return true; return false; }
+    /** What belongs in this container: what its Item Filter names, a Bin's own items, or what a Bin Controller keeps there. */
+    private boolean belongs(BlockPos p, @Nullable com.aof.industry.filter.ItemFilter label, ItemStack s) {
+        if (label != null) return label.names(s);
+        if (level.getBlockEntity(p) instanceof com.aof.industry.bin.BinBlockEntity b) return b.holds(s);
+        return home(p, s);
+    }
     /** Sends a handful of what the gems hold out to a labelled chest in range whose filter names it (one chest a turn). */
     private void sortOut() {
         if (joined.isEmpty()) return;
@@ -342,10 +353,12 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
         for (int tries = 0; tries < joined.size(); tries++) {
             BlockPos p = joined.get(nextOut++ % joined.size());
             if (level.getBlockEntity(p) instanceof MachineBlockEntity) continue;
-            var label = com.aof.industry.filter.ChestFilter.of(level, p); if (label == null || label.isEmpty()) continue;
+            var label = com.aof.industry.filter.ChestFilter.of(level, p);
+            if (label != null && label.isEmpty()) label = null;
+            if (label == null && binControllers.isEmpty() && !(level.getBlockEntity(p) instanceof com.aof.industry.bin.BinBlockEntity)) continue;
             IItemHandler h = handlerAt(level, p, true); if (h == null) continue;
             for (var k : gems.kinds()) {
-                if (!label.names(k.key())) continue;
+                if (!belongs(p, label, k.key())) continue;
                 int n = (int) Math.min(Math.min(k.count(), ServerConfig.CORE_HANDFUL.get()), k.key().getMaxStackSize());
                 ItemStack fits = net.minecraftforge.items.ItemHandlerHelper.insertItemStacked(h, k.key().copyWithCount(n), true);
                 n -= fits.getCount(); if (n <= 0) continue;

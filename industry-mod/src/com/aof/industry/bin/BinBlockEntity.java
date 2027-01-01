@@ -106,6 +106,8 @@ public final class BinBlockEntity extends BlockEntity implements IItemHandler {
         x.take(n); changed(); slide(d); p.getInventory().placeItemBackInInventory(s);
         level.playSound(null, worldPosition, SoundEvents.BARREL_CLOSE, SoundSource.BLOCKS, 0.35f, 1.6f);
     }
+    /** Whether one of its drawers is for this item. */
+    public boolean holds(ItemStack s) { for (Drawer d : drawers) if (d.is(s)) return true; return false; }
     private int total() { int n = 0; for (Drawer d : drawers) n += d.count; return n; }
     /** The wrench: keep this drawer for its item, even when it's empty. */
     public Boolean lock(int d) {

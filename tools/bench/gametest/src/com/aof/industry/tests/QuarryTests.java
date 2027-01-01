@@ -49,7 +49,7 @@ public final class QuarryTests {
         boolean[] there = q.pillarsThere(ar);
         is(there[0] && !there[1] && !there[2] && !there[3], "only the pillar on its spot counts");
         q.press(10000 * (QuarryControllerBlockEntity.WIDTH + 1) + 9999, h.makeMockPlayer());
-        is(q.width() == com.aof.industry.ServerConfig.QUARRY_MOST_SIZE.get(), "a typed size is held to the config's most");
+        is(q.width() == com.aof.industry.ServerConfig.PILLAR_AREA[3].get(), "a typed size is held to the config's most");
         q.press(10000 * (QuarryControllerBlockEntity.WIDTH + 1) + 2, h.makeMockPlayer());
         h.runAfterDelay(21, () -> {
             is(q.status() == QuarryControllerBlockEntity.Status.PILLARS && q.pillarsPlaced() == 1, "it asks for the other three: " + q.status());

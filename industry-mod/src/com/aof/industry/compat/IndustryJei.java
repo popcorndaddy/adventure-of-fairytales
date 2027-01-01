@@ -106,15 +106,14 @@ public final class IndustryJei implements IModPlugin {
         info(r, Registry.MOONSILVER_WIRE.get(), "jei.aof_industry.info.wire");
         info(r, Registry.UPGRADE_FRAME.get(), "jei.aof_industry.info.upgrade_frame");
         info(r, Registry.EFFICIENCY_UPGRADE.get(), "jei.aof_industry.info.efficiency");
-        info(r, Registry.PICKAXE_UPGRADE.get(), "jei.aof_industry.info.pickaxe_upgrade");
         // the magic chapters: item id -> page (written with the journal)
         String[][] later = {{"budding_resonance", "budding_resonance"}, {"resonance_compass", "resonance_compass"}, {"resonance_extractor", "resonance_extractor"},
                 {"resonance_attuner", "resonance_attuner"}, {"resonance_bucket", "resonance_bucket"}, {"inspectors_spectacles", "inspectors_spectacles"},
                 {"rune_table", "rune_table"}, {"rune_pedestal", "rune_pedestal"}, {"kindling_sigil", "sigil"}, {"wisdom_sigil", "sigil"},
                 {"gathering_sigil", "sigil"}, {"plenty_sigil", "sigil"}, {"mending_sigil", "sigil"}, {"rune_core", "rune_core"}, {"core_pylon", "core_pylon"},
                 {"core_flagstone", "core_flagstone"}, {"rough_gem", "gem"}, {"cut_gem", "gem"}, {"polished_gem", "gem"}, {"radiant_gem", "gem"},
-                {"wisp_lantern", "wisp_lantern"}, {"scrying_orb", "scrying_orb"}, {"quarry_controller", "quarry_controller"},
-                {"quarry_pillar", "quarry_pillar"}, {"copper_tank", "tank"}, {"emberbrass_tank", "tank"}, {"moonsilver_tank", "tank"},
+                {"scrying_orb", "scrying_orb"}, {"quarry_controller", "quarry_controller"},
+                {"quarry_pillar", "quarry_pillar"}, {"moonsilver_quarry_pillar", "moonsilver_quarry_pillar"}, {"cinderite_quarry_pillar", "cinderite_quarry_pillar"}, {"voidstone_quarry_pillar", "voidstone_quarry_pillar"}, {"copper_tank", "tank"}, {"emberbrass_tank", "tank"}, {"moonsilver_tank", "tank"},
                 {"resonant_heart", "resonant_heart"}};
         for (String[] e : later) {
             var item = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation(com.aof.industry.Industry.MODID, e[0]));

@@ -30,7 +30,7 @@ import java.util.Optional;
  * put into the Assembler by hand, it all comes from storage.
  */
 public class AssemblerMenu extends AbstractContainerMenu {
-    public static final int MINUS = 0, PLUS = 1, SAVE = 2, MAKE = 3, CANCEL = 4, MINUS8 = 5, PLUS8 = 6, PICK_SAVED = 100, FORGET_SAVED = 200, SET_AMOUNT = 1000;
+    public static final int MINUS = 0, PLUS = 1, SAVE = 2, MAKE = 3, CANCEL = 4, MINUS10 = 5, PLUS10 = 6, MINUS20 = 7, PLUS20 = 8, PICK_SAVED = 100, FORGET_SAVED = 200, SET_AMOUNT = 1000;
     public static final int MOST = 100;                    // owner: a 1 to 100 amount on up and down arrows
     public final BlockPos pos;
     private final AssemblerBlockEntity be;           // server only
@@ -101,8 +101,10 @@ public class AssemblerMenu extends AbstractContainerMenu {
         switch (id) {
             case MINUS -> amount = Math.max(1, amount - 1);
             case PLUS -> amount = Math.min(MOST, amount + 1);
-            case MINUS8 -> amount = Math.max(1, amount - 10);
-            case PLUS8 -> amount = Math.min(MOST, amount == 1 ? 10 : amount + 10);
+            case MINUS10 -> amount = Math.max(1, amount - 10);
+            case MINUS20 -> amount = Math.max(1, amount - 20);
+            case PLUS10 -> amount = Math.min(MOST, amount == 1 ? 10 : amount + 10);
+            case PLUS20 -> amount = Math.min(MOST, amount == 1 ? 20 : amount + 20);
             case SAVE -> { if (recipe != null) be.toggleSaved(recipe); }
             case MAKE -> make();
             case CANCEL -> be.cancel();

@@ -43,14 +43,14 @@ import java.util.List;
  * The Quarry Controller (Chapter 14, owner approved 23 Dec): the block you right-click to run the Arcane Quarry. Its screen sets
  * the width, length and depth (or down to bedrock), holds the pickaxe and up to four upgrades, has Show area, Start and Stop, and a
  * Ignore List of things to throw away. The area lies out from its back, and while the area shows it draws the box, the centre
- * and where any missing pillar goes. Running, its pickaxes (more with Pickaxe Upgrades, faster with Speed Upgrades) swing at each block,
+ * and where any missing pillar goes. Running, its pickaxes (more and faster with better pillars) swing at each block,
  * the blocks' drops twirl up through the light, and they float on to the Rune Core when a pillar is in its range. With no Core they
  * go into a container touching the controller. With neither it won't start, and it stops when that container is full (owner,
  * 23 Dec: its old hidden store made items look as if they vanished, so it was removed). Each block takes
  * Resonance from tanks of it near the controller (or near the Core).
  */
 public class QuarryControllerBlockEntity extends BlockEntity implements MenuProvider {
-    public enum Status { READY, PILLARS, NO_PICK, PICK_WORN, NO_STORAGE, NO_POWER, FULL, DIGGING, DONE;
+    public enum Status { READY, PILLARS, NO_PICK, PICK_WORN, NO_STORAGE, NO_POWER, FULL, DIGGING, DONE, TOO_BIG;
         public String key() { return "screen.aof_industry.quarry.status." + name().toLowerCase(java.util.Locale.ROOT); } }
     /** The eight common blocks the Filter can throw away, in the screen's order; ticked by default: stone, deepslate, dirt, andesite, tuff. */
     /** Which way it digs: down from a floor, up from a ceiling, or ahead into a wall. */
@@ -82,7 +82,7 @@ public class QuarryControllerBlockEntity extends BlockEntity implements MenuProv
     final ItemStackHandler tools = new ItemStackHandler(5) {
         @Override public boolean isItemValid(int slot, ItemStack s) {
             if (slot == 0) return s.getItem() instanceof net.minecraft.world.item.PickaxeItem;
-            return s.is(Registry.SPEED_UPGRADE.get()) || s.is(Registry.PICKAXE_UPGRADE.get()) || s.is(Registry.EFFICIENCY_UPGRADE.get());
+            return s.is(Registry.SPEED_UPGRADE.get()) || s.is(Registry.EFFICIENCY_UPGRADE.get());
         }
         @Override public int getSlotLimit(int slot) { return slot == 0 ? 1 : QuarryRules.MOST_EACH; }
         /** Owner, 25 Dec: up to four of each upgrade, and no more once there are four (in any of the slots). */
@@ -107,7 +107,16 @@ public class QuarryControllerBlockEntity extends BlockEntity implements MenuProv
     public void setPickaxe(ItemStack s) { tools.setStackInSlot(0, s); }
     public Status status() { return status; } public int layer() { return ck; }
     public int pillarsPlaced() { return pillarsPlaced; }
-    public int pickaxeUpgrades() { return count(Registry.PICKAXE_UPGRADE.get()); }
+    private double owed; private int sealed = Integer.MIN_VALUE;      // part of a Resonance not yet paid; the last layer sealed
+    /** The tier of the pillars standing: the weakest one counts. 0 with none. */
+    public int tier() {
+        int t = 3; boolean any = false; QuarryRules.Area ar = area(); int[][] p = ar.pillars(); boolean[] there = pillarsThere(ar);
+        for (int i = 0; i < 4; i++) if (there[i] && level.getBlockState(pos(p[i])).getBlock() instanceof QuarryPillarBlock b) { t = Math.min(t, b.tier); any = true; }
+        return any ? t : 0;
+    }
+    public int pickaxes() { return ServerConfig.PILLAR_PICKAXES[tier()].get(); }
+    private static int widest() { int m = 1; for (var v : ServerConfig.PILLAR_AREA) m = Math.max(m, v.get()); return m; }
+    private boolean tooBig() { int m = ServerConfig.PILLAR_AREA[tier()].get(); return width > m || length > m; }
 
     // ---- the area -------------------------------------------------------------------------------------------------------------
     /** The way the area lies from the controller: straight out from its back (away from whoever placed it). */
@@ -170,8 +179,8 @@ public class QuarryControllerBlockEntity extends BlockEntity implements MenuProv
     public int get(int n) { return switch (n) { case WIDTH -> width; case LENGTH -> length; case DEPTH -> depth; default -> offset; }; }
     private void set(int n, int v) {
         switch (n) {
-            case WIDTH -> width = QuarryRules.clampSize(v, ServerConfig.QUARRY_MOST_SIZE.get());
-            case LENGTH -> length = QuarryRules.clampSize(v, ServerConfig.QUARRY_MOST_SIZE.get());
+            case WIDTH -> width = QuarryRules.clampSize(v, widest());
+            case LENGTH -> length = QuarryRules.clampSize(v, widest());
             case DEPTH -> { depth = QuarryRules.clampSize(v, ServerConfig.QUARRY_MOST_TUNNEL.get()); bedrock = false; }
             case OFFSET -> offset = QuarryRules.clampSize(v, ServerConfig.QUARRY_MOST_OFFSET.get());
             default -> {}
@@ -184,10 +193,10 @@ public class QuarryControllerBlockEntity extends BlockEntity implements MenuProv
         if (ignore.contains(entry) || ignore.size() >= MOST_IGNORED || !QuarryIgnore.valid(entry)) return false;
         ignore.add(entry); changed(); return true;
     }
-    private void restart() { int[] f = QuarryRules.first(0, width); ci = f[0]; cj = f[1]; ck = 0; if (status == Status.DONE) status = Status.READY; }
+    private void restart() { sealed = Integer.MIN_VALUE; int[] f = QuarryRules.first(0, width); ci = f[0]; cj = f[1]; ck = 0; if (status == Status.DONE) status = Status.READY; }
     void start(@Nullable Player who) {
         refresh();
-        if (status == Status.PILLARS || status == Status.NO_PICK || status == Status.PICK_WORN || status == Status.NO_STORAGE) return;
+        if (status == Status.PILLARS || status == Status.NO_PICK || status == Status.PICK_WORN || status == Status.NO_STORAGE || status == Status.TOO_BIG) return;
         if (status == Status.DONE) restart();
         if (who != null) starter = who.getUUID();
         if (ci == QuarryRules.first(0, width)[0] && cj == 1 && ck == 0) mined = 0;
@@ -225,6 +234,7 @@ public class QuarryControllerBlockEntity extends BlockEntity implements MenuProv
         if (running) return;
         if (status == Status.DONE) return;
         if (n < 4) status = Status.PILLARS;
+        else if (tooBig()) status = Status.TOO_BIG;
         else if (pickaxe().isEmpty()) status = Status.NO_PICK;
         else if (worn(pickaxe())) status = Status.PICK_WORN;
         else if (!hasOutlet()) status = Status.NO_STORAGE;
@@ -259,6 +269,7 @@ public class QuarryControllerBlockEntity extends BlockEntity implements MenuProv
         if (!running) return;
         QuarryRules.Area ar = area();
         if (pillarsPlaced < 4) { status = Status.PILLARS; stop(); return; }
+        if (now % 20 == 0 && tooBig()) { status = Status.TOO_BIG; stop(); return; }
         if (!hasOutlet()) { status = Status.NO_STORAGE; stop(); return; }
         ItemStack pick = pickaxe();
         if (pick.isEmpty()) { status = Status.NO_PICK; stop(); return; }
@@ -280,21 +291,39 @@ public class QuarryControllerBlockEntity extends BlockEntity implements MenuProv
         }
         if (!roomForMore()) { status = Status.FULL; if (any) sync(); return; }
         // free pickaxes take the next blocks
-        int want = QuarryRules.picks(pickaxeUpgrades()), looks = 0, total = layers(ar);
+        int tier = tier(), want = ServerConfig.PILLAR_PICKAXES[tier].get(), looks = 0, total = layers(ar);
         while (picks.size() < want && looks < 256) {
             if (ck >= total) { if (picks.isEmpty()) { status = Status.DONE; running = false; lights(false); changed(); } break; }
+            if (ServerConfig.QUARRY_SEALS.get() && sealed != ck) { if (!seal(ar, ck)) break; sealed = ck; }
             BlockPos b = pos(ar.block(ci, cj, ck)); looks++;
             if (level.isInWorldBounds(b) && !level.isLoaded(b)) break;              // wait for the chunk rather than pass its blocks by
+            if (ServerConfig.QUARRY_SEALS.get() && level.isInWorldBounds(b) && wet(b)) level.setBlock(b, net.minecraft.world.level.block.Blocks.COBBLESTONE.defaultBlockState(), 2);   // something ran in since
             int strikes = level.isInWorldBounds(b) ? strikes(level.getBlockState(b), b, pick) : -1;
             if (strikes > 0) {
-                long cost = QuarryRules.cost(ServerConfig.QUARRY_RESONANCE.get(), count(Registry.EFFICIENCY_UPGRADE.get()));
-                if (!power(cost)) { status = Status.NO_POWER; break; }       // the cursor stays, so this block is tried again
-                status = Status.DIGGING;
+                double due = owed + QuarryRules.cost(ServerConfig.PILLAR_RESONANCE[tier].get(), count(Registry.EFFICIENCY_UPGRADE.get()));
+                if (!power((long) due)) { status = Status.NO_POWER; break; }       // the cursor stays, so this block is tried again
+                owed = due - (long) due; status = Status.DIGGING;
                 picks.add(new Pick(b, now, strikes, ci, cj, ck)); any = true;
             }
             int[] n = QuarryRules.next(ci, cj, ck, width, length); ci = n[0]; cj = n[1]; ck = n[2];
         }
         if (any) { setChanged(); sync(); }
+    }
+    /** Water, lava or anything standing in it that it would pour out of. */
+    private boolean wet(BlockPos b) { BlockState s = level.getBlockState(b); return !s.getFluidState().isEmpty() && s.getCollisionShape(level, b).isEmpty(); }
+    /** Before a layer is dug (owner, 29 Dec: "just block them off"): liquid in it turns to cobblestone, which is dug like any other
+     *  block, and so does liquid touching its walls, which stays as the wall. The first layer also gets a lid where liquid stands over
+     *  it. False while part of it isn't loaded. */
+    private boolean seal(QuarryRules.Area ar, int k) {
+        List<BlockPos> wet = new ArrayList<>();
+        for (int n = k == 0 ? -1 : k; n <= k; n++) for (int i = 0; i <= width + 1; i++) for (int j = 0; j <= length + 1; j++) {
+            BlockPos b = pos(ar.block(i, j, n));
+            if (!level.isInWorldBounds(b)) continue;
+            if (!level.isLoaded(b)) return false;
+            if (wet(b)) wet.add(b);
+        }
+        for (BlockPos b : wet) level.setBlock(b, net.minecraft.world.level.block.Blocks.COBBLESTONE.defaultBlockState(), 2);
+        return true;
     }
     /** Swings this block takes with this pickaxe; -1 to leave it: air, liquids, unbreakable blocks, blocks with contents, and blocks
      *  the pickaxe can't harvest (an iron pickaxe leaves obsidian; give it a better one). */
@@ -304,7 +333,7 @@ public class QuarryControllerBlockEntity extends BlockEntity implements MenuProv
         float h = st.getDestroySpeed(level, b); if (h < 0) return -1;
         if (st.requiresCorrectToolForDrops() && !pick.isCorrectToolForDrops(st)) return -1;
         double speed = QuarryRules.speed(Math.max(1, pick.getDestroySpeed(st)), EnchantmentHelper.getItemEnchantmentLevel(Enchantments.BLOCK_EFFICIENCY, pick));
-        return QuarryRules.strikes(h, speed * QuarryRules.speedFactor(count(Registry.SPEED_UPGRADE.get())));
+        return QuarryRules.strikes(h, speed * ServerConfig.PILLAR_SPEED[tier()].get() * QuarryRules.speedFactor(count(Registry.SPEED_UPGRADE.get())));
     }
     private void breakBlock(QuarryRules.Area ar, BlockPos b, BlockState st, ItemStack pick) {
         ServerLevel sl = (ServerLevel) level;
@@ -312,7 +341,7 @@ public class QuarryControllerBlockEntity extends BlockEntity implements MenuProv
         int fortune = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.BLOCK_FORTUNE, pick), silk = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.SILK_TOUCH, pick);
         xp += st.getExpDrop(sl, sl.random, b, fortune, silk);
         level.levelEvent(2001, b, Block.getId(st));
-        level.removeBlock(b, false);
+        level.setBlock(b, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);   // never leaves the water a block held
         if (pick.isDamageableItem() && ++wearCount >= ServerConfig.QUARRY_WEAR_EVERY.get()) {      // 1 durability per 6 blocks; Unbreaking may skip it
             wearCount = 0; pick.hurt(1, sl.random, null); tools.setStackInSlot(0, pick);
         }
@@ -366,7 +395,7 @@ public class QuarryControllerBlockEntity extends BlockEntity implements MenuProv
         if (cost <= 0) return true;
         if (com.aof.industry.resonance.ResonanceStore.draw(level, worldPosition, ServerConfig.QUARRY_TANK_REACH.get(), cost, true) >= cost) return true;
         RuneCoreBlockEntity c = core(area());
-        return c != null && com.aof.industry.resonance.ResonanceStore.draw(level, c.getBlockPos(), ServerConfig.CORE_RANGE.get(), cost, true) >= cost;
+        return c != null && com.aof.industry.resonance.ResonanceStore.draw(level, c.getBlockPos(), c.reach(), cost, true) >= cost;
     }
 
     // ---- where the items go ---------------------------------------------------------------------------------------------------
@@ -423,7 +452,7 @@ public class QuarryControllerBlockEntity extends BlockEntity implements MenuProv
 
     // ---- the menu -------------------------------------------------------------------------------------------------------------
     /** What the screen reads: 0 width, 1 length, 2 depth, 3 flags (1 bedrock, 2 show, 4 running), 4 offset, 5 status, 6 layer,
-     *  7 pillars placed, 8 layers, 9 which way it digs. */
+     *  7 pillars placed, 8 layers, 9 which way it digs, 10 how wide its pillars let it dig. */
     public final ContainerData data = new ContainerData() {
         @Override public int get(int i) {
             return switch (i) {
@@ -432,11 +461,12 @@ public class QuarryControllerBlockEntity extends BlockEntity implements MenuProv
                 case 4 -> offset; case 5 -> status.ordinal(); case 6 -> ck; case 7 -> pillarsPlaced;
                 case 8 -> level == null ? depth : Math.min(Short.MAX_VALUE, layers(area()));
                 case 9 -> dig.ordinal();
+                case 10 -> level == null ? 16 : ServerConfig.PILLAR_AREA[tier()].get();
                 default -> 0;
             };
         }
         @Override public void set(int i, int v) {}
-        @Override public int getCount() { return 10; }
+        @Override public int getCount() { return 11; }
     };
     @Override public Component getDisplayName() { return Component.translatable("block.aof_industry.quarry_controller"); }
     @Nullable @Override public AbstractContainerMenu createMenu(int id, Inventory inv, Player p) { refresh(); return new QuarryMenu(id, inv, this); }

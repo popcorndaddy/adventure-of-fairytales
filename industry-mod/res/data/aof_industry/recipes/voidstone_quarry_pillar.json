@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "BBB",
+  "BPB",
+  "BBB"
+ ],
+ "key": {
+  "B": {
+   "item": "aof_industry:voidstone_shard"
+  },
+  "P": {
+   "item": "aof_industry:cinderite_quarry_pillar"
+  }
+ },
+ "result": {
+  "item": "aof_industry:voidstone_quarry_pillar"
+ }
+}

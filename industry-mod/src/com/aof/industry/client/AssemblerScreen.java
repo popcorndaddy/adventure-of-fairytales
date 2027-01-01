@@ -24,6 +24,8 @@ public final class AssemblerScreen extends AbstractContainerScreen<AssemblerMenu
     static final int W = 256, H = 296;
     private static final int GX = 88, GY = 30, PX = 7, PY = 176, MY = 150, SHOWN = 10, CW = 77, CH = 22, COLS = 3, ROWS = 4;
     private static final int HAVE = 0xFFB5B5B5, NEED = 0xFFC9B98F, MISSING = 0xFFD39A9A, EMPTY = 0xFFA0A0A0;
+    private static final int[] STEPS = {-20, -10, -1, 1, 10, 20},
+            STEP_IDS = {AssemblerMenu.MINUS20, AssemblerMenu.MINUS10, AssemblerMenu.MINUS, AssemblerMenu.PLUS, AssemblerMenu.PLUS10, AssemblerMenu.PLUS20};
     private int scroll, machineScroll;
 
     public AssemblerScreen(AssemblerMenu m, Inventory inv, Component title) {
@@ -38,7 +40,7 @@ public final class AssemblerScreen extends AbstractContainerScreen<AssemblerMenu
 
     private View v() { return menu.view; }
 
-    /** Owner, 25 Dec: the amount can be typed as well as stepped with the arrows (1 to 100). */
+    /** Owner, 25 Dec: the amount can be typed as well as stepped with the buttons (1 to 100). */
     private net.minecraft.client.gui.components.EditBox amountBox;
     @Override protected void init() {
         super.init();
@@ -57,7 +59,7 @@ public final class AssemblerScreen extends AbstractContainerScreen<AssemblerMenu
     @Override public void containerTick() {
         super.containerTick();
         if (amountBox != null && !amountBox.isFocused() && menu.view != null && !amountBox.getValue().equals(String.valueOf(menu.view.amount())))
-            amountBox.setValue(String.valueOf(menu.view.amount()));   // the arrows, or a finished request, changed it
+            amountBox.setValue(String.valueOf(menu.view.amount()));   // the buttons, or a finished request, changed it
     }
     @Override public boolean keyPressed(int key, int scan, int mods) {
         if (amountBox != null && amountBox.isFocused() && key != 256) {
@@ -109,10 +111,10 @@ public final class AssemblerScreen extends AbstractContainerScreen<AssemblerMenu
         }
         // how many
         int qx = x + GX, qy = y + GY + 58;
-        // how many, 1 to 100, on up and down arrows (owner, 22 Dec); shift moves by 10, the wheel by 1
+        // how many, 1 to 100: typed, or stepped with the buttons under it (owner, 29 Dec: -20 to +20 in place of the arrows)
         inset(g, qx + 30, qy + 2, 34, 16, 0xFF000000);
-        arrow(g, qx + 66, qy + 1, true, v.amount() < AssemblerMenu.MOST, hit(mx, my, qx + 66, qy + 1, 11, 9));
-        arrow(g, qx + 66, qy + 10, false, v.amount() > 1, hit(mx, my, qx + 66, qy + 10, 11, 9));
+        for (int i = 0; i < STEPS.length; i++)
+            step(g, qx + i * 26, qy + 24, STEPS[i], STEPS[i] < 0 ? v.amount() > 1 : v.amount() < AssemblerMenu.MOST, hit(mx, my, qx + i * 26, qy + 24, 25, 14));
         boolean any = v.recipe() != null;
         button(g, qx + 96, qy, 56, I18n("save" + (v.isSaved() ? "d" : "")), v.isSaved(), any && (v.isSaved() || v.saved().size() < v.savedMost()), hit(mx, my, qx + 96, qy, 56, 20));
         // the machines it uses, grouped by kind, arrows when there are more kinds than fit
@@ -207,8 +209,7 @@ public final class AssemblerScreen extends AbstractContainerScreen<AssemblerMenu
         // owner, 25 Dec: the recipe grid only shows the recipe; clicking it changes nothing (pick a recipe with JEI or a saved one)
         for (int i = 0; i < 9; i++) if (hit(mx, my, x + GX + (i % 3) * 18, y + GY + (i / 3) * 18, 18, 18)) return true;
         int qx = x + GX, qy = y + GY + 58, by = y + H - 26;
-        if (hit(mx, my, qx + 66, qy + 1, 11, 9)) { press(hasShiftDown() ? AssemblerMenu.PLUS8 : AssemblerMenu.PLUS); return true; }
-        if (hit(mx, my, qx + 66, qy + 10, 11, 9)) { press(hasShiftDown() ? AssemblerMenu.MINUS8 : AssemblerMenu.MINUS); return true; }
+        for (int i = 0; i < STEPS.length; i++) if (hit(mx, my, qx + i * 26, qy + 24, 25, 14)) { press(STEP_IDS[i]); return true; }
         if (menu.core != null && hit(mx, my, x + 4, y - 14, 59, 15)) { Net.toServer(new Net.CoreTab(menu.containerId, true, java.util.Optional.empty())); click(); return true; }
         if (v.recipe() != null && hit(mx, my, qx + 96, qy, 56, 20)) { press(AssemblerMenu.SAVE); return true; }
         if (v.machines().size() > SHOWN && hit(mx, my, x + W - 7 - 32, y + MY - 1, 15, 20)) { machineScroll = Math.max(0, machineScroll - 1); click(); return true; }
@@ -250,13 +251,13 @@ public final class AssemblerScreen extends AbstractContainerScreen<AssemblerMenu
         if (live) { g.fill(x + 1, y + 1, x + w - 1, y + 2, on ? 0xFFD6DCFF : 0xFFC8C8C8); g.fill(x + 1, y + 18, x + w - 1, y + 19, 0xFF555555); }
         g.drawString(font, label, x + (w - font.width(label)) / 2, y + 6, live ? 0xFFFFFF : 0xA0A0A0, live);
     }
-    /** One half of the up/down control: a small raised button with a solid triangle. */
-    private static void arrow(GuiGraphics g, int x, int y, boolean up, boolean live, boolean hover) {
-        g.fill(x, y, x + 11, y + 9, 0xFF000000);
-        g.fill(x + 1, y + 1, x + 10, y + 8, !live ? 0xFF6F6F6F : hover ? 0xFFA8A8A8 : 0xFF8F8F8F);
-        if (live) { g.fill(x + 1, y + 1, x + 10, y + 2, 0xFFC8C8C8); g.fill(x + 1, y + 7, x + 10, y + 8, 0xFF555555); }
-        int c = live ? 0xFF202020 : 0xFF505050;
-        for (int i = 0; i < 3; i++) { int yy = up ? y + 3 + i : y + 5 - i; g.fill(x + 5 - i, yy, x + 6 + i, yy + 1, c); }
+    /** One of the -20 to +20 buttons. */
+    private void step(GuiGraphics g, int x, int y, int by, boolean live, boolean hover) {
+        g.fill(x, y, x + 25, y + 14, 0xFF000000);
+        g.fill(x + 1, y + 1, x + 24, y + 13, !live ? 0xFF6F6F6F : hover ? 0xFFA8A8A8 : 0xFF8F8F8F);
+        if (live) { g.fill(x + 1, y + 1, x + 24, y + 2, 0xFFC8C8C8); g.fill(x + 1, y + 12, x + 24, y + 13, 0xFF555555); }
+        String s = (by > 0 ? "+" : "-") + Math.abs(by);
+        g.drawString(font, s, x + (26 - font.width(s)) / 2, y + 3, live ? 0xFFFFFF : 0xA0A0A0, live);
     }
     private static String I18n(String key) { return Component.translatable("gui.aof_industry.assembler." + key).getString(); }
     static String shortCount(long n) {

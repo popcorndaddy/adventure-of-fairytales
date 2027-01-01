@@ -4,7 +4,7 @@ import com.aof.industry.runecore.CoreRules.Ledger;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Chapter 12: pylon gems (capacity, 63 kinds, filling and emptying across gems), Wisp Lantern chains, and an awakening and a
+/** Chapter 12: pylon gems (capacity, 63 kinds, filling and emptying across gems), range, and an awakening and a
  *  turn toward you that move without pops. */
 public class CoreRulesTest {
     static int pass, fail;
@@ -24,12 +24,10 @@ public class CoreRulesTest {
         // grades grow by four
         check("grades x4", CoreRules.Grade.CUT.defaultCapacity == 4 * CoreRules.Grade.ROUGH.defaultCapacity
                 && CoreRules.Grade.RADIANT.defaultCapacity == 512_000 && CoreRules.Grade.POLISHED.id().equals("polished_gem"));
-        // range and lantern chains
-        int[] c = {0, 64, 0}; List<int[]> ls = new ArrayList<>();
-        ls.add(new int[]{20, 64, 0}); ls.add(new int[]{30, 64, 0}); ls.add(new int[]{60, 64, 0});
-        check("inside the Core's reach", CoreRules.inRange(new int[]{10, 64, 10}, c, 24, ls, 12));
-        check("a chain of lanterns carries it", CoreRules.inRange(new int[]{40, 64, 0}, c, 24, ls, 12));
-        check("a lantern out of the chain does nothing", !CoreRules.inRange(new int[]{60, 64, 5}, c, 24, ls, 12) && CoreRules.reachingLanterns(c, 24, ls, 12).size() == 2);
+        // range: as far as the best gem carries it
+        int[] c = {0, 64, 0};
+        check("inside the Core's reach", CoreRules.inRange(new int[]{10, 64, 10}, c, 16));
+        check("outside it", !CoreRules.inRange(new int[]{12, 64, 12}, c, 16) && CoreRules.inRange(new int[]{12, 64, 12}, c, 24));
         // motion: no pops through the awakening, the idle turn joins on, attention rises and falls smoothly
         double worst = 0; double[] prev = null;
         for (double t = 0; t <= CoreRules.AWAKEN + 40; t += 0.05) {

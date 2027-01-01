@@ -1,27 +1,20 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "misc",
-  "pattern": [
-    " R ",
-    "PSP",
-    "BBB"
-  ],
-  "key": {
-    "R": {
-      "item": "aof_industry:resonance_shard"
-    },
-    "P": {
-      "item": "aof_industry:steel_plate"
-    },
-    "S": {
-      "item": "aof_industry:steel_ingot"
-    },
-    "B": {
-      "item": "minecraft:smooth_stone"
-    }
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " B ",
+  " G ",
+  " B "
+ ],
+ "key": {
+  "B": {
+   "tag": "forge:storage_blocks/steel"
   },
-  "result": {
-    "item": "aof_industry:quarry_pillar",
-    "count": 2
+  "G": {
+   "item": "aof_industry:steel_gear"
   }
+ },
+ "result": {
+  "item": "aof_industry:quarry_pillar"
+ }
 }

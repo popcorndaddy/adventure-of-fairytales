@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "S S",
+  "SHS",
+  " S "
+ ],
+ "key": {
+  "S": {
+   "item": "aof_industry:resonance_shard"
+  },
+  "H": {
+   "item": "aof_industry:echo_bloom"
+  }
+ },
+ "result": {
+  "item": "aof_industry:resonant_heart"
+ }
+}

@@ -31,7 +31,7 @@ public final class Sigils {
     public static boolean pay(Level level, BlockPos pos, long cost) {
         if (com.aof.industry.resonance.ResonanceStore.draw(level, pos, com.aof.industry.ServerConfig.KINDLING_REACH.get(), cost, true) >= cost) return true;
         var core = com.aof.industry.runecore.RuneCoreBlockEntity.covering(level, pos);
-        return core != null && com.aof.industry.resonance.ResonanceStore.draw(level, core.getBlockPos(), com.aof.industry.ServerConfig.CORE_RANGE.get(), cost, true) >= cost;
+        return core != null && com.aof.industry.resonance.ResonanceStore.draw(level, core.getBlockPos(), core.reach(), cost, true) >= cost;
     }
     /** The Plenty Sigil's roll: true when this result should come out one larger (and its Resonance is paid). */
     public static boolean plenty(Level level, BlockPos pos) {

@@ -33,8 +33,13 @@ import org.joml.Vector3f;
 public final class CoreRenderers {
     private CoreRenderers() {}
     static final String NS = "aof_industry";
-    public static final ResourceLocation[] RINGS = {new ResourceLocation(NS, "block/core_ring_0_lit"), new ResourceLocation(NS, "block/core_ring_1_lit"), new ResourceLocation(NS, "block/core_ring_2_lit")},
-            RINGS_DIM = {new ResourceLocation(NS, "block/core_ring_0"), new ResourceLocation(NS, "block/core_ring_1"), new ResourceLocation(NS, "block/core_ring_2")};
+    /** Each ring is 32 tiles drawn as two models of 16, the second turned 11.25 degrees (models only turn in steps of 22.5). */
+    public static final ResourceLocation[][] RINGS = rings("_lit"), RINGS_DIM = rings("");
+    private static ResourceLocation[][] rings(String lit) {
+        ResourceLocation[][] out = new ResourceLocation[3][2];
+        for (int n = 0; n < 3; n++) for (int h = 0; h < 2; h++) out[n][h] = new ResourceLocation(NS, "block/core_ring_" + n + "_" + h + lit);
+        return out;
+    }
     public static final ResourceLocation CRYSTAL = new ResourceLocation(NS, "block/core_crystal"), SHARD = new ResourceLocation(NS, "block/core_shard");
     public static final ResourceLocation[] GEMS = {new ResourceLocation(NS, "block/core_gem_rough"), new ResourceLocation(NS, "block/core_gem_cut"),
             new ResourceLocation(NS, "block/core_gem_polished"), new ResourceLocation(NS, "block/core_gem_radiant")};
@@ -80,7 +85,8 @@ public final class CoreRenderers {
                 Quaternionf q = awake ? flat.slerp(idle, (float) CoreRules.ringTilt(n, t), new Quaternionf()).slerp(look, (float) Math.min(1, a * (1 - .06 * n)), new Quaternionf()) : flat;
                 double rise = awake ? CoreRules.ringLift(n, t) : 0;
                 Vec3 at = new Vec3(.5, 0.05 + n * 0.025 + (c.y - 0.05) * rise, .5);
-                model(ps, buf, awake && t >= 30 + 4 * n ? RINGS[n] : RINGS_DIM[n], at, q, 1, light, awake && t >= 30 + 4 * n);
+                boolean lit = awake && t >= 30 + 4 * n;
+                for (int h = 0; h < 2; h++) model(ps, buf, (lit ? RINGS : RINGS_DIM)[n][h], at, h == 0 ? q : new Quaternionf(q).mul(new Quaternionf().rotationY((float) Math.toRadians(11.25))), 1, light, lit);
             }
             if (!awake) return;
             // four shards circling the crystal once it has settled
@@ -88,7 +94,7 @@ public final class CoreRenderers {
             if (sh > 0) for (int k = 0; k < 4; k++) {
                 double ang = Math.toRadians((t - 80) * 3.2 * sh + k * 90), rr = (8.5 + 2 * a) / 16;
                 Vec3 p = c.add(rr * Math.cos(ang), 3 / 16.0 * Math.sin(ang * 2 + k), rr * Math.sin(ang));
-                model(ps, buf, SHARD, p, new Quaternionf().rotationY((float) -ang), (float) sh, light, true);
+                model(ps, buf, SHARD, p, new Quaternionf().rotationY((float) -ang), (float) (.58 * sh), light, true);
                 RuneRenderers.halo(ps, buf, p.x, p.y, p.z, (float) (.4 * sh), 170);
             }
             // beams from each pylon's gem into the crystal, coloured by the gem's grade, reaching out as it wakes

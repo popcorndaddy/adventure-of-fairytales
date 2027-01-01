@@ -39,8 +39,7 @@ public class QuarryRenderer implements BlockEntityRenderer<QuarryControllerBlock
     @Override public int getViewDistance() { return 128; }
     static final int VIOLET = 0xC4A0FF, WHITE = 0xFFFFFF;
     static final double LENS = 25.0 / 16;                                   // the pillar's floating crystal
-    public static final net.minecraft.resources.ResourceLocation GEM = new net.minecraft.resources.ResourceLocation("aof_industry", "block/quarry_gem"),
-            WISP = new net.minecraft.resources.ResourceLocation("aof_industry", "block/quarry_wisp");
+    public static final net.minecraft.resources.ResourceLocation GEM = new net.minecraft.resources.ResourceLocation("aof_industry", "block/quarry_gem");
 
     @Override public void render(QuarryControllerBlockEntity be, float pt, PoseStack ps, MultiBufferSource buf, int light, int overlay) {
         var level = be.getLevel(); if (level == null) return;
@@ -60,7 +59,7 @@ public class QuarryRenderer implements BlockEntityRenderer<QuarryControllerBlock
             boolean[] there = be.pillarsThere(ar); int[] standing = new int[4]; int ns = 0;
             for (int i = 0; i < 4; i++) if (there[i]) standing[ns++] = i;
             if (!pick.isEmpty() && ns > 0) {
-                int n = QuarryRules.picks(be.pickaxeUpgrades());
+                int n = be.pickaxes();
                 for (int k = 0; k < n; k++) {
                     int pi = standing[k % ns], round = (n - k % ns + ns - 1) / ns, slot = k / ns;   // pickaxes on this pillar, and which one
                     double a = Math.toRadians(slot * 360.0 / round + now * 1.2 + pi * 40);
@@ -80,6 +79,7 @@ public class QuarryRenderer implements BlockEntityRenderer<QuarryControllerBlock
         Vec3 meet = be.meet(ar).subtract(o.getX(), o.getY(), o.getZ());
         int[] order = {0, 1, 3, 2};
         for (int i = 0; i < 4; i++) CoreRenderers.beam(ps, buf, o, lens[order[i]], lens[order[(i + 1) % 4]], .05f, VIOLET, 170);
+        for (Vec3 l : lens) CoreRenderers.model(ps, buf, GEM, l, new org.joml.Quaternionf().rotateY((float) Math.toRadians(now * 2)), .8f, LightTexture.FULL_BRIGHT, true);   // the crystal over each pillar
         for (Vec3 l : lens) { CoreRenderers.beam(ps, buf, o, l, meet, .055f, VIOLET, 130); RuneRenderers.halo(ps, buf, l.x, l.y, l.z, .3f, 150); }
         double[] c = ar.centre();
         Vec3 floor = new Vec3(c[0], c[1], c[2]).add(new Vec3(d[0], d[1], d[2]).scale(be.layer() + .6)).subtract(o.getX(), o.getY(), o.getZ());
@@ -102,12 +102,11 @@ public class QuarryRenderer implements BlockEntityRenderer<QuarryControllerBlock
     /** The tiny gem over the slate, turning slowly and bobbing, with five orbs circling it like the Core's; faster while digging. */
     static void gem(QuarryControllerBlockEntity be, PoseStack ps, MultiBufferSource buf, double now) {
         boolean on = be.running(); double spin = now * (on ? 3.0 : 1.2);
-        Vec3 c = new Vec3(.5, 17.6 / 16 + .03 * Math.sin(now * .08), .5);
+        Vec3 c = new Vec3(.5, 22.0 / 16 + .03 * Math.sin(now * .08), .5);
         CoreRenderers.model(ps, buf, GEM, c, new org.joml.Quaternionf().rotateY((float) Math.toRadians(spin)), 1f, LightTexture.FULL_BRIGHT, true);
         for (int k = 0; k < 5; k++) {
             double a = Math.toRadians(k * 72 + spin * 1.6), y = c.y - 1 / 16.0 + .06 * Math.sin(now * .1 + k * 1.9);
-            Vec3 w = new Vec3(.5 + 3.4 / 16 * Math.cos(a), y, .5 + 3.4 / 16 * Math.sin(a));
-            CoreRenderers.model(ps, buf, WISP, w, new org.joml.Quaternionf(), 1f, LightTexture.FULL_BRIGHT, true);
+            RuneRenderers.halo(ps, buf, .5 + 5 / 16.0 * Math.cos(a), y, .5 + 5 / 16.0 * Math.sin(a), .12f, 200);
         }
         if (on) RuneRenderers.halo(ps, buf, c.x, c.y, c.z, .25f, 120);
     }

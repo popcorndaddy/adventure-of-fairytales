@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " B ",
+  " P ",
+  " B "
+ ],
+ "key": {
+  "B": {
+   "tag": "forge:storage_blocks/moonsilver"
+  },
+  "P": {
+   "item": "aof_industry:quarry_pillar"
+  }
+ },
+ "result": {
+  "item": "aof_industry:moonsilver_quarry_pillar"
+ }
+}

@@ -116,6 +116,7 @@ public class QuarryScreen extends AbstractContainerScreen<QuarryMenu> {
                 case DIGGING -> Component.translatable(st.key(), menu.value(6) + 1, menu.value(8));
                 case READY -> Component.translatable(st.key(), menu.value(0), menu.value(1), menu.flag(1) ? Component.translatable("screen.aof_industry.quarry.to_bedrock") : Component.translatable("screen.aof_industry.quarry.deep", menu.value(2)));
                 case PILLARS -> Component.translatable(st.key(), menu.value(7));
+                case TOO_BIG -> Component.translatable(st.key(), menu.value(10));
                 default -> Component.translatable(st.key());
             };
             Gui.text(g, font, line1, 12, 123, imageWidth - 23, col);

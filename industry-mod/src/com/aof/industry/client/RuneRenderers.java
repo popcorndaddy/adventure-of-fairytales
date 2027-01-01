@@ -25,13 +25,13 @@ import org.joml.Matrix4f;
 
 /**
  * The Rune Table and its pedestals (Ch 11). The ritual's motion is worked out in {@link RuneRules}; this only draws it:
- * the stone ring (block/rune_table_ring, its lit twin once most glyphs are lit) lifting and turning, the ingredients spiralling in,
+ * the glyph circle on its top lighting up, then lifting off the stone and turning, the ingredients spiralling in,
  * the sigil's glyph drawn in light, the flash, and the finished piece hovering. A pedestal floats its item, turning, in a faint glow.
  */
 public final class RuneRenderers {
     private RuneRenderers() {}
-    public static final ResourceLocation RING = new ResourceLocation("aof_industry", "block/rune_table_ring"),
-            RING_LIT = new ResourceLocation("aof_industry", "block/rune_table_ring_lit");
+    /** The glyph circle on the table's top, lit. */
+    static final ResourceLocation CIRCLE = new ResourceLocation("aof_industry", "block/rune_table_top_lit");
 
     static TextureAtlasSprite sprite(ResourceLocation id) { return Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(id); }
 
@@ -63,6 +63,16 @@ public final class RuneRenderers {
         ps.popPose();
     }
 
+    /** The table's glyph circle as light, flat at height y, turned, {@code px} pixels wide. */
+    private static void circle(PoseStack ps, MultiBufferSource buf, double y, double turn, float px, int alpha) {
+        ps.pushPose(); ps.translate(.5, y, .5); ps.mulPose(Axis.YP.rotationDegrees((float) turn));
+        TextureAtlasSprite t = sprite(CIRCLE); var vc = buf.getBuffer(Looks.GLOW); Matrix4f m = ps.last().pose(); Matrix3f n = ps.last().normal();
+        float h = px / 32f, u0 = t.getU(4), u1 = t.getU(12), v0 = t.getV(4), v1 = t.getV(12);
+        float[][] c = {{-h, -h, u0, v0}, {-h, h, u0, v1}, {h, h, u1, v1}, {h, -h, u1, v0}};
+        for (float[] q : c) vc.vertex(m, q[0], 0, q[1]).color(255, 255, 255, alpha).uv(q[2], q[3]).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(LightTexture.FULL_BRIGHT).normal(n, 0, 1, 0).endVertex();
+        ps.popPose();
+    }
+
     public static class Table implements BlockEntityRenderer<RuneTableBlockEntity> {
         public Table(BlockEntityRendererProvider.Context c) {}
         @Override public void render(RuneTableBlockEntity be, float pt, PoseStack ps, MultiBufferSource buf, int light, int overlay) {
@@ -72,12 +82,11 @@ public final class RuneRenderers {
                 MultiblockGhost.one(level, be.getBlockPos().offset(o), com.aof.industry.Registry.RUNE_PEDESTAL.get().defaultBlockState(), ps, be.getBlockPos(), buf);
             double now = level.getGameTime() + pt, t = be.busy() ? now - be.start() : RuneRules.END;
             int lit = 0; for (int i = 0; i < 8; i++) if (RuneRules.glyph(i, t) > 0.5) lit++;
-            ps.pushPose();
-            ps.translate(0.5, RuneRules.ringLift(t) / 16, 0.5);
-            ps.mulPose(Axis.YP.rotationDegrees((float) RuneRules.ringTurn(t)));
-            ps.translate(-0.5, 0, -0.5);
-            MachineRenderers.model(ps, buf, lit >= 4 ? RING_LIT : RING, be.getBlockState(), lit >= 4 ? LightTexture.FULL_BRIGHT : light, overlay);
-            ps.popPose();
+            if (lit > 0) {                                                       // the circle lights on the stone, then lifts off it, turning
+                float glow = lit / 8f;
+                circle(ps, buf, RuneRules.TOP + 0.002, 0, 8, (int) (255 * glow));
+                circle(ps, buf, RuneRules.TOP + 0.02 + RuneRules.ringLift(t) / 16, RuneRules.ringTurn(t), 9.5f, (int) (200 * glow));
+            }
 
             double spin = now * 1.5;
             if (!be.busy()) {                                                   // at rest: the item lies on the plate; a result hovers

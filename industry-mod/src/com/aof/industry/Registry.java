@@ -228,10 +228,14 @@ public final class Registry {
     public static final RegistryObject<Block> RESONANCE_SLIVER = block("resonance_sliver", () -> new com.aof.industry.resonance.ResonanceCrystalBlock.Drainable(com.aof.industry.resonance.ResonanceRules.Stage.SLIVER, 3, 4, 0, crystal(1, SoundType.SMALL_AMETHYST_BUD)));
     public static final RegistryObject<Block> RESONANCE_BLOOM = block("resonance_bloom", () -> new com.aof.industry.resonance.ResonanceCrystalBlock.Drainable(com.aof.industry.resonance.ResonanceRules.Stage.BLOOM, 5, 3, 24, crystal(2, SoundType.LARGE_AMETHYST_BUD)));
     public static final RegistryObject<Block> RESONANCE_CLUSTER = block("resonance_cluster", () -> new com.aof.industry.resonance.ResonanceCrystalBlock.Drainable(com.aof.industry.resonance.ResonanceRules.Stage.CLUSTER, 7, 3, 10, crystal(4, SoundType.AMETHYST_CLUSTER)));
-    /** About one pocket in five has one on its floor; it drops a Resonant Heart. */
+    /** About one pocket in five has one on its floor. Named Heart Crystal (29 Dec); it makes the Resonant Heart every Rune Core needs. */
     public static final RegistryObject<Block> ECHO_BLOOM = block("echo_bloom", () -> new com.aof.industry.resonance.ResonanceCrystalBlock(16, 4, 4, crystal(10, SoundType.AMETHYST_CLUSTER).strength(3f)));
     public static final RegistryObject<net.minecraft.world.level.levelgen.feature.Feature<?>> RESONANCE_POCKET = FEATURES.register("resonance_pocket",
-            () -> new com.aof.industry.resonance.ResonancePocketFeature(net.minecraft.world.level.levelgen.feature.configurations.GeodeConfiguration.CODEC));
+            () -> new com.aof.industry.resonance.ResonancePocketFeature(com.aof.industry.resonance.ResonancePocketFeature.Kind.OVERWORLD));
+    static {
+        for (var k : com.aof.industry.resonance.ResonancePocketFeature.Kind.values())
+            if (k != com.aof.industry.resonance.ResonancePocketFeature.Kind.OVERWORLD) FEATURES.register(k.id, () -> new com.aof.industry.resonance.ResonancePocketFeature(k));
+    }
     /** Budding Resonance as a point of interest (the way villages track beds), which is how the compass finds pockets cheaply. */
     public static final RegistryObject<net.minecraft.world.entity.ai.village.poi.PoiType> BUDDING_RESONANCE_POI = POI_TYPES.register("budding_resonance",
             () -> new net.minecraft.world.entity.ai.village.poi.PoiType(com.google.common.collect.ImmutableSet.copyOf(BUDDING_RESONANCE.get().getStateDefinition().getPossibleStates()), 0, 1));
@@ -284,14 +288,10 @@ public final class Registry {
     public static final RegistryObject<Block> RUNE_CORE = block("rune_core", () -> new com.aof.industry.runecore.RuneCoreBlock(runeStone().lightLevel(s -> s.getValue(com.aof.industry.runecore.RuneCoreBlock.AWAKE) ? 15 : 4)),
             b -> new com.aof.industry.runecore.RuneCoreItem(b, new Item.Properties()));
     public static final RegistryObject<Block> CORE_PYLON = block("core_pylon", () -> new com.aof.industry.runecore.CorePylonBlock(runeStone().lightLevel(s -> s.getValue(com.aof.industry.runecore.CorePylonBlock.LIT) ? 10 : 2)));
-    public static final RegistryObject<Block> WISP_LANTERN = block("wisp_lantern", () -> new com.aof.industry.runecore.WispLanternBlock(
-            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f).sound(SoundType.LANTERN).lightLevel(s -> 12).noOcclusion().requiresCorrectToolForDrops()));
     public static final RegistryObject<BlockEntityType<com.aof.industry.runecore.RuneCoreBlockEntity>> RUNE_CORE_BE = BLOCK_ENTITIES.register("rune_core",
             () -> BlockEntityType.Builder.of(com.aof.industry.runecore.RuneCoreBlockEntity::new, RUNE_CORE.get()).build(null));
     public static final RegistryObject<BlockEntityType<com.aof.industry.runecore.CorePylonBlockEntity>> CORE_PYLON_BE = BLOCK_ENTITIES.register("core_pylon",
             () -> BlockEntityType.Builder.of(com.aof.industry.runecore.CorePylonBlockEntity::new, CORE_PYLON.get()).build(null));
-    public static final RegistryObject<BlockEntityType<com.aof.industry.runecore.WispLanternBlockEntity>> WISP_LANTERN_BE = BLOCK_ENTITIES.register("wisp_lantern",
-            () -> BlockEntityType.Builder.of(com.aof.industry.runecore.WispLanternBlockEntity::new, WISP_LANTERN.get()).build(null));
     public static final RegistryObject<MenuType<com.aof.industry.runecore.CoreMenu>> CORE_MENU = MENUS.register("rune_core",
             () -> IForgeMenuType.create(com.aof.industry.runecore.CoreMenu::client));
     public static final RegistryObject<Item> ROUGH_GEM = gem(com.aof.industry.runecore.CoreRules.Grade.ROUGH, net.minecraft.world.item.Rarity.UNCOMMON);
@@ -307,8 +307,10 @@ public final class Registry {
     }
     public static final RegistryObject<Block> QUARRY_CONTROLLER = block("quarry_controller", () -> new com.aof.industry.quarry.QuarryControllerBlock(
             quarryMachine().lightLevel(s -> s.getValue(com.aof.industry.quarry.QuarryControllerBlock.LIT) ? 9 : 2)));
-    public static final RegistryObject<Block> QUARRY_PILLAR = block("quarry_pillar", () -> new com.aof.industry.quarry.QuarryPillarBlock(
-            quarryMachine().lightLevel(s -> s.getValue(com.aof.industry.quarry.QuarryPillarBlock.LIT) ? 10 : 2)));
+    public static final RegistryObject<Block> QUARRY_PILLAR = pillar("quarry_pillar", 0), MOONSILVER_QUARRY_PILLAR = pillar("moonsilver_quarry_pillar", 1),
+            CINDERITE_QUARRY_PILLAR = pillar("cinderite_quarry_pillar", 2), VOIDSTONE_QUARRY_PILLAR = pillar("voidstone_quarry_pillar", 3);
+    private static RegistryObject<Block> pillar(String name, int tier) { return block(name, () -> new com.aof.industry.quarry.QuarryPillarBlock(tier,
+            quarryMachine().lightLevel(s -> s.getValue(com.aof.industry.quarry.QuarryPillarBlock.LIT) ? 10 : 2))); }
     public static final RegistryObject<BlockEntityType<com.aof.industry.quarry.QuarryControllerBlockEntity>> QUARRY_CONTROLLER_BE = BLOCK_ENTITIES.register("quarry_controller",
             () -> BlockEntityType.Builder.of(com.aof.industry.quarry.QuarryControllerBlockEntity::new, QUARRY_CONTROLLER.get()).build(null));
     public static final RegistryObject<MenuType<com.aof.industry.machine.MachineMenu>> MACHINE_MENU = MENUS.register("machine",
@@ -408,8 +410,6 @@ public final class Registry {
     public static final RegistryObject<Item> UPGRADE_FRAME = item("upgrade_frame");
     public static final RegistryObject<Item> SPEED_UPGRADE = upgrade("speed_upgrade", 4);
     public static final RegistryObject<Item> EFFICIENCY_UPGRADE = upgrade("efficiency_upgrade", 4);
-    /** The Quarry's "more pickaxes" upgrade (owner, 25 Dec). */
-    public static final RegistryObject<Item> PICKAXE_UPGRADE = upgrade("pickaxe_upgrade", 4);
     public static final RegistryObject<Item> ARTIFICERS_WRENCH = ITEMS.register("artificers_wrench", () -> new com.aof.industry.wrench.WrenchItem(new Item.Properties()));
     public static final RegistryObject<Item> PARTS_POUCH = ITEMS.register("parts_pouch", () -> new com.aof.industry.pouch.PartsPouchItem(new Item.Properties()));
     public static final RegistryObject<MenuType<com.aof.industry.pouch.PouchMenu>> POUCH_MENU = MENUS.register("parts_pouch",
@@ -483,6 +483,8 @@ public final class Registry {
     static {
         cut("ember_engine", 1, () -> parts(EMBER_BOILER, 1, STEEL_PLATE, 4, EMBERBRASS_PLATE, 2, STEEL_GEAR, 2));
         cut("sorting_station", 1, () -> parts(net.minecraft.world.item.Items.AMETHYST_SHARD, 2, net.minecraft.world.item.Items.GLASS, 1, ITEM_FILTER, 2, net.minecraft.world.item.Items.ENDER_EYE, 1, net.minecraft.world.item.Items.POLISHED_DEEPSLATE, 2, MOONSILVER_PLATE, 1));
+        cut("wisp_lantern", 2, () -> parts(EMBERBRASS_INGOT, 1, RESONANCE_SHARD, 1, RUNESTEEL_INGOT, 1, net.minecraft.world.item.Items.PURPLE_STAINED_GLASS_PANE, 2));
+        CUT.add(ITEMS.register("pickaxe_upgrade", () -> new com.aof.industry.cut.CutBlock.HeldItem(() -> parts(UPGRADE_FRAME, 1, MOONSILVER_SPRING, 2, net.minecraft.world.item.Items.IRON_PICKAXE, 1))));
         cut("storage_bridge", 4, () -> parts(net.minecraft.world.item.Items.OAK_PLANKS, 1));
     }
 

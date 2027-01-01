@@ -22,12 +22,17 @@ public final class ServerConfig {
     public static final ForgeConfigSpec.DoubleValue EXTRACTOR_DRAW;
     public static final ForgeConfigSpec.IntValue KINDLING_PER_TICK, KINDLING_REACH, RITUAL_TANK_REACH, GATHER_RANGE, PLENTY_COST;
     public static final ForgeConfigSpec.DoubleValue PLENTY_CHANCE;
-    public static final ForgeConfigSpec.IntValue CORE_RANGE, LANTERN_RANGE, CORE_MOST_CONTAINERS, CORE_EXTRA_PYLONS, CORE_HANDFUL, CORE_DRAIN_EVERY, CORE_MOST_CHUNKS;
-    public static final ForgeConfigSpec.BooleanValue CORE_EMPTIES_CONTAINERS;
+    public static final ForgeConfigSpec.IntValue CORE_MOST_CONTAINERS, CORE_EXTRA_PYLONS, CORE_HANDFUL, CORE_DRAIN_EVERY, CORE_MOST_CHUNKS;
+    public static final ForgeConfigSpec.BooleanValue CORE_EMPTIES_CONTAINERS, CORE_POWERS_MACHINES, QUARRY_SEALS, DEEP_DARK_POCKETS, OTHERSIDE_POCKETS, CAVES_POCKETS;
+    /** How far the Core reaches with a Rough, Cut, Polished or Radiant Gem as its best. */
+    public static final ForgeConfigSpec.IntValue[] GEM_REACH = new ForgeConfigSpec.IntValue[4];
+    /** Steel, Moonsilver, Cinderite, Voidstone pillars. */
+    public static final ForgeConfigSpec.IntValue[] PILLAR_AREA = new ForgeConfigSpec.IntValue[4], PILLAR_PICKAXES = new ForgeConfigSpec.IntValue[4];
+    public static final ForgeConfigSpec.DoubleValue[] PILLAR_RESONANCE = new ForgeConfigSpec.DoubleValue[4], PILLAR_SPEED = new ForgeConfigSpec.DoubleValue[4];
     public static final ForgeConfigSpec.LongValue GEM_ROUGH, GEM_CUT, GEM_POLISHED, GEM_RADIANT;
     public static final ForgeConfigSpec.IntValue EXTRACTOR_REACH, EXTRACTOR_MOST, SLIVER_MB, BLOOM_MB, CLUSTER_MB, ATTUNE_RATE, RESONANCE_PER_MB, STREAM_REACH;
     public static final ForgeConfigSpec.BooleanValue ANVIL_BEAT;
-    public static final ForgeConfigSpec.IntValue QUARRY_MOST_SIZE, QUARRY_MOST_TUNNEL, QUARRY_RESONANCE, QUARRY_TANK_REACH, QUARRY_MOST_OFFSET, QUARRY_WEAR_EVERY, TANK_COPPER, TANK_EMBERBRASS, TANK_MOONSILVER, TANK_CINDERITE, TANK_VOID, WISDOM_RANGE;
+    public static final ForgeConfigSpec.IntValue QUARRY_MOST_TUNNEL, QUARRY_TANK_REACH, QUARRY_MOST_OFFSET, QUARRY_WEAR_EVERY, TANK_COPPER, TANK_EMBERBRASS, TANK_MOONSILVER, TANK_CINDERITE, TANK_VOID, WISDOM_RANGE;
 
     // ---- the full pass (29 Dec) ----
     public static final ForgeConfigSpec.IntValue HEAT_REACH, HEAT_REACH_BLAZING, FORGE_MACHINES, SHAFT_WOOD, SHAFT_IRON;
@@ -103,8 +108,11 @@ public final class ServerConfig {
                 .define("pockets", true);
         POCKET_RARITY = b.comment("About one pocket in this many chunks (amethyst geodes are one in 24).")
                 .defineInRange("pocketRarity", 25, 1, 1000);
-        ECHO_BLOOM_CHANCE = b.comment("Chance that a pocket has an Echo Bloom (it drops a Resonant Heart).")
+        ECHO_BLOOM_CHANCE = b.comment("Chance that a pocket has a Heart Crystal (it makes a Resonant Heart). Bonus pockets have one more often.")
                 .defineInRange("echoBloomChance", 0.2, 0.0, 1.0);
+        DEEP_DARK_POCKETS = b.comment("Larger pockets in the Deep Dark.").define("deepDarkBonus", true);
+        OTHERSIDE_POCKETS = b.comment("The richest pockets, in Deeper and Darker's Otherside (when that mod is there).").define("othersideBonus", true);
+        CAVES_POCKETS = b.comment("More pockets in the cave biomes of Alex's Caves (when that mod is there).").define("alexsCavesBonus", true);
         RESONANCE_GROWTH = b.comment("Chance that a Budding Resonance grows a crystal stage when it gets a random tick (budding amethyst: 0.2).")
                 .defineInRange("growthChance", 0.2, 0.0, 1.0);
         COMPASS_REACH = b.comment("How many chunks away the Resonance Compass finds a pocket.")
@@ -134,9 +142,11 @@ public final class ServerConfig {
         RITUAL_TANK_REACH = b.comment("How many blocks away the Rune Table draws Resonance for a ritual.").defineInRange("ritualTankReach", 6, 2, 32);
         b.pop();
         b.push("rune_core");
-        CORE_RANGE = b.comment("How many blocks around it the Rune Core reaches chests and other storage.").defineInRange("range", 24, 4, 64);
-        LANTERN_RANGE = b.comment("How many blocks around it a Wisp Lantern reaches. A lantern works when it is in reach of the Core",
-                "or of another working lantern, so a chain of them carries the Core's reach across a base.").defineInRange("lanternRange", 12, 2, 48);
+        b.push("gemReach");
+        int[] far = {16, 24, 32, 48}; String[] gems = {"rough", "cut", "polished", "radiant"};
+        for (int i = 0; i < 4; i++) GEM_REACH[i] = b.comment("How many blocks the Rune Core reaches when its best gem is a " + gems[i] + " one.").defineInRange(gems[i], far[i], 4, 128);
+        b.pop();
+        CORE_POWERS_MACHINES = b.comment("The Rune Core runs our machines in its range on Resonance (at the Kindling Sigil's cost) when no heat or turning reaches them.").define("powersMachines", true);
         CORE_MOST_CONTAINERS = b.comment("The most chests and other storage one Rune Core joins (0 = no limit).").defineInRange("mostContainers", 256, 0, 4096);
         CORE_EXTRA_PYLONS = b.comment("Extra Core Pylons one Rune Core takes, placed anywhere in its range, besides the four of its floor; each one's gem adds room (0 = none).").defineInRange("extraPylons", 8, 0, 64);
         CORE_MOST_CHUNKS = b.comment("The most chunks an awake Rune Core keeps loaded, so it works while you're away: its own, then those holding its storage and machines, nearest first (0 = none).")
@@ -226,10 +236,17 @@ public final class ServerConfig {
                 .defineInRange("maxPipes", 256, 8, 4096);
         b.pop();
         b.push("quarry");
-        QUARRY_MOST_SIZE = b.comment("The widest and longest the Arcane Quarry's area may be, in blocks.").defineInRange("mostSize", 64, 1, 256);
         QUARRY_MOST_TUNNEL = b.comment("The deepest it may be set to dig; also how far a Quarry on a wall tunnels when set to Bedrock.").defineInRange("mostDepth", 128, 1, 512);
-        QUARRY_RESONANCE = b.comment("Resonance each block takes from tanks of Resonance (Efficiency Upgrades take 15% off each).",
-                "At 2, a full Copper Tank (8,000) digs about 4,000 blocks.").defineInRange("resonancePerBlock", 2, 0, 10000);
+        String[] pillars = {"steel", "moonsilver", "cinderite", "voidstone"}; int[] area = {16, 32, 48, 96}, most = {3, 6, 9, 12}; double[] cost = {2, 1.5, 1, 0.5}, fast = {1, 1.25, 1.5, 2};
+        for (int i = 0; i < 4; i++) {
+            b.comment("With " + pillars[i] + " pillars. The weakest of the four pillars sets the tier.").push(pillars[i] + "Pillars");
+            PILLAR_AREA[i] = b.comment("The widest and longest the area may be, in blocks.").defineInRange("area", area[i], 1, 256);
+            PILLAR_PICKAXES[i] = b.comment("Pickaxes working at once.").defineInRange("pickaxes", most[i], 1, 64);
+            PILLAR_RESONANCE[i] = b.comment("Resonance each block takes (Efficiency Upgrades take 15% off each).").defineInRange("resonancePerBlock", cost[i], 0, 10000);
+            PILLAR_SPEED[i] = b.comment("How fast each pickaxe works.").defineInRange("speed", fast[i], 0.1, 20);
+            b.pop();
+        }
+        QUARRY_SEALS = b.comment("Water and lava in the area turn to cobblestone as it digs down, and the walls are sealed where liquid touches them.").define("sealLiquids", true);
         QUARRY_TANK_REACH = b.comment("How many blocks from the Quarry Controller it looks for tanks of Resonance.").defineInRange("tankReach", 8, 2, 32);
         QUARRY_MOST_OFFSET = b.comment("The farthest the area may start from the Quarry Controller, in blocks.").defineInRange("mostOffset", 10, 1, 32);
         QUARRY_WEAR_EVERY = b.comment("The pickaxe loses 1 durability for every this many blocks (Unbreaking stretches it; it stops at 1 durability left, never breaking).")

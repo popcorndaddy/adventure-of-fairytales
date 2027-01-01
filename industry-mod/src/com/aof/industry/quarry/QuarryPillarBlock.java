@@ -28,8 +28,8 @@ public class QuarryPillarBlock extends Block {
     public static final BooleanProperty LIT = BooleanProperty.create("lit");
     private static final Map<Direction, VoxelShape> SHAPES = new EnumMap<>(Direction.class);
     static {
-        // the dressed base, then the carved shaft (the narrower top, the point and the crystal above the block are only drawn)
-        double[][] boxes = {{2.5, 0, 2.5, 13.5, 3.5, 13.5}, {5, 3.5, 5, 11, 16, 11}};
+        // the dressed base, then the carved shaft with its metal bands
+        double[][] boxes = {{2, 0, 2, 14, 3.2, 14}, {4, 3.2, 4, 12, 16, 12}};
         for (Direction d : Direction.values()) {
             VoxelShape s = Shapes.empty();
             for (double[] b : boxes) s = Shapes.or(s, turned(b, d));
@@ -48,7 +48,9 @@ public class QuarryPillarBlock extends Block {
             case EAST -> Block.box(y0, z0, x0, y1, z1, x1);
         };
     }
-    public QuarryPillarBlock(Properties p) { super(p); registerDefaultState(stateDefinition.any().setValue(FACING, Direction.UP).setValue(LIT, false)); }
+    /** 0 Steel, 1 Moonsilver, 2 Cinderite, 3 Voidstone: how big an area, how many pickaxes, how fast and how cheap (config). */
+    public final int tier;
+    public QuarryPillarBlock(int tier, Properties p) { super(p); this.tier = tier; registerDefaultState(stateDefinition.any().setValue(FACING, Direction.UP).setValue(LIT, false)); }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(FACING, LIT); }
     @Override public BlockState getStateForPlacement(BlockPlaceContext c) { return defaultBlockState().setValue(FACING, c.getClickedFace()); }
     @Override public VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) { return SHAPES.get(s.getValue(FACING)); }

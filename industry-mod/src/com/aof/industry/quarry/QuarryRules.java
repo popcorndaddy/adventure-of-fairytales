@@ -17,9 +17,9 @@ public final class QuarryRules {
 
     /** One swing, in ticks, and the tick of its impact. */
     public static final int SWING = 16, IMPACT = 8;
-    /** Owner, 25 Dec: three upgrades, up to four of each: Speed (each pickaxe works faster), Pickaxe (more pickaxes) and Efficiency
-     *  (less Resonance). The most pickaxes at once: three, plus two per Pickaxe Upgrade (owner, 24 Dec: one was far too slow). */
-    public static final int MOST_EACH = 4, FIRST_PICKS = 3, PICKS_PER_UPGRADE = 2, MOST_PICKS = FIRST_PICKS + PICKS_PER_UPGRADE * MOST_EACH;
+    /** Up to four of each upgrade: Speed (each pickaxe works faster) and Efficiency (less Resonance). How many pickaxes work is up
+     *  to the pillars' metal (owner, 29 Dec; the Pickaxe Upgrade was cut). */
+    public static final int MOST_EACH = 4;
 
     /** The pickaxe's speed with Efficiency, the way vanilla adds it (level squared plus one). */
     public static double speed(double toolSpeed, int efficiencyLevel) {
@@ -40,15 +40,11 @@ public final class QuarryRules {
     /** Crack stage (0 to 9) shown on the block after {@code done} of {@code strikes} impacts. */
     public static int crack(int done, int strikes) { return strikes <= 1 ? -1 : Math.min(9, done * 10 / strikes); }
 
-    /** Pickaxes working: 3, plus 2 per Pickaxe Upgrade, at most 11. */
-    public static int picks(int pickaxeUpgrades) { return Math.min(MOST_PICKS, FIRST_PICKS + PICKS_PER_UPGRADE * Math.max(0, pickaxeUpgrades)); }
     /** How much faster each pickaxe breaks blocks: half again per Speed Upgrade, so three times as fast with four. */
     public static double speedFactor(int speedUpgrades) { return 1 + 0.5 * Math.min(MOST_EACH, Math.max(0, speedUpgrades)); }
 
     /** Resonance a block costs: the base, less 15% for each Efficiency Upgrade (up to 4). */
-    public static long cost(int base, int efficiencyUpgrades) {
-        return Math.max(1, Math.round(base * (1 - 0.15 * Math.min(MOST_EACH, Math.max(0, efficiencyUpgrades)))));
-    }
+    public static double cost(double base, int efficiencyUpgrades) { return base * (1 - 0.15 * Math.min(MOST_EACH, Math.max(0, efficiencyUpgrades))); }
 
     /** The size clamped to what the config allows. */
     public static int clampSize(int v, int most) { return Math.max(1, Math.min(most, v)); }

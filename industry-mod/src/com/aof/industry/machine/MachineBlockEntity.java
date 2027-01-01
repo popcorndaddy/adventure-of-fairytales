@@ -281,7 +281,7 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
         if (turning) turnTicks--;
         if (heated) heatTicks--;
         if (linkTicks > 0) linkTicks--;
-        if (!isBurning() && work && !turnFirst && !heated && fuelSlot() >= 0 && kindle()) { /* a Kindling sigil lit it from the Cells */ }
+        if (!isBurning() && work && !turnFirst && !heated && fuelSlot() >= 0 && (kindle() || corePower() && coreLit())) { /* a Kindling sigil or the Rune Core lit it, on Resonance */ }
         else if (!isBurning() && work && !turnFirst && !heated && fuelSlot() >= 0) {
             ItemStack fuel = items.get(fuelSlot());
             int t = burnTime(fuel);
@@ -291,7 +291,9 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
                 else fuel.shrink(1);
             }
         }
+        else if (!isBurning() && work && !turning && !heated && coreTicks <= 0 && fuelSlot() < 0 && corePower()) coreTicks = CORE_TICKS;
         drive = Drive.NONE;
+        boolean byCore = coreTicks > 0; if (byCore && work) coreTicks--;
         if (isBurning()) {
             drive = work && turnFirst ? Drive.TURN : Drive.FIRE;
             burnLeft = Math.max(0, burnLeft - Upgrade.fuelRate(upgrades(Upgrade.SPEED), upgrades(Upgrade.EFFICIENCY)));
@@ -302,6 +304,9 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
         } else if (turning && work) {
             drive = Drive.TURN;
             work((turnByHand ? baseRate() : workRate()) * turnSpeed);  // turned: no fuel of its own; a crank ignores Speed upgrades
+        } else if (byCore && work) {
+            drive = Drive.TURN; turning = true;
+            work(workRate());                                          // the Rune Core turns it, on Resonance
         }
         if (autoOutput && pushesOutputs() && --pushCooldown <= 0) { pushCooldown = 8; pushOutputs(); }
         if (catchesThrown() && level.getGameTime() % 5 == 0) catchThrown();
@@ -544,6 +549,20 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
         sigils.clear();
     }
 
+    /** How long one draw of Resonance runs a machine in a Rune Core's range. */
+    private static final int CORE_TICKS = 100;
+    private int coreTicks;
+    /** Whether a Rune Core may run this machine. */
+    protected boolean coreRuns() { return true; }
+    /** In an awake Rune Core's range: pays for the next stretch of work from the Resonance by the Core. Heat and turning that reach
+     *  the machine come first (they cost nothing); its own fuel is kept for when there's no Resonance. */
+    private boolean corePower() {
+        if (level == null || !coreRuns() || !com.aof.industry.ServerConfig.CORE_POWERS_MACHINES.get()) return false;
+        var core = com.aof.industry.runecore.RuneCoreBlockEntity.covering(level, worldPosition); if (core == null) return false;
+        long cost = com.aof.industry.rune.RuneRules.kindleCost(CORE_TICKS, com.aof.industry.ServerConfig.KINDLING_PER_TICK.get());
+        return com.aof.industry.resonance.ResonanceStore.draw(level, core.getBlockPos(), core.reach(), cost, true) >= cost;
+    }
+    private boolean coreLit() { burnLeft = burnTotal = CORE_TICKS; return true; }
     /** Kindling: light the fire from the Cells within reach, a stretch at a time; false with no sigil or not enough Resonance. */
     protected boolean kindle() {
         if (!hasSigil(com.aof.industry.rune.SigilType.KINDLING) || level == null) return false;
@@ -552,7 +571,7 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
         if (com.aof.industry.resonance.ResonanceStore.draw(level, worldPosition, com.aof.industry.ServerConfig.KINDLING_REACH.get(), cost, true) < cost) {
             // Ch 13: in a Rune Core's range, the Cells near the Core feed it too
             var core = com.aof.industry.runecore.RuneCoreBlockEntity.covering(level, worldPosition);
-            if (core == null || com.aof.industry.resonance.ResonanceStore.draw(level, core.getBlockPos(), com.aof.industry.ServerConfig.CORE_RANGE.get(), cost, true) < cost) return false;
+            if (core == null || com.aof.industry.resonance.ResonanceStore.draw(level, core.getBlockPos(), core.reach(), cost, true) < cost) return false;
         }
         burnLeft = burnTotal = ticks;
         return true;
