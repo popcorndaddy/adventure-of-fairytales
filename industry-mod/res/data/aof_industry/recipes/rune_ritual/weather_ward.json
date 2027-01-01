@@ -1,0 +1,30 @@
+{
+ "type": "aof_industry:rune_ritual",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "aof_weather"
+  }
+ ],
+ "centre": {
+  "item": "aof_industry:resonance_block"
+ },
+ "pedestals": [
+  {
+   "tag": "forge:ingots/moonsilver"
+  },
+  {
+   "tag": "forge:ingots/moonsilver"
+  },
+  {
+   "item": "minecraft:lightning_rod"
+  },
+  {
+   "item": "aof_industry:runesteel_ingot"
+  }
+ ],
+ "resonance": 8000,
+ "result": {
+  "item": "aof_industry:weather_ward"
+ }
+}

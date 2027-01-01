@@ -197,7 +197,7 @@ public final class Effects {
             double f = (wind - .55f) * .006;
             pl.setDeltaMovement(pl.getDeltaMovement().add(ClientWeather.dx() * f, 0, ClientWeather.dz() * f));
         }
-        if (pl.isCreative()) return;
+        if (pl.isCreative() || com.aof.weather.WeatherHooks.sheltered(mc.level, pl.blockPosition())) return;
         for (Storm s : ClientWeather.storms()) {
             if (!s.type.column()) continue;
             int ground = mc.level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(pl.getX()), Mth.floor(pl.getZ()));

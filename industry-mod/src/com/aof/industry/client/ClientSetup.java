@@ -44,6 +44,9 @@ public final class ClientSetup {
             e.registerEntityRenderer(Registry.SIGIL_MARK.get(), SigilMarkRenderer::new);
             e.registerBlockEntityRenderer(Registry.ALLOY_CRUCIBLE_BE.get(), CrucibleRenderer::new);
             e.registerBlockEntityRenderer(Registry.CRUSHER_BE.get(), OreRenderers.Crusher::new);
+            e.registerBlockEntityRenderer(Registry.HARVESTER_BE.get(), c -> new FarmRenderers.Reel<>(FarmRenderers.REEL, 7, 4));
+            e.registerBlockEntityRenderer(Registry.TREE_FELLER_BE.get(), c -> new FarmRenderers.Reel<>(FarmRenderers.BLADE, 12, 8));
+            e.registerBlockEntityRenderer(Registry.RANCHER_BE.get(), FarmRenderers.Shears::new); e.registerBlockEntityRenderer(Registry.SPRINKLER_BE.get(), FarmRenderers.Sprinkler::new);
             e.registerBlockEntityRenderer(Registry.SIFTER_BE.get(), OreRenderers.Sifter::new);
             e.registerBlockEntityRenderer(Registry.SIFTING_TABLE_BE.get(), OreRenderers.Table::new);
             e.registerBlockEntityRenderer(Registry.RESONANCE_ATTUNER_BE.get(), AttunerRenderer::new);
@@ -72,6 +75,7 @@ public final class ClientSetup {
             for (var m : new net.minecraft.resources.ResourceLocation[]{CrucibleRenderer.POT, CrucibleRenderer.MELT, CrucibleRenderer.FLOW, CrucibleRenderer.STREAM, CrucibleRenderer.CAST}) e.register(m);
             for (var m : new net.minecraft.resources.ResourceLocation[]{BeltRenderer.BRACKET, BeltRenderer.FORK_BAR, BeltRenderer.FORK_ARM, BeltRenderer.FORK_ARM_TALL}) e.register(m);
             for (var m : OreRenderers.MODELS) e.register(m);
+            for (var m : FarmRenderers.MODELS) e.register(m);
             for (var m : BinRenderers.models()) e.register(m);
             e.register(FilterRenderer.GRATE);
             e.register(AttunerRenderer.RING); e.register(AttunerRenderer.CRYSTAL);

@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "lit=false": {
+   "model": "aof_industry:block/weather_ward"
+  },
+  "lit=true": {
+   "model": "aof_industry:block/weather_ward_lit"
+  }
+ }
+}

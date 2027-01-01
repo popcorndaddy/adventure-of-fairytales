@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "HHH",
+  "PGP",
+  "PSP"
+ ],
+ "key": {
+  "H": {
+   "item": "minecraft:iron_hoe"
+  },
+  "P": {
+   "tag": "forge:plates/iron"
+  },
+  "G": {
+   "tag": "forge:gears/emberbrass"
+  },
+  "S": {
+   "item": "aof_industry:wooden_shaft"
+  }
+ },
+ "result": {
+  "item": "aof_industry:harvester"
+ }
+}

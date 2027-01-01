@@ -27,6 +27,8 @@ public final class Industry {
         MinecraftForge.EVENT_BUS.addListener(com.aof.industry.ore.SiftingTableBlock::brushing);
         MinecraftForge.EVENT_BUS.addListener(com.aof.industry.bin.BinBlock::leftClick);
         MinecraftForge.EVENT_BUS.addListener(DebugCommand::register);
+        bus.addListener((net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent e) -> com.aof.industry.ward.Wards.hook());
+        MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.server.ServerStoppedEvent e) -> com.aof.industry.ward.Wards.forget());
         MinecraftForge.EVENT_BUS.addListener(com.aof.industry.pouch.PartsPouchItem::pickUp);
         MinecraftForge.EVENT_BUS.addListener(com.aof.industry.filter.ChestFilter::clip);
         MinecraftForge.EVENT_BUS.addListener(com.aof.industry.resonance.Spectacles::tick);

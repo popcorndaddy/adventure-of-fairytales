@@ -44,6 +44,7 @@ public final class WeatherNet {
         CHANNEL.registerMessage(0, Sync.class, Sync::write, Sync::read, Sync::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }
     public static void send(ServerPlayer p, Sync s) {
+        if (p instanceof net.minecraftforge.common.util.FakePlayer) return;          // a machine's stand-in has nobody to tell
         if (CHANNEL.isRemotePresent(p.connection.connection)) CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), s);
     }
     private WeatherNet() {}

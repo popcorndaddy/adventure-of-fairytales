@@ -1,0 +1,1 @@
+{"parent": "minecraft:block/block", "render_type": "minecraft:cutout", "textures": {"sh": "minecraft:item/shears", "particle": "aof_industry:block/forge_iron"}, "elements": [{"from": [2.5, 1.5, 0.2], "to": [13.5, 12.5, 0.4], "faces": {"north": {"texture": "#sh", "uv": [0, 0, 16, 16]}, "south": {"texture": "#sh", "uv": [16, 0, 0, 16]}}}]}

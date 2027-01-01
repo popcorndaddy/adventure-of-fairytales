@@ -23,6 +23,9 @@ public final class ServerConfig {
     public static final ForgeConfigSpec.IntValue KINDLING_PER_TICK, KINDLING_REACH, RITUAL_TANK_REACH, GATHER_RANGE, PLENTY_COST;
     public static final ForgeConfigSpec.DoubleValue PLENTY_CHANCE;
     public static final ForgeConfigSpec.IntValue CORE_MOST_CONTAINERS, CORE_EXTRA_PYLONS, CORE_HANDFUL, CORE_DRAIN_EVERY, CORE_MOST_CHUNKS;
+    public static final ForgeConfigSpec.IntValue HARVESTER_AREA, FELLER_AREA, FELLER_LOGS, RANCHER_AREA, RANCHER_MILK, SPRINKLER_AREA, SPRINKLER_WATER, WARD_COST;
+    public static final ForgeConfigSpec.DoubleValue HARVESTER_SECONDS, FELLER_SECONDS, RANCHER_SECONDS, SPRINKLER_BOOST;
+    public static final ForgeConfigSpec.BooleanValue FARM_SEASONS, WARD_ENABLED;
     public static final ForgeConfigSpec.IntValue WAND_MOST, WAND_BINS, GUN_REACH, ROPE_REACH, CHAIN_REACH, GRAPPLE_SHOTS, VOID_GRAPPLE_SHOTS;
     public static final ForgeConfigSpec.BooleanValue VOID_LINK_LOADS, CORE_EMPTIES_CONTAINERS, CORE_POWERS_MACHINES, QUARRY_SEALS, DEEP_DARK_POCKETS, OTHERSIDE_POCKETS, CAVES_POCKETS;
     /** How far the Core reaches with a Rough, Cut, Polished or Radiant Gem as its best. */
@@ -235,6 +238,24 @@ public final class ServerConfig {
                 .defineInRange("ticksPerPipe", 5, 1, 40);
         PIPE_LENGTH = b.comment("The most pipes an Output end looks through for somewhere to put its items.")
                 .defineInRange("maxPipes", 256, 8, 4096);
+        b.pop();
+        b.push("farming");
+        HARVESTER_AREA = b.comment("How many blocks across the area in front of a Harvester is.").defineInRange("harvesterArea", 9, 1, 33);
+        HARVESTER_SECONDS = b.comment("Seconds a Harvester takes over each crop, at the plain turning speed.").defineInRange("harvesterSeconds", 0.5, 0.05, 600);
+        FELLER_AREA = b.comment("How many blocks across the area in front of a Tree Feller is.").defineInRange("treeFellerArea", 10, 1, 33);
+        FELLER_SECONDS = b.comment("Seconds a Tree Feller takes over each tree, at the plain turning speed.").defineInRange("treeFellerSeconds", 30.0, 0.5, 3600);
+        FELLER_LOGS = b.comment("The most logs a tree may have for a Tree Feller to cut it.").defineInRange("treeFellerMostLogs", 512, 8, 8192);
+        RANCHER_AREA = b.comment("How many blocks across the area around a Rancher is.").defineInRange("rancherArea", 15, 1, 65);
+        RANCHER_SECONDS = b.comment("Seconds a Rancher takes over each job, at the plain turning speed.").defineInRange("rancherSeconds", 5.0, 0.1, 600);
+        RANCHER_MILK = b.comment("Seconds before a Rancher milks the same animal again.").defineInRange("milkEverySeconds", 300, 1, 86400);
+        SPRINKLER_AREA = b.comment("How many blocks across the area around a Sprinkler is.").defineInRange("sprinklerArea", 9, 1, 33);
+        SPRINKLER_BOOST = b.comment("Chance each second that a Sprinkler gives each plant in its area one more chance to grow (without one it gets about 0.015).").defineInRange("sprinklerBoost", 0.03, 0, 1);
+        SPRINKLER_WATER = b.comment("Water a Sprinkler uses a second, in mB.").defineInRange("sprinklerWater", 10, 0, 1000);
+        FARM_SEASONS = b.comment("With Serene Seasons, a Sprinkler only helps crops that are in season.").define("followSereneSeasons", true);
+        b.pop();
+        b.push("weather_ward");
+        WARD_ENABLED = b.comment("Weather Wards work (they need AOF Weather).").define("enabled", true);
+        WARD_COST = b.comment("Resonance a Weather Ward takes a minute (two and three times as much for the larger ones).").defineInRange("resonancePerMinute", 100, 0, 1000000);
         b.pop();
         b.push("gear");
         WAND_MOST = b.comment("The Builder's Wand's biggest square, in blocks across.").defineInRange("wandMostSize", 9, 3, 15);

@@ -66,12 +66,12 @@ public final class ClientWeather {
         shownAngle += Mth.wrapDegrees((angle - shownAngle) * Mth.RAD_TO_DEG) * Mth.DEG_TO_RAD * .02f;
         if (gust > 0) gust = Math.max(0, gust - .004f);
         Vec3 c = mc.gameRenderer.getMainCamera().getPosition();
-        boolean sky = mc.level.canSeeSky(BlockPos.containing(c));
+        boolean ward = com.aof.weather.WeatherHooks.sheltered(mc.level, BlockPos.containing(c)), sky = mc.level.canSeeSky(BlockPos.containing(c)) && !ward; float in = ward ? 0 : 1;   // no storm reaches you inside a Weather Ward
         exposure = ease(exposure, sky ? 1 : 0, .06f);
-        blizzard = ease(blizzard, felt(StormType.BLIZZARD, c.x, c.z), .03f);
-        rain = ease(rain, Math.max(felt(StormType.RAINSTORM, c.x, c.z), felt(StormType.TORNADO, c.x, c.z) * .8f), .03f);
-        sand = ease(sand, felt(StormType.SANDSTORM, c.x, c.z), .03f);
-        highWind = ease(highWind, felt(StormType.HIGH_WIND, c.x, c.z), .03f);
+        blizzard = ease(blizzard, in * felt(StormType.BLIZZARD, c.x, c.z), .03f);
+        rain = ease(rain, in * Math.max(felt(StormType.RAINSTORM, c.x, c.z), felt(StormType.TORNADO, c.x, c.z) * .8f), .03f);
+        sand = ease(sand, in * felt(StormType.SANDSTORM, c.x, c.z), .03f);
+        highWind = ease(highWind, in * felt(StormType.HIGH_WIND, c.x, c.z), .03f);
         windFelt = ease(windFelt, windAtLocal(c.x, c.z), .05f);
         float near = 0;
         for (Storm s : storms) if (s.type == StormType.TORNADO) near = Math.max(near, (float) Math.max(0, 1 - Math.hypot(s.x - c.x, s.z - c.z) / 260) * s.strength(0));

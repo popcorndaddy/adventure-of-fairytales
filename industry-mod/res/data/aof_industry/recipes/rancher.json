@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "S B",
+  "PHP",
+  "PGP"
+ ],
+ "key": {
+  "S": {
+   "tag": "forge:shears"
+  },
+  "B": {
+   "item": "minecraft:bucket"
+  },
+  "H": {
+   "item": "minecraft:hay_block"
+  },
+  "P": {
+   "item": "minecraft:spruce_planks"
+  },
+  "G": {
+   "tag": "forge:gears/emberbrass"
+  }
+ },
+ "result": {
+  "item": "aof_industry:rancher"
+ }
+}

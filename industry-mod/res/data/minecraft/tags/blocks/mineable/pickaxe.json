@@ -75,6 +75,11 @@
   "aof_industry:moonsilver_quarry_pillar",
   "aof_industry:cinderite_quarry_pillar",
   "aof_industry:voidstone_quarry_pillar",
-  "aof_industry:void_link"
+  "aof_industry:void_link",
+  "aof_industry:harvester",
+  "aof_industry:tree_feller",
+  "aof_industry:rancher",
+  "aof_industry:sprinkler",
+  "aof_industry:weather_ward"
  ]
 }

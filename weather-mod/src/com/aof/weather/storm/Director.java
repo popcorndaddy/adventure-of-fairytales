@@ -179,7 +179,7 @@ public final class Director {
     public static float felt(WeatherData d, StormType t, double x, double z) {
         float k = 0; for (Storm s : d.storms) if (s.type == t) k = Math.max(k, s.at(x, z, 0)); return k;
     }
-    public static boolean exposed(ServerLevel l, LivingEntity e) { return l.canSeeSky(BlockPos.containing(e.getEyePosition())); }
+    public static boolean exposed(ServerLevel l, LivingEntity e) { return l.canSeeSky(BlockPos.containing(e.getEyePosition())) && !com.aof.weather.WeatherHooks.sheltered(l, e.blockPosition()); }
 
     private static void affect(ServerLevel l, WeatherData d, ServerPlayer p, long now) {
         if (p.isCreative() || p.isSpectator()) { clearSlow(p); return; }
@@ -215,7 +215,7 @@ public final class Director {
         if (now % 5 == 0) {
             float wind = windAt(d, p.getX(), p.getZ());
             if (wind > .45f) for (ItemEntity it : l.getEntitiesOfClass(ItemEntity.class, p.getBoundingBox().inflate(24))) {
-                if (!it.onGround() || !l.canSeeSky(it.blockPosition())) continue;
+                if (!it.onGround() || !l.canSeeSky(it.blockPosition()) || com.aof.weather.WeatherHooks.sheltered(l, it.blockPosition())) continue;
                 double f = (wind - .45f) * .02;
                 it.setDeltaMovement(it.getDeltaMovement().add(d.wind.dx() * f, 0, d.wind.dz() * f));
             }
@@ -247,7 +247,7 @@ public final class Director {
         AABB box = new AABB(s.x - reach, l.getMinBuildHeight(), s.z - reach, s.x + reach, l.getMaxBuildHeight(), s.z + reach);
         for (Entity e : l.getEntities((Entity) null, box, e -> e instanceof LivingEntity || e instanceof ItemEntity || e instanceof net.minecraft.world.entity.ExperienceOrb || e instanceof TumbleweedEntity)) {
             if (e instanceof Player pl) { if (s.at(e.getX(), e.getZ(), 0) > .1f) THROWN.put(pl.getUUID(), now + 200); continue; }
-            if (e.isPassenger() || e.isVehicle() || e.noPhysics) continue;
+            if (e.isPassenger() || e.isVehicle() || e.noPhysics || com.aof.weather.WeatherHooks.sheltered(l, e.blockPosition())) continue;
             int ground = l.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(e.getX()), Mth.floor(e.getZ()));
             Vec3 v = Whirl.push(s, e.getX(), e.getY() - ground, e.getZ(), e.getDeltaMovement(), (float) (double) WeatherConfig.TORNADO_THROW.get(), 2);
             if (v != null) { e.setDeltaMovement(v); e.hurtMarked = true; e.fallDistance = 0; }
@@ -263,7 +263,7 @@ public final class Director {
         for (int i = 0; i < 3; i++) {
             if (r.nextFloat() > k) continue;
             BlockPos top = l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, p.blockPosition().offset(r.nextInt(81) - 40, 0, r.nextInt(81) - 40));
-            if (!l.isLoaded(top) || !l.getBiome(top).value().coldEnoughToSnow(top) || l.getBrightness(LightLayer.BLOCK, top) >= 10) continue;
+            if (!l.isLoaded(top) || com.aof.weather.WeatherHooks.sheltered(l, top) || !l.getBiome(top).value().coldEnoughToSnow(top) || l.getBrightness(LightLayer.BLOCK, top) >= 10) continue;
             BlockState s = l.getBlockState(top);
             if (s.is(Blocks.SNOW)) {
                 int n = s.getValue(SnowLayerBlock.LAYERS);
@@ -278,7 +278,7 @@ public final class Director {
         if (k < .5f || r.nextFloat() > .045f * k) return;
         double a = r.nextDouble() * Math.PI * 2, dist = 30 + r.nextDouble() * 90;
         BlockPos at = l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, BlockPos.containing(p.getX() + Math.cos(a) * dist, 0, p.getZ() + Math.sin(a) * dist));
-        if (!l.isLoaded(at)) return;
+        if (!l.isLoaded(at) || com.aof.weather.WeatherHooks.sheltered(l, at)) return;
         LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(l);
         if (bolt == null) return;
         bolt.moveTo(Vec3.atBottomCenterOf(at)); bolt.setVisualOnly(true);        // a flash and thunder, never a fire

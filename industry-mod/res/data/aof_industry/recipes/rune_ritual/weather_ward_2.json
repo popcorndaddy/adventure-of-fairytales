@@ -1,0 +1,31 @@
+{
+ "type": "aof_industry:rune_ritual",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "aof_weather"
+  }
+ ],
+ "centre": {
+  "item": "aof_industry:weather_ward"
+ },
+ "pedestals": [
+  {
+   "tag": "forge:storage_blocks/moonsilver"
+  },
+  {
+   "item": "aof_industry:runesteel_ingot"
+  },
+  {
+   "item": "aof_industry:runesteel_ingot"
+  },
+  {
+   "item": "aof_industry:polished_gem"
+  }
+ ],
+ "resonance": 16000,
+ "result": {
+  "item": "aof_industry:weather_ward",
+  "nbt": "{Tier:2}"
+ }
+}

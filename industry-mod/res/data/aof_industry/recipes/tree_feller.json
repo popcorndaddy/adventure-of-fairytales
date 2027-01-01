@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PXP",
+  "PGP",
+  "PSP"
+ ],
+ "key": {
+  "X": {
+   "item": "minecraft:iron_axe"
+  },
+  "P": {
+   "tag": "forge:plates/iron"
+  },
+  "G": {
+   "tag": "forge:gears/emberbrass"
+  },
+  "S": {
+   "item": "aof_industry:wooden_shaft"
+  }
+ },
+ "result": {
+  "item": "aof_industry:tree_feller"
+ }
+}

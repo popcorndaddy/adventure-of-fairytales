@@ -402,6 +402,16 @@ public final class Registry {
     public static final RegistryObject<BlockEntityType<com.aof.industry.pump.PumpBlockEntity>> PUMP_BE = BLOCK_ENTITIES.register("pump",
             () -> BlockEntityType.Builder.of(com.aof.industry.pump.PumpBlockEntity::new, PUMP.get()).build(null));
 
+    // ---- working the world (the full pass, batch 7) ----
+    public static final RegistryObject<Block> HARVESTER = block("harvester", () -> new MachineBlock(machine(0), () -> Registry.HARVESTER_BE.get())), TREE_FELLER = block("tree_feller", () -> new MachineBlock(machine(0), () -> Registry.TREE_FELLER_BE.get())),
+            RANCHER = block("rancher", () -> new MachineBlock(machine(0).sound(SoundType.WOOD), () -> Registry.RANCHER_BE.get())), SPRINKLER = block("sprinkler", () -> new com.aof.industry.farm.SprinklerBlock(machine(0).lightLevel(s -> 0))),
+            WEATHER_WARD = block("weather_ward", () -> new com.aof.industry.ward.WeatherWardBlock(runeStone().lightLevel(s -> s.getValue(com.aof.industry.ward.WeatherWardBlock.LIT) ? 11 : 2)));
+    public static final RegistryObject<BlockEntityType<com.aof.industry.farm.HarvesterBlockEntity>> HARVESTER_BE = BLOCK_ENTITIES.register("harvester", () -> BlockEntityType.Builder.of(com.aof.industry.farm.HarvesterBlockEntity::new, HARVESTER.get()).build(null));
+    public static final RegistryObject<BlockEntityType<com.aof.industry.farm.TreeFellerBlockEntity>> TREE_FELLER_BE = BLOCK_ENTITIES.register("tree_feller", () -> BlockEntityType.Builder.of(com.aof.industry.farm.TreeFellerBlockEntity::new, TREE_FELLER.get()).build(null));
+    public static final RegistryObject<BlockEntityType<com.aof.industry.farm.RancherBlockEntity>> RANCHER_BE = BLOCK_ENTITIES.register("rancher", () -> BlockEntityType.Builder.of(com.aof.industry.farm.RancherBlockEntity::new, RANCHER.get()).build(null));
+    public static final RegistryObject<BlockEntityType<com.aof.industry.farm.SprinklerBlockEntity>> SPRINKLER_BE = BLOCK_ENTITIES.register("sprinkler", () -> BlockEntityType.Builder.of(com.aof.industry.farm.SprinklerBlockEntity::new, SPRINKLER.get()).build(null));
+    public static final RegistryObject<BlockEntityType<com.aof.industry.ward.WeatherWardBlockEntity>> WEATHER_WARD_BE = BLOCK_ENTITIES.register("weather_ward", () -> BlockEntityType.Builder.of(com.aof.industry.ward.WeatherWardBlockEntity::new, WEATHER_WARD.get()).build(null));
+
     // ---- shape plates: lie on the press bed and never wear out ----
     public static final RegistryObject<Item> GEAR_SHAPE = ITEMS.register("gear_shape", () -> new com.aof.industry.press.ShapeItem(new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> WIRE_SHAPE = ITEMS.register("wire_shape", () -> new com.aof.industry.press.ShapeItem(new Item.Properties().stacksTo(1)));

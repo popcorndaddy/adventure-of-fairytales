@@ -677,5 +677,18 @@
   "jei.aof_industry.info.builders_wand": "Places a square of blocks (3x3 to 9x9) from your inventory, Bins or a Rune Core. Sneak and scroll to change the size.",
   "jei.aof_industry.info.grapple_gun": "Fires Grapple Rope from your inventory and pulls you in. The Voidstone one pulls mobs and items too. If the line is cut, the rope stays where it was hooked.",
   "jei.aof_industry.info.grapple_rope": "The line a Grapple Gun fires. It comes back to you when you let go. The Chain Line is longer.",
-  "jei.aof_industry.info.tool_belt": "Holds 6 items of any kind. Wear it in a belt slot or carry it: its key opens a wheel, and the item you pick swaps with the one in your hand."
+  "jei.aof_industry.info.tool_belt": "Holds 6 items of any kind. Wear it in a belt slot or carry it: its key opens a wheel, and the item you pick swaps with the one in your hand.",
+  "block.aof_industry.harvester": "Harvester",
+  "block.aof_industry.tree_feller": "Tree Feller",
+  "block.aof_industry.rancher": "Rancher",
+  "block.aof_industry.sprinkler": "Sprinkler",
+  "block.aof_industry.weather_ward": "Weather Ward",
+  "block.aof_industry.weather_ward.covers": "Covers %s x %s chunks",
+  "block.aof_industry.weather_ward.on": "Weather Ward on",
+  "block.aof_industry.weather_ward.off": "Weather Ward off",
+  "jei.aof_industry.info.harvester": "A turning machine. Picks and replants grown crops in a 9x9 area in front of it.",
+  "jei.aof_industry.info.tree_feller": "A turning machine. Cuts and replants a tree in a 10x10 area in front of it, about one every 30 seconds.",
+  "jei.aof_industry.info.rancher": "A turning machine. Shears, milks and collects eggs and drops in a 15x15 area around it. Give it buckets for milk. Doesn't breed.",
+  "jei.aof_industry.info.sprinkler": "Waters a 9x9 area so crops grow faster. Runs on water from a tank or a Pump; needs no shaft. A redstone signal stops it.",
+  "jei.aof_industry.info.weather_ward": "Keeps rain, storms and seasonal snow out of its chunk. Runs on Resonance. Right-click to switch it on or off. Raised on the Rune Table, it covers 3x3 and then 5x5 chunks. Never loads chunks."
 }
