@@ -49,7 +49,7 @@ public class ArtificersAnvilBlock extends BaseEntityBlock {
         if (!(level.getBlockEntity(pos) instanceof ArtificersAnvilBlockEntity anvil)) return InteractionResult.PASS;
         ItemStack held = player.getItemInHand(hand);
         if (held.getItem() instanceof HammerItem hammer) {
-            if (anvil.metal().isEmpty() || player.getCooldowns().isOnCooldown(hammer)) return InteractionResult.PASS;
+            if (anvil.bare() || player.getCooldowns().isOnCooldown(hammer)) return InteractionResult.PASS;
             if (!level.isClientSide) {
                 anvil.strike(hammer.tier());
                 player.getCooldowns().addCooldown(hammer, hammer.tier().cooldown);
@@ -57,12 +57,12 @@ public class ArtificersAnvilBlock extends BaseEntityBlock {
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
-        if (anvil.metal().isEmpty() && !held.isEmpty()) {
-            if (AnvilResults.resultFor(level, held).isEmpty()) return InteractionResult.PASS;
-            if (!level.isClientSide) anvil.lay(player.getAbilities().instabuild ? held.copyWithCount(1) : held.split(1));
+        if (!held.isEmpty()) {
+            if (!anvil.takes(held)) return InteractionResult.PASS;
+            if (!level.isClientSide) anvil.lay(player.getAbilities().instabuild ? held.copyWithCount(1) : held.split(1), player);
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
-        if (!anvil.metal().isEmpty() && held.isEmpty()) {
+        if (!anvil.bare() && held.isEmpty()) {
             if (!level.isClientSide) player.setItemInHand(hand, anvil.takeBack());
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
@@ -71,8 +71,8 @@ public class ArtificersAnvilBlock extends BaseEntityBlock {
 
     @Override
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moved) {
-        if (!state.is(next.getBlock()) && level.getBlockEntity(pos) instanceof ArtificersAnvilBlockEntity anvil && !anvil.metal().isEmpty())
-            Block.popResource(level, pos, anvil.metal());
+        if (!state.is(next.getBlock()) && level.getBlockEntity(pos) instanceof ArtificersAnvilBlockEntity anvil && !anvil.bare())
+            while (!anvil.bare()) Block.popResource(level, pos, anvil.takeBack());
         super.onRemove(state, level, pos, next, moved);
     }
 

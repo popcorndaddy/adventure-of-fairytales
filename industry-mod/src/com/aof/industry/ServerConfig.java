@@ -23,6 +23,7 @@ public final class ServerConfig {
     public static final ForgeConfigSpec.IntValue KINDLING_PER_TICK, KINDLING_REACH, RITUAL_TANK_REACH, GATHER_RANGE, PLENTY_COST;
     public static final ForgeConfigSpec.DoubleValue PLENTY_CHANCE;
     public static final ForgeConfigSpec.IntValue CORE_MOST_CONTAINERS, CORE_EXTRA_PYLONS, CORE_HANDFUL, CORE_DRAIN_EVERY, CORE_MOST_CHUNKS;
+    public static final ForgeConfigSpec.IntValue WAND_MOST, WAND_BINS, GUN_REACH, ROPE_REACH, CHAIN_REACH, GRAPPLE_SHOTS, VOID_GRAPPLE_SHOTS;
     public static final ForgeConfigSpec.BooleanValue VOID_LINK_LOADS, CORE_EMPTIES_CONTAINERS, CORE_POWERS_MACHINES, QUARRY_SEALS, DEEP_DARK_POCKETS, OTHERSIDE_POCKETS, CAVES_POCKETS;
     /** How far the Core reaches with a Rough, Cut, Polished or Radiant Gem as its best. */
     public static final ForgeConfigSpec.IntValue[] GEM_REACH = new ForgeConfigSpec.IntValue[4];
@@ -234,6 +235,15 @@ public final class ServerConfig {
                 .defineInRange("ticksPerPipe", 5, 1, 40);
         PIPE_LENGTH = b.comment("The most pipes an Output end looks through for somewhere to put its items.")
                 .defineInRange("maxPipes", 256, 8, 4096);
+        b.pop();
+        b.push("gear");
+        WAND_MOST = b.comment("The Builder's Wand's biggest square, in blocks across.").defineInRange("wandMostSize", 9, 3, 15);
+        WAND_BINS = b.comment("How many blocks away the Builder's Wand takes blocks from Bins.").defineInRange("wandBinReach", 16, 0, 64);
+        GUN_REACH = b.comment("How many blocks a Grapple Gun shoots. Reach adds 8 a level, never past the end of the rope.").defineInRange("gunReach", 24, 4, 128);
+        ROPE_REACH = b.comment("How long a Grapple Rope is, in blocks.").defineInRange("ropeReach", 32, 4, 128);
+        CHAIN_REACH = b.comment("How long a Chain Line is, in blocks.").defineInRange("chainLineReach", 48, 4, 128);
+        GRAPPLE_SHOTS = b.comment("Shots a Grapple Gun lasts.").defineInRange("grappleDurability", 750, 1, 100000);
+        VOID_GRAPPLE_SHOTS = b.comment("Shots a Voidstone Grapple Gun lasts.").defineInRange("voidGrappleDurability", 2000, 1, 100000);
         b.pop();
         b.push("void_link");
         VOID_LINK_LOADS = b.comment("Each Void Link keeps its own chunk loaded while both links of its pair are placed.").define("keepsChunkLoaded", true);

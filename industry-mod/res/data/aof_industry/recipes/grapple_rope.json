@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SSS",
+  "SDS",
+  "SSS"
+ ],
+ "key": {
+  "S": {
+   "tag": "forge:string"
+  },
+  "D": {
+   "tag": "forge:dyes/red"
+  }
+ },
+ "result": {
+  "item": "aof_industry:grapple_rope",
+  "count": 2
+ }
+}

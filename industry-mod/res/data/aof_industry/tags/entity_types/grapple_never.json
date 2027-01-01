@@ -1,0 +1,14 @@
+{
+ "replace": false,
+ "values": [
+  "minecraft:wither",
+  "minecraft:ender_dragon",
+  "minecraft:warden",
+  "minecraft:elder_guardian",
+  "minecraft:shulker",
+  {
+   "id": "#forge:bosses",
+   "required": false
+  }
+ ]
+}

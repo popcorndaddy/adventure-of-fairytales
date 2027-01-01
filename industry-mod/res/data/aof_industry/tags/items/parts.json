@@ -1,32 +1,36 @@
 {
-  "replace": false,
-  "values": [
-    {
-      "id": "#forge:plates",
-      "required": false
-    },
-    {
-      "id": "#forge:gears",
-      "required": false
-    },
-    {
-      "id": "#forge:wires",
-      "required": false
-    },
-    {
-      "id": "#forge:springs",
-      "required": false
-    },
-    "aof_industry:upgrade_frame",
-    "aof_industry:speed_upgrade",
-    "aof_industry:efficiency_upgrade",
-    "aof_industry:iron_plate",
-    "aof_industry:emberbrass_plate",
-    "aof_industry:moonsilver_plate",
-    "aof_industry:emberbrass_gear",
-    "aof_industry:moonsilver_spring",
-    "aof_industry:moonsilver_wire",
-    "#aof_industry:shapes",
-    "aof_industry:moonsilver_spool"
-  ]
+ "replace": false,
+ "values": [
+  {
+   "id": "#forge:plates",
+   "required": false
+  },
+  {
+   "id": "#forge:gears",
+   "required": false
+  },
+  {
+   "id": "#forge:wires",
+   "required": false
+  },
+  {
+   "id": "#forge:springs",
+   "required": false
+  },
+  "aof_industry:upgrade_frame",
+  "aof_industry:speed_upgrade",
+  "aof_industry:efficiency_upgrade",
+  "aof_industry:iron_plate",
+  "aof_industry:emberbrass_plate",
+  "aof_industry:moonsilver_plate",
+  "aof_industry:emberbrass_gear",
+  "aof_industry:moonsilver_spring",
+  "aof_industry:moonsilver_wire",
+  "#aof_industry:shapes",
+  "aof_industry:moonsilver_spool",
+  "aof_industry:clockwork",
+  "aof_industry:cinderite_chain",
+  "aof_industry:void_lens",
+  "aof_industry:voidstone_shard"
+ ]
 }

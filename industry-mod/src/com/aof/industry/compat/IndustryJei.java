@@ -44,6 +44,7 @@ public final class IndustryJei implements IModPlugin {
     public static final RecipeType<ChanceCategory.Roll> BRUSHING = RecipeType.create("aof_industry", "brushing_finds", ChanceCategory.Roll.class);
     public static final RecipeType<com.aof.industry.rune.RuneRitualRecipe> RUNE_RITUAL = RecipeType.create("aof_industry", "rune_ritual", com.aof.industry.rune.RuneRitualRecipe.class);
     public static final RecipeType<com.aof.industry.blueprint.BlueprintRecipe> BLUEPRINTS = RecipeType.create("aof_industry", "blueprint", com.aof.industry.blueprint.BlueprintRecipe.class);
+    public static final RecipeType<com.aof.industry.anvil.GearForgingRecipe> GEAR = RecipeType.create("aof_industry", "gear_forging", com.aof.industry.anvil.GearForgingRecipe.class);
     public static final RecipeType<com.aof.industry.anvil.HammeringRecipe> HAMMERING = RecipeType.create("aof_industry", "hammering", com.aof.industry.anvil.HammeringRecipe.class);
 
     @Override public ResourceLocation getPluginUid() { return new ResourceLocation("aof_industry", "jei"); }
@@ -52,7 +53,7 @@ public final class IndustryJei implements IModPlugin {
         r.addRecipeCategories(new PressCategory(r.getJeiHelpers().getGuiHelper(), PRESSING, Registry.MECHANICAL_PRESS.get(), "jei.aof_industry.pressing"),
                 new PressCategory(r.getJeiHelpers().getGuiHelper(), ALLOYING, Registry.ALLOY_CRUCIBLE.get(), "jei.aof_industry.alloying"),
                 new PressCategory(r.getJeiHelpers().getGuiHelper(), CRUSHING, Registry.CRUSHER.get(), "jei.aof_industry.crushing"),
-                new SiftCategory(r.getJeiHelpers().getGuiHelper()));
+                new GearCategory(r.getJeiHelpers().getGuiHelper()), new SiftCategory(r.getJeiHelpers().getGuiHelper()));
         r.addRecipeCategories(new HammerCategory(r.getJeiHelpers().getGuiHelper()));
         r.addRecipeCategories(new RitualCategory(r.getJeiHelpers().getGuiHelper()));
         r.addRecipeCategories(new BlueprintCategory(r.getJeiHelpers().getGuiHelper()));
@@ -67,6 +68,7 @@ public final class IndustryJei implements IModPlugin {
         if (level != null) r.addRecipes(CRUSHING, level.getRecipeManager().getAllRecipesFor(Registry.CRUSHING.get()));
         if (level != null) r.addRecipes(SIFTING, level.getRecipeManager().getAllRecipesFor(Registry.SIFTING.get()));
         r.addRecipes(HAMMERING, hammering(level));
+        if (level != null) r.addRecipes(GEAR, level.getRecipeManager().getAllRecipesFor(Registry.GEAR_FORGING.get()));
         if (level != null) r.addRecipes(RUNE_RITUAL, level.getRecipeManager().getAllRecipesFor(Registry.RUNE_RITUAL.get()));
         if (level != null) r.addRecipes(LOOSE, loose(level));
         r.addRecipes(BRUSHING, brushing());
@@ -113,7 +115,7 @@ public final class IndustryJei implements IModPlugin {
                 {"gathering_sigil", "sigil"}, {"plenty_sigil", "sigil"}, {"mending_sigil", "sigil"}, {"rune_core", "rune_core"}, {"core_pylon", "core_pylon"},
                 {"core_flagstone", "core_flagstone"}, {"rough_gem", "gem"}, {"cut_gem", "gem"}, {"polished_gem", "gem"}, {"radiant_gem", "gem"},
                 {"scrying_orb", "scrying_orb"}, {"quarry_controller", "quarry_controller"},
-                {"quarry_pillar", "quarry_pillar"}, {"moonsilver_quarry_pillar", "moonsilver_quarry_pillar"}, {"cinderite_quarry_pillar", "cinderite_quarry_pillar"}, {"voidstone_quarry_pillar", "voidstone_quarry_pillar"}, {"copper_tank", "tank"}, {"emberbrass_tank", "tank"}, {"moonsilver_tank", "tank"},
+                {"builders_wand", "builders_wand"}, {"grapple_gun", "grapple_gun"}, {"void_grapple_gun", "grapple_gun"}, {"grapple_rope", "grapple_rope"}, {"chain_line", "grapple_rope"}, {"tool_belt", "tool_belt"}, {"quarry_pillar", "quarry_pillar"}, {"moonsilver_quarry_pillar", "moonsilver_quarry_pillar"}, {"cinderite_quarry_pillar", "cinderite_quarry_pillar"}, {"voidstone_quarry_pillar", "voidstone_quarry_pillar"}, {"copper_tank", "tank"}, {"emberbrass_tank", "tank"}, {"moonsilver_tank", "tank"},
                 {"resonant_heart", "resonant_heart"}};
         for (String[] e : later) {
             var item = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation(com.aof.industry.Industry.MODID, e[0]));
@@ -193,7 +195,7 @@ public final class IndustryJei implements IModPlugin {
         r.addRecipeCatalyst(new ItemStack(Registry.CRUSHER.get()), CRUSHING);
         r.addRecipeCatalyst(new ItemStack(Registry.SIFTING_TABLE.get()), SIFTING);
         r.addRecipeCatalyst(new ItemStack(Registry.SIFTER.get()), SIFTING);
-        r.addRecipeCatalyst(new ItemStack(Registry.ARTIFICERS_ANVIL.get()), HAMMERING);
+        r.addRecipeCatalyst(new ItemStack(Registry.ARTIFICERS_ANVIL.get()), HAMMERING, GEAR);
         r.addRecipeCatalyst(new ItemStack(Registry.RUNE_TABLE.get()), RUNE_RITUAL);
         r.addRecipeCatalyst(new ItemStack(Registry.BLUEPRINT_TABLE.get()), BLUEPRINTS);
         r.addRecipeCatalyst(new ItemStack(Registry.RUNE_PEDESTAL.get()), RUNE_RITUAL);
@@ -242,6 +244,22 @@ public final class IndustryJei implements IModPlugin {
             String t = Component.translatable("jei.aof_industry.seconds", String.format("%.1f", r.time() / 20f)).getString();
             g.drawString(font, t, 59, 37, 0xFF808080, false);
         }
+    }
+
+    /** Gear made on the anvil: the parts as they lie, and the result. */
+    static final class GearCategory implements IRecipeCategory<com.aof.industry.anvil.GearForgingRecipe> {
+        private final IDrawable icon, arrow, hammer;
+        GearCategory(IGuiHelper g) { icon = g.createDrawableItemStack(new ItemStack(Registry.ARTIFICERS_ANVIL.get())); arrow = g.getRecipeArrow(); hammer = g.createDrawableItemStack(new ItemStack(Registry.ARTIFICERS_HAMMER.get())); }
+        @Override public RecipeType<com.aof.industry.anvil.GearForgingRecipe> getRecipeType() { return GEAR; }
+        @Override public Component getTitle() { return Component.translatable("jei.aof_industry.gear_forging"); }
+        @Override public IDrawable getIcon() { return icon; }
+        @Override public int getWidth() { return 120; }
+        @Override public int getHeight() { return 56; }
+        @Override public void setRecipe(IRecipeLayoutBuilder b, com.aof.industry.anvil.GearForgingRecipe r, IFocusGroup f) {
+            for (int i = 0; i < 9; i++) { int x = i % 3, y = i / 3; var s = b.addSlot(RecipeIngredientRole.INPUT, 2 + x * 18, 2 + y * 18).setStandardSlotBackground(); if (x < r.width() && y < r.height()) s.addIngredients(r.cells().get(y * r.width() + x)); }
+            b.addSlot(RecipeIngredientRole.OUTPUT, 97, 20).setOutputSlotBackground().addItemStack(r.result());
+        }
+        @Override public void draw(com.aof.industry.anvil.GearForgingRecipe r, IRecipeSlotsView v, GuiGraphics g, double mx, double my) { arrow.draw(g, 63, 20); hammer.draw(g, 67, 2); }
     }
 
     /** Crushed ore on the left; the cleaned ore and its nuggets on the right; the chance of a find underneath. */

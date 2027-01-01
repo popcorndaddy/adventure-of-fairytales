@@ -81,6 +81,17 @@ public class AnvilRenderer implements BlockEntityRenderer<ArtificersAnvilBlockEn
             double spread = 1 + (1 - squash) * 0.15;
             ingot(vc, ps, shape, squash, spread, 16 - drop, lit, overlay);
         }
+        // the parts of a piece of gear, each lying where its recipe has it; they jump a little under the hammer
+        if (!be.parts().isEmpty()) {
+            var r = com.aof.industry.anvil.AnvilResults.gear(be.getLevel(), be.parts()); int[] at = r == null ? null : r.fit(be.parts());
+            double drop = striking ? AnvilMotion.drop(dt) : 0;
+            if (at != null) for (int i = 0; i < at.length; i++) {
+                float x = 8 + (at[i] % r.width() - (r.width() - 1) / 2f) * 3.1f, z = 8 + (at[i] / r.width() - (r.height() - 1) / 2f) * 4.6f;
+                ps.pushPose(); ps.translate(x / 16, (16.25 - drop + i * 0.04) / 16, z / 16); ps.mulPose(Axis.XP.rotationDegrees(90)); ps.mulPose(Axis.ZP.rotationDegrees(180)); ps.scale(.3f, .3f, .3f);
+                Minecraft.getInstance().getItemRenderer().renderStatic(be.parts().get(i), net.minecraft.world.item.ItemDisplayContext.FIXED, light, overlay, ps, buf, be.getLevel(), i);
+                ps.popPose();
+            }
+        }
         // the flash where the hammer landed
         if (dt >= 0 && dt < 3) {
             float f = (float) AnvilMotion.flash(dt, be.strikeBeat);

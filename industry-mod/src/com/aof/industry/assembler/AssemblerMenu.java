@@ -165,7 +165,7 @@ public class AssemblerMenu extends AbstractContainerMenu {
         }
         List<Line> lines = new ArrayList<>(); boolean can = false;
         if (r != null && !result.isEmpty() && !noMachine) {
-            Planner.Plan<Item> plan = be.preview(result.getItem(), amount, recipe);
+            Planner.Plan<Item> plan = be.preview(result.getItem(), amount, recipe, player);
             can = plan.ok();
             plan.missing().forEach((k, n) -> lines.add(new Line(Cell.MISSING, new ItemStack(k), n)));
             Map<Item, Long> made = new LinkedHashMap<>();

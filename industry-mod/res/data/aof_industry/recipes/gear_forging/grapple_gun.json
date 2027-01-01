@@ -1,0 +1,23 @@
+{
+ "type": "aof_industry:gear_forging",
+ "category": "misc",
+ "pattern": [
+  "II ",
+  "IC ",
+  "  S"
+ ],
+ "key": {
+  "I": {
+   "tag": "forge:ingots/iron"
+  },
+  "C": {
+   "item": "aof_industry:clockwork"
+  },
+  "S": {
+   "tag": "forge:rods/wooden"
+  }
+ },
+ "result": {
+  "item": "aof_industry:grapple_gun"
+ }
+}

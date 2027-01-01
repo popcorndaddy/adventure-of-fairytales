@@ -15,6 +15,8 @@ public final class CuriosCompat {
     public static void init() {
         SpectaclesItem.inCurioSlot = p -> CuriosApi.getCuriosInventory(p)
                 .map(h -> h.findFirstCurio(Registry.INSPECTORS_SPECTACLES.get()).isPresent()).orElse(false);
+        com.aof.industry.gear.ToolBeltItem.worn = p -> CuriosApi.getCuriosInventory(p)
+                .map(h -> h.findFirstCurio(Registry.TOOL_BELT.get()).map(r -> r.stack()).orElse(net.minecraft.world.item.ItemStack.EMPTY)).orElse(net.minecraft.world.item.ItemStack.EMPTY);
         com.aof.industry.runecore.ScryingOrbItem.fromCurios = p -> CuriosApi.getCuriosInventory(p)
                 .map(h -> h.findFirstCurio(Registry.SCRYING_ORB.get()).map(r -> r.stack()).orElse(net.minecraft.world.item.ItemStack.EMPTY)).orElse(net.minecraft.world.item.ItemStack.EMPTY);
     }

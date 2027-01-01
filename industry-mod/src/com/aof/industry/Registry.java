@@ -414,6 +414,18 @@ public final class Registry {
     public static final RegistryObject<Item> PARTS_POUCH = ITEMS.register("parts_pouch", () -> new com.aof.industry.pouch.PartsPouchItem(false, new Item.Properties()));
     public static final RegistryObject<Item> VOID_POUCH = ITEMS.register("void_pouch", () -> new com.aof.industry.pouch.PartsPouchItem(true, new Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE)));
     public static final RegistryObject<Item> CLOCKWORK = item("clockwork"), CINDERITE_CHAIN = item("cinderite_chain"), VOID_LENS = item("void_lens");
+    // ---- gear (the full pass, batch 6): made on the anvil ----
+    public static final RegistryObject<Item> BUILDERS_WAND = ITEMS.register("builders_wand", () -> new com.aof.industry.gear.BuildersWandItem(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> GRAPPLE_GUN = ITEMS.register("grapple_gun", () -> new com.aof.industry.gear.GrappleGunItem(false, new Item.Properties()));
+    public static final RegistryObject<Item> VOID_GRAPPLE_GUN = ITEMS.register("void_grapple_gun", () -> new com.aof.industry.gear.GrappleGunItem(true, new Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE)));
+    public static final RegistryObject<Item> GRAPPLE_ROPE = ITEMS.register("grapple_rope", () -> new Item(new Item.Properties().stacksTo(16))), CHAIN_LINE = ITEMS.register("chain_line", () -> new Item(new Item.Properties().stacksTo(16).fireResistant()));
+    public static final RegistryObject<Item> TOOL_BELT = ITEMS.register("tool_belt", () -> new com.aof.industry.gear.ToolBeltItem(new Item.Properties()));
+    public static final RegistryObject<MenuType<com.aof.industry.gear.ToolBeltMenu>> TOOL_BELT_MENU = MENUS.register("tool_belt", () -> IForgeMenuType.create(com.aof.industry.gear.ToolBeltMenu::new));
+    private static final net.minecraftforge.registries.DeferredRegister<net.minecraft.world.item.enchantment.Enchantment> ENCHANTMENTS = net.minecraftforge.registries.DeferredRegister.create(net.minecraftforge.registries.ForgeRegistries.ENCHANTMENTS, Industry.MODID);
+    public static final RegistryObject<net.minecraft.world.item.enchantment.Enchantment> REACH = ENCHANTMENTS.register("reach", com.aof.industry.gear.GrappleGunItem.Reach::new), SWIFT_REEL = ENCHANTMENTS.register("swift_reel", com.aof.industry.gear.GrappleGunItem.SwiftReel::new);
+    public static final RegistryObject<net.minecraft.world.entity.EntityType<com.aof.industry.gear.GrappleHook>> GRAPPLE_HOOK = ENTITIES.register("grapple_hook",
+            () -> net.minecraft.world.entity.EntityType.Builder.<com.aof.industry.gear.GrappleHook>of(com.aof.industry.gear.GrappleHook::new, net.minecraft.world.entity.MobCategory.MISC)
+                    .sized(0.25f, 0.25f).noSave().clientTrackingRange(8).updateInterval(2).build("grapple_hook"));
     // ---- Void Links (the full pass, batch 5) ----
     public static final RegistryObject<Block> VOID_LINK = block("void_link", () -> new com.aof.industry.voidlink.VoidLinkBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(0.8f, 6f).sound(SoundType.AMETHYST).noOcclusion().lightLevel(x -> 6).pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)),
@@ -428,6 +440,8 @@ public final class Registry {
             () -> RecipeType.simple(new ResourceLocation(Industry.MODID, "pressing")));
     public static final RegistryObject<RecipeSerializer<com.aof.industry.machine.TierUpgradeRecipe>> TIER_UPGRADE_SERIALIZER = SERIALIZERS.register("tier_upgrade",
             com.aof.industry.machine.TierUpgradeRecipe.Serializer::new);
+    public static final RegistryObject<RecipeType<com.aof.industry.anvil.GearForgingRecipe>> GEAR_FORGING = RECIPE_TYPES.register("gear_forging", () -> RecipeType.simple(new ResourceLocation(Industry.MODID, "gear_forging")));
+    public static final RegistryObject<RecipeSerializer<com.aof.industry.anvil.GearForgingRecipe>> GEAR_FORGING_SERIALIZER = SERIALIZERS.register("gear_forging", com.aof.industry.anvil.GearForgingRecipe.Serializer::new);
     public static final RegistryObject<RecipeType<com.aof.industry.anvil.HammeringRecipe>> HAMMERING = RECIPE_TYPES.register("hammering",
             () -> RecipeType.simple(new ResourceLocation(Industry.MODID, "hammering")));
     public static final RegistryObject<RecipeSerializer<com.aof.industry.anvil.HammeringRecipe>> HAMMERING_SERIALIZER =
@@ -497,6 +511,7 @@ public final class Registry {
     }
 
     public static void init(IEventBus bus) {
+        ENCHANTMENTS.register(bus);
         com.aof.industry.compat.Molten.register(bus);     // before BLOCKS and ITEMS, which carry its blocks and buckets
         com.aof.industry.resonance.ResonanceFluid.init();          // Resonance itself, in the same registers
         com.aof.industry.resonance.RawResonance.register(bus);   // the same for Raw Resonance

@@ -15,6 +15,7 @@ public final class ClientSetup {
     public static void init(IEventBus modBus) {
         modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(() -> {
             MenuScreens.register(Registry.POUCH_MENU.get(), PouchScreen::new);
+            MenuScreens.register(Registry.TOOL_BELT_MENU.get(), ToolBeltScreen::new); GearClient.looks();
             MenuScreens.register(Registry.ASSEMBLER_MENU.get(), AssemblerScreen::new);
             MenuScreens.register(Registry.CORE_MENU.get(), CoreScreen::new);
             MenuScreens.register(Registry.QUARRY_MENU.get(), QuarryScreen::new);
@@ -39,6 +40,7 @@ public final class ClientSetup {
             e.registerBlockEntityRenderer(Registry.RECLAIMER_BE.get(), ReclaimerRenderer::new);
             e.registerBlockEntityRenderer(Registry.MIXING_VAT_BE.get(), MixingVatRenderer::new);
             e.registerEntityRenderer(Registry.CHEST_FILTER.get(), ChestFilterRenderer::new);
+            e.registerEntityRenderer(Registry.GRAPPLE_HOOK.get(), GrappleRenderer::new);
             e.registerEntityRenderer(Registry.SIGIL_MARK.get(), SigilMarkRenderer::new);
             e.registerBlockEntityRenderer(Registry.ALLOY_CRUCIBLE_BE.get(), CrucibleRenderer::new);
             e.registerBlockEntityRenderer(Registry.CRUSHER_BE.get(), OreRenderers.Crusher::new);
@@ -77,14 +79,15 @@ public final class ClientSetup {
             for (var r : CoreRenderers.RINGS_DIM) for (var m : r) e.register(m);
             for (var m : CoreRenderers.GEMS) e.register(m);
             e.register(CoreRenderers.CRYSTAL); e.register(CoreRenderers.SHARD);
-            e.register(QuarryRenderer.GEM);
+            e.register(QuarryRenderer.GEM); e.register(GrappleRenderer.CLAW); e.register(GrappleRenderer.VOID_CLAW);
         });
         modBus.addListener((net.minecraftforge.client.event.RegisterParticleProvidersEvent e) ->
                 { e.registerSpriteSet(Registry.ANVIL_SPARK.get(), AnvilSparkParticle.Provider::new); e.registerSpriteSet(Registry.RUNE_SMOKE.get(), RuneSmokeParticle.Provider::new);
                   e.registerSpriteSet(Registry.VAT_SMOKE.get(), VatSmokeParticle.Provider::new); });
         modBus.addListener((net.minecraftforge.client.event.RegisterColorHandlersEvent.Item e) ->
                 e.register((s, i) -> i == 1 ? com.aof.industry.voidlink.VoidLinkItem.colour(s).getFireworkColor() : -1, Registry.VOID_LINK.get()));   // the pair's ring
-        modBus.addListener(OrbKeys::register);
+        modBus.addListener(OrbKeys::register); modBus.addListener(GearClient::keys);
+        MinecraftForge.EVENT_BUS.addListener(GearClient::tick); MinecraftForge.EVENT_BUS.addListener(GearClient::scroll); MinecraftForge.EVENT_BUS.addListener(GearClient::outline);
         MinecraftForge.EVENT_BUS.addListener(OrbKeys::tick);
         MinecraftForge.EVENT_BUS.addListener(BeltPreview::render);
         MinecraftForge.EVENT_BUS.addListener(WrenchOverlay::tick);

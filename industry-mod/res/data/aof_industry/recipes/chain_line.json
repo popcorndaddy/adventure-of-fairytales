@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "CCC",
+  "CRC",
+  "CCC"
+ ],
+ "key": {
+  "C": {
+   "item": "aof_industry:cinderite_chain"
+  },
+  "R": {
+   "item": "aof_industry:grapple_rope"
+  }
+ },
+ "result": {
+  "item": "aof_industry:chain_line"
+ }
+}

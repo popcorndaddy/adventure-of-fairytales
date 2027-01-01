@@ -141,7 +141,22 @@ public class AssemblerBlockEntity extends BlockEntity implements net.minecraft.w
     static boolean plain(ItemStack s) { return !s.isEmpty() && !s.hasTag(); }
 
     /** Plans a request now, for the screen's Have / Need / Missing grid. */
-    public Planner.Plan<Item> preview(Item item, int amount, ResourceLocation recipe) { return planner(item, recipe).plan(stock(), item, amount); }
+    public Planner.Plan<Item> preview(Item item, int amount, ResourceLocation recipe) { return preview(item, amount, recipe, null); }
+    /** With a player, the parts in the pouches they carry count too. */
+    public Planner.Plan<Item> preview(Item item, int amount, ResourceLocation recipe, Player who) {
+        Map<Item, Long> m = stock(); if (who != null) com.aof.industry.pouch.Pouches.stock(who).forEach((k, n) -> m.merge(k, n, Long::sum));
+        return planner(item, recipe).plan(m, item, amount);
+    }
+    /** Moves the parts this request needs, and storage hasn't got, from the player's pouches into storage. */
+    private void fromPouches(Item item, int amount, ResourceLocation recipe, Player who) {
+        if (com.aof.industry.pouch.Pouches.stock(who).isEmpty()) return;
+        Map<Item, Long> own = stock(); var plan = preview(item, amount, recipe, who); if (!plan.ok()) return;
+        plan.uses().forEach((k, n) -> {
+            long short_ = n - own.getOrDefault(k, 0L); if (short_ <= 0) return;
+            ItemStack got = com.aof.industry.pouch.Pouches.take(who, s -> s.is(k) && !s.hasTag(), (int) Math.min(short_, 4096));
+            while (!got.isEmpty()) { ItemStack one = got.split(got.getMaxStackSize()), left = storage().put(one, false); if (!left.isEmpty()) who.getInventory().placeItemBackInInventory(left); }
+        });
+    }
     /** A planner that tries the recipe the player picked first for the item itself (any recipe for the parts). */
     private Planner<Item> planner(Item target, ResourceLocation recipe) {
         Planner.Book<Item> book = book();
@@ -202,6 +217,7 @@ public class AssemblerBlockEntity extends BlockEntity implements net.minecraft.w
     public boolean request(Item item, int amount, Player who) { return request(item, amount, null, who); }
     public boolean request(Item item, int amount, ResourceLocation recipe, Player who) {
         if (queue.size() >= QUEUE || amount <= 0 || book().making(item).isEmpty()) return false;
+        fromPouches(item, Math.min(amount, AssemblerMenu.MOST), recipe, who);
         queue.add(new Request(item, Math.min(amount, AssemblerMenu.MOST), recipe, who.getUUID()));
         setChanged(); sync(); return true;
     }

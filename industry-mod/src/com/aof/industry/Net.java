@@ -36,7 +36,20 @@ public final class Net {
         CHANNEL.registerMessage(15, QuarryIgnore.class, QuarryIgnore::write, QuarryIgnore::new, QuarryIgnore::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(16, BeltCut.class, BeltCut::write, BeltCut::new, BeltCut::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(17, BlueprintView.class, BlueprintView::write, BlueprintView::new, BlueprintView::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(19, WandSize.class, WandSize::write, WandSize::new, WandSize::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(20, BeltPick.class, BeltPick::write, BeltPick::new, BeltPick::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(18, BlueprintAct.class, BlueprintAct::write, BlueprintAct::new, BlueprintAct::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+    }
+    /** The Builder's Wand's sneak-scroll, and the Tool Belt's wheel. */
+    public record WandSize(int by) {
+        WandSize(FriendlyByteBuf b) { this(b.readByte()); }
+        void write(FriendlyByteBuf b) { b.writeByte(by); }
+        void handle(Supplier<NetworkEvent.Context> c) { c.get().enqueueWork(() -> { var p = c.get().getSender(); if (p != null) com.aof.industry.gear.BuildersWandItem.step(p, by); }); c.get().setPacketHandled(true); }
+    }
+    public record BeltPick(int i) {
+        BeltPick(FriendlyByteBuf b) { this(b.readByte()); }
+        void write(FriendlyByteBuf b) { b.writeByte(i); }
+        void handle(Supplier<NetworkEvent.Context> c) { c.get().enqueueWork(() -> { var p = c.get().getSender(); if (p != null && !p.isSpectator()) com.aof.industry.gear.ToolBeltItem.swap(p, i); }); c.get().setPacketHandled(true); }
     }
     public static void toServer(Object m) { CHANNEL.sendToServer(m); }
     public static void to(ServerPlayer p, Object m) { CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), m); }

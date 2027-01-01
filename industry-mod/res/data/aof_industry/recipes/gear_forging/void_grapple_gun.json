@@ -1,0 +1,20 @@
+{
+ "type": "aof_industry:gear_forging",
+ "category": "misc",
+ "pattern": [
+  " V ",
+  "VGV",
+  " V "
+ ],
+ "key": {
+  "V": {
+   "item": "aof_industry:voidstone_shard"
+  },
+  "G": {
+   "item": "aof_industry:grapple_gun"
+  }
+ },
+ "result": {
+  "item": "aof_industry:void_grapple_gun"
+ }
+}

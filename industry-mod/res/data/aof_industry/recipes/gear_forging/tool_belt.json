@@ -1,0 +1,20 @@
+{
+ "type": "aof_industry:gear_forging",
+ "category": "misc",
+ "pattern": [
+  "LLL",
+  "L L",
+  "LIL"
+ ],
+ "key": {
+  "L": {
+   "tag": "forge:leather"
+  },
+  "I": {
+   "tag": "forge:ingots/iron"
+  }
+ },
+ "result": {
+  "item": "aof_industry:tool_belt"
+ }
+}
