@@ -17,7 +17,7 @@ import java.util.function.Supplier;
 /** The mod's own messages between the game and the server. */
 public final class Net {
     private Net() {}
-    private static final String VERSION = "6";
+    private static final String VERSION = "7";
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(new ResourceLocation(Industry.MODID, "main"), () -> VERSION, VERSION::equals, VERSION::equals);
 
     static void init() {
@@ -38,7 +38,27 @@ public final class Net {
         CHANNEL.registerMessage(17, BlueprintView.class, BlueprintView::write, BlueprintView::new, BlueprintView::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(19, WandSize.class, WandSize::write, WandSize::new, WandSize::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(20, BeltPick.class, BeltPick::write, BeltPick::new, BeltPick::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(21, Written.class, Written::write, Written::new, Written::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(18, BlueprintAct.class, BlueprintAct::write, BlueprintAct::new, BlueprintAct::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+    }
+    /** A letter sealed, or a Sticky Note written, in the hand it's in. */
+    public record Written(net.minecraft.world.InteractionHand hand, String to, String text) {
+        Written(FriendlyByteBuf b) { this(b.readEnum(net.minecraft.world.InteractionHand.class), b.readUtf(64), b.readUtf(com.aof.industry.mail.LetterItem.LONGEST)); }
+        void write(FriendlyByteBuf b) { b.writeEnum(hand); b.writeUtf(to, 64); b.writeUtf(text, com.aof.industry.mail.LetterItem.LONGEST); }
+        void handle(Supplier<NetworkEvent.Context> c) {
+            c.get().enqueueWork(() -> { var p = c.get().getSender(); if (p != null) write(p, hand, to, text); }); c.get().setPacketHandled(true);
+        }
+        public static void write(net.minecraft.world.entity.player.Player p, net.minecraft.world.InteractionHand hand, String to, String text) {
+            var s = p.getItemInHand(hand);
+            if (s.is(Registry.LETTER.get()) && !com.aof.industry.mail.LetterItem.written(s) && !to.isBlank() && !text.isBlank()) {
+                var sealed = com.aof.industry.mail.LetterItem.write(to.trim(), p.getGameProfile().getName(), text); if (!p.getAbilities().instabuild) s.shrink(1);
+                if (p.getItemInHand(hand).isEmpty()) p.setItemInHand(hand, sealed); else net.minecraftforge.items.ItemHandlerHelper.giveItemToPlayer(p, sealed);
+                p.level().playSound(null, p.blockPosition(), net.minecraft.sounds.SoundEvents.BOOK_PAGE_TURN, net.minecraft.sounds.SoundSource.PLAYERS, 1, 1);
+            } else if (s.is(Registry.STICKY_NOTE.get())) {                                       // one of the stack is written on
+                String t = text.length() > com.aof.industry.board.Stickers.Note.LONGEST ? text.substring(0, com.aof.industry.board.Stickers.Note.LONGEST) : text; var one = s.copyWithCount(1);
+                if (t.isBlank()) { one.removeTagKey("Text"); } else one.getOrCreateTag().putString("Text", t); if (s.getCount() == 1) p.setItemInHand(hand, one); else { s.shrink(1); net.minecraftforge.items.ItemHandlerHelper.giveItemToPlayer(p, one); }
+            }
+        }
     }
     /** The Builder's Wand's sneak-scroll, and the Tool Belt's wheel. */
     public record WandSize(int by) {

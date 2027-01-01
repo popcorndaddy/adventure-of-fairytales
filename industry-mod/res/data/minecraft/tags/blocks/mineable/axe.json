@@ -24,6 +24,8 @@
   "aof_industry:bin_controller",
   "aof_industry:wall_clock",
   "aof_industry:tool_rack",
-  "aof_industry:rain_barrel"
+  "aof_industry:rain_barrel",
+  "aof_industry:mailbox",
+  "aof_industry:pin_board"
  ]
 }

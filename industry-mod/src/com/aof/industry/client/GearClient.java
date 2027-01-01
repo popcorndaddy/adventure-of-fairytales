@@ -30,6 +30,8 @@ public final class GearClient {
     public static void keys(RegisterKeyMappingsEvent e) { e.register(BELT); }
     public static void looks() {
         ItemProperties.register(Registry.MUSIC_BOX.get(), new ResourceLocation("aof_industry", "loaded"), (s, w, who, seed) -> com.aof.industry.music.MusicBoxItem.cylinder(s).isEmpty() ? 0 : 1);
+        ItemProperties.register(Registry.STICKY_NOTE.get(), new ResourceLocation("aof_industry", "dyed"), (s, w, who, seed) -> s.getTag() != null && s.getTag().contains("Color") ? 1 : 0);
+        ItemProperties.register(Registry.STICKER.get(), new ResourceLocation("aof_industry", "shape"), (s, w, who, seed) -> com.aof.industry.board.Stickers.Shape.shape(s) / 8f);
         for (var l : Registry.SKY_LANTERNS) ItemProperties.register(l.get().asItem(), new ResourceLocation("aof_industry", "color"), (t, w, who, seed) -> com.aof.industry.decor.Pieces.LanternItem.colour(t).getId() / 16f);
         for (var g : new net.minecraft.world.item.Item[]{Registry.GRAPPLE_GUN.get(), Registry.VOID_GRAPPLE_GUN.get()})
             ItemProperties.register(g, new ResourceLocation("aof_industry", "loaded"), (s, l, who, seed) -> !(who instanceof Player p) || !GrappleGunItem.rope(p).isEmpty() && GrappleGunItem.out(p) == null ? 1 : 0);

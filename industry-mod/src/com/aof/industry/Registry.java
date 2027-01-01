@@ -459,6 +459,15 @@ public final class Registry {
     static { for (String n : com.aof.industry.tea.TeaItem.KINDS.keySet()) TEAS.put(n, ITEMS.register(n + "_tea", () -> new com.aof.industry.tea.TeaItem(n, new Item.Properties()))); }
     public static final RegistryObject<RecipeType<com.aof.industry.tea.TeaRecipe>> TEA = RECIPE_TYPES.register("tea", () -> RecipeType.simple(new ResourceLocation(Industry.MODID, "tea")));
     public static final RegistryObject<RecipeSerializer<com.aof.industry.tea.TeaRecipe>> TEA_SERIALIZER = SERIALIZERS.register("tea", com.aof.industry.tea.TeaRecipe.Serializer::new);
+    // post and the Pin Board
+    public static final RegistryObject<Item> LETTER = ITEMS.register("letter", () -> new com.aof.industry.mail.LetterItem(new Item.Properties().stacksTo(16)));
+    public static final RegistryObject<Block> MAILBOX = block("mailbox", () -> new com.aof.industry.mail.MailboxBlock(wooden().strength(2f)));
+    public static final RegistryObject<BlockEntityType<com.aof.industry.mail.MailboxBlock.Entity>> MAILBOX_BE = BLOCK_ENTITIES.register("mailbox", () -> BlockEntityType.Builder.of(com.aof.industry.mail.MailboxBlock.Entity::new, MAILBOX.get()).build(null));
+    public static final RegistryObject<Block> PIN_BOARD = block("pin_board", () -> new com.aof.industry.board.PinBoardBlock(wooden().strength(1f).noCollission()));
+    public static final RegistryObject<BlockEntityType<com.aof.industry.board.PinBoardBlock.Entity>> PIN_BOARD_BE = BLOCK_ENTITIES.register("pin_board", () -> BlockEntityType.Builder.of(com.aof.industry.board.PinBoardBlock.Entity::new, PIN_BOARD.get()).build(null));
+    public static final RegistryObject<Item> STICKER_BASE = item("sticker_base"), STICKER = ITEMS.register("sticker", () -> new com.aof.industry.board.Stickers.Shape(new Item.Properties())),
+            PICTURE_STICKER = ITEMS.register("picture_sticker", () -> new com.aof.industry.board.Stickers.Picture(new Item.Properties())), STICKY_NOTE = ITEMS.register("sticky_note", () -> new com.aof.industry.board.Stickers.Note(new Item.Properties()));
+    public static final RegistryObject<RecipeSerializer<com.aof.industry.board.Stickers.Make>> STICKER_MAKING = SERIALIZERS.register("sticker_making", () -> new net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer<>(com.aof.industry.board.Stickers.Make::new));
     /** One for each place, and the mod whose world it shows ("" for vanilla's). */
     public static final java.util.Map<String, String> GLOBE_PLACES = com.aof.industry.decor.Decor.globes();
     public static final java.util.Map<String, RegistryObject<Block>> GLOBES = new java.util.LinkedHashMap<>();
@@ -532,7 +541,7 @@ public final class Registry {
     public static final RegistryObject<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.aof_industry"))
             .icon(() -> new ItemStack(MOONSILVER_INGOT.get()))
-            .displayItems((params, out) -> ITEMS.getEntries().forEach(e -> { if (e == WORKSHOP_NOTES) for (var k : com.aof.industry.discovery.Workshops.Kind.values()) out.accept(com.aof.industry.discovery.WorkshopNotesItem.of(k)); else if (GLOBES.entrySet().stream().anyMatch(g -> g.getValue().getId().equals(e.getId()) && !GLOBE_PLACES.get(g.getKey()).isEmpty() && !net.minecraftforge.fml.ModList.get().isLoaded(GLOBE_PLACES.get(g.getKey())))) { } else if (e != BLUEPRINT && !Registry.CUT.contains(e)) out.accept(e.get()); }))   // a Blueprint needs a building on it
+            .displayItems((params, out) -> ITEMS.getEntries().forEach(e -> { if (e == WORKSHOP_NOTES) for (var k : com.aof.industry.discovery.Workshops.Kind.values()) out.accept(com.aof.industry.discovery.WorkshopNotesItem.of(k)); else if (e == PICTURE_STICKER) { } else if (GLOBES.entrySet().stream().anyMatch(g -> g.getValue().getId().equals(e.getId()) && !GLOBE_PLACES.get(g.getKey()).isEmpty() && !net.minecraftforge.fml.ModList.get().isLoaded(GLOBE_PLACES.get(g.getKey())))) { } else if (e != BLUEPRINT && !Registry.CUT.contains(e)) out.accept(e.get()); }))   // a Blueprint needs a building on it
             .build());
 
     // ---- cut in the full pass: only what's left of them in old worlds (cut/CutBlock) ----

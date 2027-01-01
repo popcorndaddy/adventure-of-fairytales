@@ -1,0 +1,1 @@
+{"parent": "minecraft:item/generated", "textures": {"layer0": "aof_industry:item/sticky_note"}, "overrides": [{"predicate": {"aof_industry:dyed": 1}, "model": "aof_industry:item/sticky_note_dyed"}]}

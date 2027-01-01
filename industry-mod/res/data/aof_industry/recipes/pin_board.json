@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PPP",
+  "PNP"
+ ],
+ "key": {
+  "P": {
+   "item": "aof_industry:particle_board"
+  },
+  "N": {
+   "tag": "forge:nuggets/iron"
+  }
+ },
+ "result": {
+  "item": "aof_industry:pin_board",
+  "count": 2
+ }
+}

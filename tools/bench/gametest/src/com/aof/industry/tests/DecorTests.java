@@ -139,4 +139,32 @@ public class DecorTests {
         held[0] = new ItemStack(Registry.CYLINDERS.get("cinder").get()); box.overrideOtherStackedOnMe(held[0], slot, net.minecraft.world.inventory.ClickAction.SECONDARY, who, cursor); is(held[0].is(cog.getItem()), "swapped");
         who.setItemInHand(InteractionHand.MAIN_HAND, box); box.use(h.getLevel(), who, InteractionHand.MAIN_HAND); is(com.aof.industry.music.MusicBoxItem.playing(box) == null && !com.aof.industry.music.MusicBoxItem.cylinder(box).isEmpty(), "stopped"); who.setShiftKeyDown(true); box.use(h.getLevel(), who, InteractionHand.MAIN_HAND); who.setShiftKeyDown(false); is(!box.hasTag() && who.getInventory().countItem(Registry.CYLINDERS.get("cinder").get()) == 1, "and out"); h.succeed();
     }
+    @InGame(ticks = 160)
+    public static void lettersComeToTheirMailbox(GameTestHelper h) {
+        var l = h.getLevel(); h.setBlock(at(2, 0, 2), Blocks.STONE); h.setBlock(at(4, 0, 2), Blocks.STONE); var p = hand(h, new ItemStack(Registry.MAILBOX.get(), 2)); String me = p.getGameProfile().getName();
+        place(h, p, at(2, 0, 2), Direction.UP, .5, 1, .5, 0); place(h, p, at(4, 0, 2), Direction.UP, .5, 1, .5, 0); com.aof.industry.mail.MailboxBlock.Entity first = be(h, at(2, 1, 2)), mine = be(h, at(4, 1, 2)); is(mine.owner.equals(p.getUUID()), "it's yours");
+        p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Registry.LETTER.get(), 2)); com.aof.industry.Net.Written.write(p, InteractionHand.MAIN_HAND, me, "Meet me at the old workshop.");
+        int at = -1; for (int i = 0; i < 36; i++) if (com.aof.industry.mail.LetterItem.written(p.getInventory().getItem(i))) at = i; is(at >= 0 && p.getMainHandItem().getCount() == 1, "one of the two is sealed"); ItemStack letter = p.getInventory().removeItemNoUpdate(at);
+        int was = com.aof.industry.ServerConfig.POST_SECONDS.get(); com.aof.industry.ServerConfig.POST_SECONDS.set(2); p.setItemInHand(InteractionHand.MAIN_HAND, letter); click(h, p, at(2, 1, 2), Direction.NORTH, .5, .7, .1); com.aof.industry.ServerConfig.POST_SECONDS.set(was); is(p.getMainHandItem().isEmpty(), "posted in any box");
+        h.runAfterDelay(20, () -> is(mine.post.isEmpty(), "it takes a while"));
+        h.runAfterDelay(130, () -> { is(mine.post.size() == 1 && first.post.isEmpty() && h.getBlockState(at(4, 1, 2)).getValue(com.aof.industry.mail.MailboxBlock.FLAG), "the flag's up on the last one put up"); click(h, p, at(4, 1, 2), Direction.NORTH, .5, .7, .1);
+            is(com.aof.industry.mail.LetterItem.get(p.getInventory().getItem(p.getInventory().findSlotMatchingItem(com.aof.industry.mail.LetterItem.write(me, me, "Meet me at the old workshop."))), "Text").startsWith("Meet me") && !h.getBlockState(at(4, 1, 2)).getValue(com.aof.industry.mail.MailboxBlock.FLAG), "taken, and the flag's down"); h.setBlock(at(4, 1, 2), Blocks.AIR); is(!com.aof.industry.mail.PostOffice.of(l.getServer()).has(me), "no box, no post"); h.succeed(); });
+    }
+    @InGame(ticks = 20)
+    public static void thePinBoardHoldsThings(GameTestHelper h) {
+        for (int x = 1; x < 5; x++) for (int y = 1; y < 3; y++) h.setBlock(at(x, y, 4), Blocks.STONE); BlockState b = Registry.PIN_BOARD.get().defaultBlockState(); h.setBlock(at(2, 1, 3), b); h.setBlock(at(3, 1, 3), b);
+        h.getLevel().updateNeighborsAt(h.absolutePos(at(2, 1, 3)), Blocks.STONE); BlockState s = h.getBlockState(at(2, 1, 3)); is(s.getValue(com.aof.industry.board.PinBoardBlock.LEFT) && !s.getValue(com.aof.industry.board.PinBoardBlock.RIGHT), "joined on your left: " + s);
+        com.aof.industry.board.PinBoardBlock.Entity e = be(h, at(2, 1, 3)); ItemStack sword = new ItemStack(Items.IRON_SWORD); sword.setDamageValue(9); var p = hand(h, sword); click(h, p, at(2, 1, 3), Direction.NORTH, .25, .75, .88); is(e.pins.size() == 1 && Math.abs(e.pins.get(0).x() - 12) < .1 && Math.abs(e.pins.get(0).y() - 12) < .1 && p.getMainHandItem().isEmpty(), "pinned where you point: " + e.pins);
+        p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Registry.STICKY_NOTE.get())); com.aof.industry.Net.Written.write(p, InteractionHand.MAIN_HAND, "", "Buy more bees"); is(com.aof.industry.board.Stickers.Note.text(p.getMainHandItem()).equals("Buy more bees"), "written"); click(h, p, at(2, 1, 3), Direction.NORTH, .7, .3, .88); is(e.pins.size() == 2, "and stuck on");
+        p.setShiftKeyDown(true); click(h, p, at(2, 1, 3), Direction.NORTH, .27, .72, .88); p.setShiftKeyDown(false); is(p.getMainHandItem().getDamageValue() == 9 && e.pins.size() == 1, "and off again"); h.setBlock(at(2, 1, 4), Blocks.AIR); is(h.getBlockState(at(2, 1, 3)).isAir() && !h.getBlockState(at(3, 1, 3)).getValue(com.aof.industry.board.PinBoardBlock.RIGHT), "falls with its wall");
+        h.runAfterDelay(5, () -> { h.assertItemEntityCountIs(Registry.STICKY_NOTE.get(), at(2, 1, 3), 3, 1); h.succeed(); });
+    }
+    @InGame(ticks = 20)
+    public static void stickersAreMadeOfAnything(GameTestHelper h) {
+        var l = h.getLevel(); var grid = new net.minecraft.world.inventory.TransientCraftingContainer(new net.minecraft.world.inventory.AbstractContainerMenu(null, 0) { public ItemStack quickMoveStack(net.minecraft.world.entity.player.Player q, int i) { return ItemStack.EMPTY; } public boolean stillValid(net.minecraft.world.entity.player.Player q) { return true; } }, 3, 3);
+        var type = net.minecraft.world.item.crafting.RecipeType.CRAFTING; grid.setItem(0, new ItemStack(Registry.STICKER_BASE.get())); grid.setItem(1, new ItemStack(Items.NETHER_STAR)); var r = l.getRecipeManager().getRecipeFor(type, grid, l).orElse(null);
+        is(r != null && com.aof.industry.board.Stickers.Picture.shown(r.assemble(grid, l.registryAccess())).is(Items.NETHER_STAR) && r.getRemainingItems(grid).get(1).is(Items.NETHER_STAR), "a picture of it, and it stays");
+        grid.setItem(1, new ItemStack(Items.BLUE_DYE)); r = l.getRecipeManager().getRecipeFor(type, grid, l).orElse(null); is(r != null && r.assemble(grid, l.registryAccess()).is(Registry.STICKER.get()) && com.aof.industry.board.Stickers.colour(r.assemble(grid, l.registryAccess()), DyeColor.RED) == DyeColor.BLUE && r.getRemainingItems(grid).get(1).isEmpty(), "a blue one with blue dye");
+        grid.setItem(1, new ItemStack(Items.PAPER)); r = l.getRecipeManager().getRecipeFor(type, grid, l).orElse(null); is(r != null && r.assemble(grid, l.registryAccess()).is(Registry.STICKY_NOTE.get()), "a note with paper"); h.succeed();
+    }
 }

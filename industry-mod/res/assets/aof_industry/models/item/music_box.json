@@ -1,14 +1,1 @@
-{
- "parent": "minecraft:item/generated",
- "textures": {
-  "layer0": "aof_industry:item/music_box_open"
- },
- "overrides": [
-  {
-   "predicate": {
-    "aof_industry:loaded": 1
-   },
-   "model": "aof_industry:item/music_box_closed"
-  }
- ]
-}
+{"parent": "minecraft:item/generated", "textures": {"layer0": "aof_industry:item/music_box_open"}, "overrides": [{"predicate": {"aof_industry:loaded": 1}, "model": "aof_industry:item/music_box_closed"}]}

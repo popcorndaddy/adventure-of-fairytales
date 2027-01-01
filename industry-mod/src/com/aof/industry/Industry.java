@@ -27,6 +27,7 @@ public final class Industry {
         MinecraftForge.EVENT_BUS.addListener(com.aof.industry.ore.SiftingTableBlock::brushing);
         MinecraftForge.EVENT_BUS.addListener(com.aof.industry.bin.BinBlock::leftClick);
         MinecraftForge.EVENT_BUS.addListener(DebugCommand::register);
+        MinecraftForge.EVENT_BUS.addListener(com.aof.industry.mail.PostOffice::tick);
         MinecraftForge.EVENT_BUS.addListener(com.aof.industry.discovery.Workshops::takeNotes);
         MinecraftForge.EVENT_BUS.addListener(com.aof.industry.discovery.Artificers::trades);
         MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.village.WandererTradesEvent e) -> e.getRareTrades().add((v, r) -> {           // a cylinder, never the Old one

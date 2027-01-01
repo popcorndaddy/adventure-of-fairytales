@@ -48,6 +48,7 @@ public final class ClientSetup {
             e.registerBlockEntityRenderer(Registry.HARVESTER_BE.get(), c -> new FarmRenderers.Reel<>(FarmRenderers.REEL, 7, 4));
             e.registerBlockEntityRenderer(Registry.TREE_FELLER_BE.get(), c -> new FarmRenderers.Reel<>(FarmRenderers.BLADE, 12, 8));
             e.registerBlockEntityRenderer(Registry.RANCHER_BE.get(), FarmRenderers.Shears::new); e.registerBlockEntityRenderer(Registry.SPRINKLER_BE.get(), FarmRenderers.Sprinkler::new);
+            e.registerBlockEntityRenderer(Registry.PIN_BOARD_BE.get(), PinBoardRenderer::new);
             e.registerBlockEntityRenderer(Registry.WALL_CLOCK_BE.get(), PieceRenderers.Clock::new); e.registerBlockEntityRenderer(Registry.TOOL_RACK_BE.get(), PieceRenderers.Rack::new);
             e.registerBlockEntityRenderer(Registry.SIFTER_BE.get(), OreRenderers.Sifter::new);
             e.registerBlockEntityRenderer(Registry.SIFTING_TABLE_BE.get(), OreRenderers.Table::new);
@@ -79,6 +80,7 @@ public final class ClientSetup {
             for (var m : OreRenderers.MODELS) e.register(m);
             for (var m : FarmRenderers.MODELS) e.register(m);
             for (var m : PieceRenderers.MODELS) e.register(m);
+            e.register(PinBoardRenderer.PIN); e.register(PictureStickerRenderer.BACK);
             for (var m : BinRenderers.models()) e.register(m);
             e.register(FilterRenderer.GRATE);
             e.register(AttunerRenderer.RING); e.register(AttunerRenderer.CRYSTAL);
@@ -94,7 +96,10 @@ public final class ClientSetup {
         modBus.addListener((net.minecraftforge.client.event.RegisterColorHandlersEvent.Item e) ->
                 e.register((s, i) -> i == 1 ? com.aof.industry.voidlink.VoidLinkItem.colour(s).getFireworkColor() : -1, Registry.VOID_LINK.get()));   // the pair's ring
         modBus.addListener(OrbKeys::register); modBus.addListener(GearClient::keys);
-        MinecraftForge.EVENT_BUS.addListener(MusicBoxPlayer::tick);
+        MinecraftForge.EVENT_BUS.addListener(MusicBoxPlayer::tick); MinecraftForge.EVENT_BUS.addListener(PinBoardRenderer::read);
+        modBus.addListener((net.minecraftforge.client.event.RegisterColorHandlersEvent.Item e) -> {                                            // the dye on a sticker, and on a note's paper
+            e.register((s, i) -> i == 1 ? com.aof.industry.board.Stickers.colour(s, net.minecraft.world.item.DyeColor.RED).getFireworkColor() | 0xFF000000 : -1, Registry.STICKER.get());
+            e.register((s, i) -> s.getTag() != null && s.getTag().contains("Color") ? com.aof.industry.board.Stickers.colour(s, net.minecraft.world.item.DyeColor.WHITE).getFireworkColor() | 0xFF000000 : -1, Registry.STICKY_NOTE.get()); });
         MinecraftForge.EVENT_BUS.addListener(GearClient::tick); MinecraftForge.EVENT_BUS.addListener(GearClient::scroll); MinecraftForge.EVENT_BUS.addListener(GearClient::outline);
         MinecraftForge.EVENT_BUS.addListener(OrbKeys::tick);
         MinecraftForge.EVENT_BUS.addListener(BeltPreview::render);

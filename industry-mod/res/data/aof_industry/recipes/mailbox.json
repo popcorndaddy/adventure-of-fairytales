@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PIP",
+  "P P",
+  " F "
+ ],
+ "key": {
+  "P": {
+   "item": "minecraft:spruce_planks"
+  },
+  "I": {
+   "tag": "forge:ingots/iron"
+  },
+  "F": {
+   "item": "minecraft:spruce_fence"
+  }
+ },
+ "result": {
+  "item": "aof_industry:mailbox"
+ }
+}
