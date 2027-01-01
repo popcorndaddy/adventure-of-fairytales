@@ -1,0 +1,29 @@
+{
+ "name": "Ember Smelter",
+ "icon": "aof_industry:hearth_smelter",
+ "category": "aof_industry:fire",
+ "sortnum": 4,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:hearth_smelter",
+   "link_recipe": true,
+   "text": "The Ember Smelter is a furnace with several lanes. Each lane smelts one item at a time, side by side with the others."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Use",
+   "text": "Right-click it to open its screen: inputs along the top, outputs along the bottom, fuel on the left. Fed by an Emberforge or a Kindling Sigil, it needs no fuel and its fuel slot is hidden. The hopper button pushes results into a touching pipe, belt or container."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Tiers",
+   "text": "Iron, Emberbrass, Moonsilver, Cinderite and Void-bound. Each tier adds lanes or speed, and is crafted around the one before it, so an early smelter is never wasted. The tooltip shows the lanes and speed of each tier."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:hearth_smelter",
+   "recipe2": "aof_industry:emberbrass_hearth_smelter"
+  }
+ ]
+}

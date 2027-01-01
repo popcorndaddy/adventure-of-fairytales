@@ -1,0 +1,18 @@
+{
+ "name": "Compactor",
+ "icon": "aof_industry:compactor",
+ "category": "aof_industry:logistics",
+ "sortnum": 6,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:compactor",
+   "link_recipe": true,
+   "text": "The Compactor is an optional block for your bins. On the same network, it stores any item that packs into a block (ingots, nuggets, gems) packed down, and always hands it back as ingots or items."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:compactor"
+  }
+ ]
+}

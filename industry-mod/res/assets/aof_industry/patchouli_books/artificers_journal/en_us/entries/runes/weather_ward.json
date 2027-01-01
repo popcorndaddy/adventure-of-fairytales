@@ -1,0 +1,25 @@
+{
+ "name": "Weather Ward",
+ "icon": "aof_industry:weather_ward",
+ "category": "aof_industry:runes",
+ "sortnum": 4,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:weather_ward",
+   "link_recipe": true,
+   "text": "The Weather Ward keeps rain, storms and seasonal snow out of the chunk it stands in (3x3 and 5x5 chunks at higher tiers). It runs on Resonance and has an on and off switch. It never keeps chunks loaded."
+  },
+  {
+   "type": "aof_industry:ritual",
+   "centre": "aof_industry:resonance_block",
+   "p1": "tag:forge:ingots/moonsilver",
+   "p2": "tag:forge:ingots/moonsilver",
+   "p3": "minecraft:lightning_rod",
+   "p4": "aof_industry:runesteel_ingot",
+   "result": "aof_industry:weather_ward",
+   "title": "Weather Ward",
+   "text": "Costs 8,000 Resonance."
+  }
+ ]
+}

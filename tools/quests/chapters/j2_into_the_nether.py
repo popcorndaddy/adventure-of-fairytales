@@ -151,28 +151,33 @@ ch.row('apoth', 'brewing', (2.2, -4.8), step=R, entries=[
 
 # ---- beside the ancient debris
 ch.row('arcane', 'debris', (-2.2, -7.2), step=L, entries=[
-    ('res_compass', 'Something Hums', 'aof_industry:resonance_compass', [item('aof_industry:resonance_compass')], [xp(60)],
-     ['Resonance gathers in hidden pockets underground. The Resonance Compass points to the nearest one, and near it '
-      'you start to hear the hum.']),
-    ('res_shard', 'Resonance', 'aof_industry:resonance_shard', [item('aof_industry:resonance_shard', 4)], [xp(60)],
-     ['Mine Resonance shards from a pocket. Leave the budding blocks in place and more will grow.']),
-    ('extractor', 'Holding the Hum', 'aof_industry:resonance_attuner',
+    ('cinderite', 'Cinderite', 'aof_industry:cinderite_ingot',
+     [item('aof_industry:cinderite_ingot', 4)], [xp(80)],
+     ['Cinderite Ore is found in the basalt deltas and blackstone. It makes the fourth tier of machines and pipes.']),
+    ('blazing', 'Blazing Charge', 'aof_industry:blazing_charge',
+     [item('aof_industry:blazing_charge')], [xp(60)],
+     ['The hottest fuel. An Emberforge burning one sends heat further through its pipes.']),
+    ('res_shard', 'Resonance', 'aof_industry:resonance_shard',
+     [item('aof_industry:resonance_shard', 4)], [xp(60)],
+     ['Resonance crystals grow in geodes deep in the Overworld. Break a full cluster for its shards, and leave the budding blocks in place so more grow.'], {'deps': ['debris']}),
+    ('extractor', 'Extractor and Attuner', 'aof_industry:resonance_attuner',
      [item('aof_industry:resonance_extractor'), item('aof_industry:resonance_attuner')], [xp(80)],
-     ['The Resonance Extractor draws raw Resonance from a pocket, and the Attuner turns it into the magic the later '
-      'machines run on.']),
-    ('rune_table', 'The Rune Table', 'aof_industry:rune_table', [item('aof_industry:rune_table'), item('aof_industry:runesteel_ingot', 4)],
-     [xp(80)],
-     ['Runesteel and the Rune Table bring magic into the workshop. The table binds sigils in a short ritual.']),
-    ('sigil', 'Your First Sigil', 'aof_industry:kindling_sigil', [item('aof_industry:blank_sigil'), item('aof_industry:kindling_sigil')],
-     [xp(80)],
-     ['Sigils teach old machines new tricks. Put one on a machine to change how it works.']),
-    ('rune_core', 'The Core Awakens', 'aof_industry:rune_core', [item('aof_industry:rune_core')], [crate('epic'), xp(150)],
-     ['The Rune Core is a multiblock at the heart of your workshop. Once awake, it links every bound machine and '
-      'storage block in its reach.']),
-    ('quarry', 'The Arcane Quarry', 'aof_industry:quarry_controller',
+     ['The Extractor draws Raw Resonance from crystals, and the Attuner turns it into the energy used by runes, the Rune Core and the Quarry.']),
+    ('rune_table', 'Rune Table', 'aof_industry:rune_table',
+     [item('aof_industry:rune_table'), item('aof_industry:rune_pedestal', 4)], [xp(80)],
+     ['Place the four pedestals on the diagonals, two blocks out from the table. Put the ingredients on them, then strike the table with a hammer.']),
+    ('runesteel', 'Runesteel', 'aof_industry:runesteel_ingot',
+     [item('aof_industry:runesteel_ingot', 4)], [xp(80)],
+     ["Steel and Resonance, made at the Rune Table. It's also a Tinkers' Construct material and a focus for Iron's Spells."]),
+    ('quarry', 'The Quarry', 'aof_industry:quarry_controller',
      [item('aof_industry:quarry_controller'), item('aof_industry:quarry_pillar', 4)], [crate('epic'), xp(150)],
-     ['Mark out a region with quarry pillars and the quarry mines it for you. Its controller sets the depth and starts '
-      'or stops it.']),
+     ['Digs out a whole area on Resonance. The pillars set its size, speed and pickaxes: start with Steel.']),
+    ('heart', 'Resonant Heart', 'aof_industry:resonant_heart',
+     [item('aof_industry:resonant_heart')], [xp(100)],
+     ['Made from a Heart Crystal, a rare crystal in Resonance pockets.'], {'deps': ['rune_table']}),
+    ('rune_core', 'The Rune Core', 'aof_industry:rune_core',
+     [adv('aof_industry:quests/core_awake')], [crate('epic'), xp(150)],
+     ['Build the Core with its floor and four pylons, then strike it with a hammer to wake it. It joins every chest and Bin in range into one inventory.']),
 ])
 ch.row('tinkers', 'debris', (2.2, -7.2), step=R, entries=[
     ('cobalt', 'Cobalt', 'tconstruct:cobalt_ingot', [item('tconstruct:cobalt_ingot', 4)], [xp(60)],

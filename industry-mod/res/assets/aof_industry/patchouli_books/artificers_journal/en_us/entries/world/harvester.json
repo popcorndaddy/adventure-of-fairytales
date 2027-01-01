@@ -1,0 +1,18 @@
+{
+ "name": "Harvester",
+ "icon": "aof_industry:harvester",
+ "category": "aof_industry:world",
+ "sortnum": 2,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:harvester",
+   "link_recipe": true,
+   "text": "The Harvester picks fully grown crops in a 9x9 area in front of it and replants them. It takes any mod's crops by tag. It's a turning machine and puts the harvest into its own slots for pipes."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:harvester"
+  }
+ ]
+}

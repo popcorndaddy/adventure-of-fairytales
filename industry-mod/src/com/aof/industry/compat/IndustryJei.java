@@ -41,6 +41,7 @@ public final class IndustryJei implements IModPlugin {
     public static final RecipeType<PressingRecipe> CRUSHING = RecipeType.create("aof_industry", "crushing", PressingRecipe.class);
     public static final RecipeType<com.aof.industry.ore.SiftingRecipe> SIFTING = RecipeType.create("aof_industry", "sifting", com.aof.industry.ore.SiftingRecipe.class);
     public static final RecipeType<ChanceCategory.Roll> LOOSE = RecipeType.create("aof_industry", "sifter_finds", ChanceCategory.Roll.class);
+    public static final RecipeType<ChanceCategory.Roll> SAWING = RecipeType.create("aof_industry", "sawing", ChanceCategory.Roll.class);
     public static final RecipeType<ChanceCategory.Roll> BRUSHING = RecipeType.create("aof_industry", "brushing_finds", ChanceCategory.Roll.class);
     public static final RecipeType<com.aof.industry.rune.RuneRitualRecipe> RUNE_RITUAL = RecipeType.create("aof_industry", "rune_ritual", com.aof.industry.rune.RuneRitualRecipe.class);
     public static final RecipeType<com.aof.industry.blueprint.BlueprintRecipe> BLUEPRINTS = RecipeType.create("aof_industry", "blueprint", com.aof.industry.blueprint.BlueprintRecipe.class);
@@ -60,7 +61,7 @@ public final class IndustryJei implements IModPlugin {
         r.addRecipeCategories(new HammerCategory(r.getJeiHelpers().getGuiHelper()));
         r.addRecipeCategories(new RitualCategory(r.getJeiHelpers().getGuiHelper()));
         r.addRecipeCategories(new BlueprintCategory(r.getJeiHelpers().getGuiHelper()));
-        r.addRecipeCategories(new ChanceCategory(r.getJeiHelpers().getGuiHelper(), LOOSE, new ItemStack(Registry.SIFTER.get()), "jei.aof_industry.sifter_finds"),
+        r.addRecipeCategories(new ChanceCategory(r.getJeiHelpers().getGuiHelper(), LOOSE, new ItemStack(Registry.SIFTER.get()), "jei.aof_industry.sifter_finds"), new ChanceCategory(r.getJeiHelpers().getGuiHelper(), SAWING, new ItemStack(Registry.SAWMILL.get()), "jei.aof_industry.sawing"),
                 new ChanceCategory(r.getJeiHelpers().getGuiHelper(), BRUSHING, new ItemStack(Registry.SIFTING_TABLE.get()), "jei.aof_industry.brushing_finds"));
     }
 
@@ -76,7 +77,7 @@ public final class IndustryJei implements IModPlugin {
         if (level != null) r.addRecipes(GEAR, level.getRecipeManager().getAllRecipesFor(Registry.GEAR_FORGING.get()));
         if (level != null) r.addRecipes(RUNE_RITUAL, level.getRecipeManager().getAllRecipesFor(Registry.RUNE_RITUAL.get()));
         if (level != null) r.addRecipes(LOOSE, loose(level));
-        r.addRecipes(BRUSHING, brushing());
+        r.addRecipes(BRUSHING, brushing()); if (level != null) r.addRecipes(SAWING, sawing(level));
         if (level != null) r.addRecipes(BLUEPRINTS, level.getRecipeManager().getAllRecipesFor(Registry.BLUEPRINT_TYPE.get()).stream()
                 .sorted(java.util.Comparator.comparing((com.aof.industry.blueprint.BlueprintRecipe b) -> b.found()).thenComparing(b -> com.aof.industry.blueprint.BlueprintItem.buildingName(b.getId()).getString())).toList());
         info(r, Registry.ARTIFICERS_ANVIL.get(), "jei.aof_industry.info.anvil");
@@ -125,7 +126,9 @@ public final class IndustryJei implements IModPlugin {
         info(r, Registry.UPGRADE_FRAME.get(), "jei.aof_industry.info.upgrade_frame");
         info(r, Registry.EFFICIENCY_UPGRADE.get(), "jei.aof_industry.info.efficiency");
         // the magic chapters: item id -> page (written with the journal)
-        String[][] later = {{"budding_resonance", "budding_resonance"}, {"resonance_compass", "resonance_compass"}, {"resonance_extractor", "resonance_extractor"},
+        String[][] later = {{"wooden_shaft", "shaft"}, {"iron_shaft", "shaft"}, {"gearbox", "gearbox"}, {"flywheel", "flywheel"}, {"blazing_charge", "blazing_charge"}, {"cinderite_ore", "cinderite"}, {"basalt_cinderite_ore", "cinderite"}, {"raw_cinderite", "cinderite"},
+                {"voidstone_ore", "voidstone"}, {"voidstone_shard", "voidstone"}, {"void_upgrade", "void_upgrade"}, {"compactor", "compactor"}, {"bin_controller", "bin_controller"}, {"sawmill", "sawmill"}, {"sawdust", "sawdust"}, {"particle_board", "particle_board"}, {"pump", "pump"},
+                {"cinderite_tank", "tank"}, {"void_tank", "tank"}, {"budding_resonance", "budding_resonance"}, {"resonance_compass", "resonance_compass"}, {"resonance_extractor", "resonance_extractor"},
                 {"resonance_attuner", "resonance_attuner"}, {"resonance_bucket", "resonance_bucket"}, {"inspectors_spectacles", "inspectors_spectacles"},
                 {"rune_table", "rune_table"}, {"rune_pedestal", "rune_pedestal"}, {"kindling_sigil", "sigil"}, {"wisdom_sigil", "sigil"},
                 {"gathering_sigil", "sigil"}, {"plenty_sigil", "sigil"}, {"mending_sigil", "sigil"}, {"rune_core", "rune_core"}, {"core_pylon", "core_pylon"},
@@ -137,6 +140,13 @@ public final class IndustryJei implements IModPlugin {
             var item = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation(com.aof.industry.Industry.MODID, e[0]));
             if (item != null && item != net.minecraft.world.item.Items.AIR) info(r, item, "jei.aof_industry.info." + e[1]);
         }
+        net.minecraftforge.registries.ForgeRegistries.ITEMS.getEntries().forEach(e -> {             // whole families, by the end of their names
+            var id = e.getKey().location(); if (!id.getNamespace().equals(com.aof.industry.Industry.MODID)) return; String n = id.getPath();
+            if (n.matches("(oak|spruce|dark_oak)_bin_[124]")) info(r, e.getValue(), "jei.aof_industry.info.bin");
+            else if (n.endsWith("_capacity_upgrade")) info(r, e.getValue(), "jei.aof_industry.info.capacity_upgrade");
+            else if (n.endsWith("_fluid_pipe")) info(r, e.getValue(), "jei.aof_industry.info.fluid_pipe");
+            else if (n.endsWith("_item_pipe")) info(r, e.getValue(), "jei.aof_industry.info.item_pipe");
+        });
         for (ItemLike s : smelters()) info(r, s, "jei.aof_industry.info.smelter");
         for (ItemLike p : presses()) info(r, p, "jei.aof_industry.info.press");
         if (Molten.active()) for (Molten.Metal m : Molten.ALL) {
@@ -156,6 +166,18 @@ public final class IndustryJei implements IModPlugin {
         return out;
     }
     /** What sifting crushed ore can turn up besides nuggets, per crushed ore: by hand on the Sifting Table, and in the Sifter. */
+    /** Every mod's logs, grouped by the planks they saw into. */
+    static List<ChanceCategory.Roll> sawing(net.minecraft.world.level.Level level) {
+        var tags = net.minecraftforge.registries.ForgeRegistries.ITEMS.tags(); if (tags == null) return List.of();
+        java.util.Map<net.minecraft.world.item.Item, List<ItemStack>> by = new java.util.LinkedHashMap<>();
+        tags.getTag(net.minecraft.tags.ItemTags.LOGS).forEach(l -> {
+            ItemStack p = com.aof.industry.saw.SawmillBlockEntity.planks(level, new ItemStack(l)); if (!p.isEmpty()) by.computeIfAbsent(p.getItem(), x -> new ArrayList<>()).add(new ItemStack(l));
+        });
+        List<ChanceCategory.Roll> out = new ArrayList<>();
+        by.forEach((planks, logs) -> out.add(new ChanceCategory.Roll(Ingredient.of(logs.stream()), List.of(List.of(com.aof.industry.saw.SawmillBlockEntity.sawn(
+                com.aof.industry.saw.SawmillBlockEntity.planks(level, logs.get(0)))), List.of(new ItemStack(Registry.SAWDUST.get(), com.aof.industry.ServerConfig.SAW_DUST.get()))), List.of(1.0, 1.0), "")));
+        return out;
+    }
     static List<ChanceCategory.Roll> brushing() {
         var tags = net.minecraftforge.registries.ForgeRegistries.ITEMS.tags();
         if (tags == null) return List.of();
@@ -174,7 +196,7 @@ public final class IndustryJei implements IModPlugin {
         return out;
     }
 
-    private static void info(IRecipeRegistration r, ItemLike it, String key) { r.addIngredientInfo(it, Component.translatable(key)); }
+    private static void info(IRecipeRegistration r, ItemLike it, String key) { r.addIngredientInfo(it, Component.literal(com.aof.industry.client.JournalClient.words(net.minecraft.client.resources.language.I18n.get(key)))); }
 
     static ItemLike[] smelters() {
         return new ItemLike[]{Registry.HEARTH_SMELTER.get(), Registry.IRON_HEARTH_SMELTER.get(), Registry.EMBERBRASS_HEARTH_SMELTER.get(), Registry.MOONSILVER_HEARTH_SMELTER.get(), Registry.CINDERITE_HEARTH_SMELTER.get(), Registry.VOID_HEARTH_SMELTER.get()};
@@ -216,7 +238,7 @@ public final class IndustryJei implements IModPlugin {
         r.addRecipeCatalyst(new ItemStack(Registry.RUNE_TABLE.get()), RUNE_RITUAL);
         r.addRecipeCatalyst(new ItemStack(Registry.BLUEPRINT_TABLE.get()), BLUEPRINTS);
         r.addRecipeCatalyst(new ItemStack(Registry.RUNE_PEDESTAL.get()), RUNE_RITUAL);
-        r.addRecipeCatalyst(new ItemStack(Registry.SIFTER.get()), LOOSE);
+        r.addRecipeCatalyst(new ItemStack(Registry.SIFTER.get()), LOOSE); r.addRecipeCatalyst(new ItemStack(Registry.SAWMILL.get()), SAWING);
         r.addRecipeCatalyst(new ItemStack(Registry.SIFTING_TABLE.get()), BRUSHING);
         r.addRecipeCatalyst(new ItemStack(Registry.ARTIFICERS_HAMMER.get()), HAMMERING);
         for (ItemLike s : smelters()) r.addRecipeCatalyst(new ItemStack(s), RecipeTypes.SMELTING);

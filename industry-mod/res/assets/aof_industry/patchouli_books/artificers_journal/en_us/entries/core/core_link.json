@@ -1,0 +1,29 @@
+{
+ "name": "Core Link",
+ "icon": "aof_industry:scrying_orb",
+ "category": "aof_industry:core",
+ "sortnum": 6,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:scrying_orb",
+   "link_recipe": true,
+   "text": "The Core Link opens a Rune Core's screen from anywhere in the same dimension. Sneak and right-click a Core to link it, then right-click to look into it. With its Voidstone upgrade, it works from every dimension."
+  },
+  {
+   "type": "aof_industry:ritual",
+   "centre": "aof_industry:scrying_orb",
+   "p1": "aof_industry:void_lens",
+   "p2": "aof_industry:voidstone_shard",
+   "p3": "minecraft:ender_eye",
+   "p4": "aof_industry:runesteel_ingot",
+   "result": "aof_industry:scrying_orb",
+   "title": "Core Link",
+   "text": "Costs 12,000 Resonance."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:scrying_orb"
+  }
+ ]
+}

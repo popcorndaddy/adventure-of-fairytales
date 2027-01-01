@@ -1,0 +1,22 @@
+{
+ "name": "Ives's notes",
+ "icon": "aof_industry:workshop_notes",
+ "category": "aof_industry:discoveries",
+ "sortnum": 22,
+ "advancement": "aof_industry:notes/end",
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "title": "Ives's notes",
+   "text": "No clouds here, no moon and no morning. I thought it would be the best sky anywhere. There is nothing in it at all.$(br2)So I turned the telescope round and looked at the stone instead. Voidstone has something behind it."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Ground thin enough, a voidstone lens shows you the other side of wherever its pair is. Put two together and things go through.$(br2)I sent Tamsin a spoon. She wrote back from the forests at home that it had landed in her soup."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "The telescope's lens went into the last pair. I don't need it now.$(br2)Orrin came and we left together, by the short way. The lens shape is in the chest, with plans for a proper watchtower. Mind the edge."
+  }
+ ]
+}

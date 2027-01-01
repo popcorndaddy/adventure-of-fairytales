@@ -1,0 +1,13 @@
+{
+ "name": "All Your Storage in One Place",
+ "icon": "aof_industry:bin_controller",
+ "category": "aof_industry:core",
+ "sortnum": 2,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:bin_controller",
+   "text": "Right-click the awake Core to see everything it can reach, searchable. Joined chests slowly empty into the Core, and items go back to the places your Bin Controller remembers. A chest marked with the wrench is hidden from the Core. With Ender Storage, the Core reads public colour codes for everyone and a locked code only for its owner."
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "name": "Tool Belt",
+ "icon": "aof_industry:tool_belt",
+ "category": "aof_industry:basics",
+ "sortnum": 7,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:tool_belt",
+   "text": "The Tool Belt is worn in a Curios belt slot and holds 6 items of any kind."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Use",
+   "text": "Press the Tool Belt key (default $(item)G$()) to open a wheel of its 6 items. Pick one and it swaps into the hotbar slot you're holding. Put items in by opening the belt from your inventory."
+  }
+ ]
+}

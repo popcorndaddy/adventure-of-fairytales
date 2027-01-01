@@ -1,0 +1,13 @@
+{
+ "name": "Abandoned Workshops",
+ "icon": "aof_industry:clockwork",
+ "category": "aof_industry:discoveries",
+ "sortnum": 0,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:clockwork",
+   "text": "Three old workshops stand in the world: one in the Overworld, one in the Nether and one in the End. Each holds loot, rare blueprints and the notes their artificers left behind. Their suspicious sand and gravel can be brushed."
+  }
+ ]
+}

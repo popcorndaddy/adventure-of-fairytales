@@ -1,0 +1,18 @@
+{
+ "name": "Hand Crank",
+ "icon": "aof_industry:hand_crank",
+ "category": "aof_industry:turning",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:hand_crank",
+   "link_recipe": true,
+   "text": "The Hand Crank turns a machine by hand. Place it on a machine or a shaft and hold right-click. A cranked machine runs at 75% speed, and cranking costs a little hunger."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:hand_crank"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "name": "Blueprints",
+ "icon": "aof_industry:blueprint_table",
+ "category": "aof_industry:logistics",
+ "sortnum": 9,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:blueprint_table",
+   "link_recipe": true,
+   "text": "A Blueprint holds a whole building: every block and where it goes. Write ready-made ones at the Blueprint Table, or draw your own builds with the Blueprint Quill."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Ready-made buildings",
+   "text": "Eleven can be written: the Settler's Cottage, Family House, Storage Barn, Greenhouse, Artificer's Workshop, Watchtower, Blacksmith's Workshop, Mill House, Stone Bridge, Farm Plot and Dock. Four are only found in chests: the Wizard's Tower, Great Hall, Castle Keep and Hilltop Chapel."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Drawing your own",
+   "text": "Right-click a block with the Blueprint Quill for the first corner and another for the second, then right-click a table holding a Blank Blueprint. The box can be up to 100 blocks on each side. It keeps building blocks and lights, and leaves out beds, chests, machines and decorations."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:blueprint_table",
+   "recipe2": "aof_industry:blueprint_quill"
+  }
+ ]
+}

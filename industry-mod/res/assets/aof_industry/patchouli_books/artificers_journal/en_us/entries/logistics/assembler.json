@@ -1,0 +1,28 @@
+{
+ "name": "Assembler",
+ "icon": "aof_industry:assembler",
+ "category": "aof_industry:logistics",
+ "sortnum": 8,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:assembler",
+   "link_recipe": true,
+   "text": "The Assembler crafts from your storage network, including the parts the recipe needs."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Use",
+   "text": "Choose a recipe with JEI's + button, set the amount with the +1, +10, +20 and -1, -10, -20 buttons or type it, and press Start. It plans the whole job, shows what's missing, and puts the results into your storage."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Machines",
+   "text": "It also uses machines on the network while they're idle: furnaces, our machines, and Create's press, mixer and millstone. It loads them, fuels them and collects their results. It never uses enchanted, damaged or named items."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:assembler"
+  }
+ ]
+}

@@ -7,8 +7,8 @@
   {
    "type": "patchouli:spotlight",
    "item": "aof_industry:parts_pouch",
-   "text": "The $(item)Parts Pouch$() holds 9 stacks of parts: plates, gears, wire, springs, shapes and upgrades, from any mod. Right-click to open it.",
-   "link_recipe": true
+   "link_recipe": true,
+   "text": "The Parts Pouch holds 9 stacks of parts: plates, gears, wire, shapes and upgrades, from any mod. Right-click to open it. The anvil and the Assembler take parts straight from a pouch in your inventory. The Void Pouch, its upgrade, also picks up parts you walk over."
   },
   {
    "type": "patchouli:crafting",

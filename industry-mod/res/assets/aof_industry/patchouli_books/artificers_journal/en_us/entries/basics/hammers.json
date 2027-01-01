@@ -7,22 +7,22 @@
   {
    "type": "patchouli:spotlight",
    "item": "aof_industry:artificers_hammer",
-   "text": "Hammers strike the $(item)Artificer's Anvil$(), the Rune Table and the Rune Core. Better hammers work the anvil faster.",
-   "link_recipe": true
+   "link_recipe": true,
+   "text": "Hammers strike the Artificer's Anvil, the Rune Table and the Rune Core. Better hammers work faster."
   },
   {
    "type": "patchouli:text",
-   "text": "$(li)$(item)Artificer's Hammer$(): one strike every 0.4 seconds.$(li)$(item)Emberbrass Hammer$(): one strike every 0.25 seconds.$(li)$(item)Moonsilver Hammer$(): one strike every 0.25 seconds, and each strike counts twice.$(br2)Each hammer is crafted from the one before it.",
-   "title": "Tiers"
+   "title": "Tiers",
+   "text": "Artificer's Hammer: one strike every 0.4 seconds. Emberbrass Hammer: one strike every 0.25 seconds. Moonsilver Hammer: one strike every 0.25 seconds, and each strike counts twice. Each hammer is crafted from the one before it."
   },
   {
    "type": "patchouli:crafting",
-   "recipe": "aof_industry:artificers_hammer"
+   "recipe": "aof_industry:artificers_hammer",
+   "recipe2": "aof_industry:emberbrass_hammer"
   },
   {
    "type": "patchouli:crafting",
-   "recipe": "aof_industry:emberbrass_hammer",
-   "recipe2": "aof_industry:moonsilver_hammer"
+   "recipe": "aof_industry:moonsilver_hammer"
   }
  ]
 }

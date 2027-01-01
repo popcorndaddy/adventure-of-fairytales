@@ -83,7 +83,7 @@
 			order: 1
 			rotation: 0.0d
 			width: 3.3000000000000003d
-			x: -3.1d
+			x: -4.0d
 			y: -5.85d
 		}
 		{
@@ -662,6 +662,37 @@
 			]
 			title: "Wings of the End"
 			x: -4.0d
+			y: -4.8d
+		}
+		{
+			dependencies: ["71A7B77CBF3D62F0"]
+			description: ["Made in pairs at the Rune Table from Voidstone, found on the End islands. What goes into one comes out of the other, in any dimension. Voidstone also makes the last tier of machines, pipes and Quarry Pillars."]
+			icon: "aof_industry:void_link"
+			id: "16EDEF6064FA6994"
+			rewards: [
+				{
+					id: "251CB61CB12CA381"
+					item: "aof_buddies:epic_reward_crate"
+					type: "item"
+				}
+				{
+					id: "5314643AF6E8CE4B"
+					type: "xp"
+					xp: 200
+				}
+			]
+			shape: "aof_violet_circle"
+			tasks: [
+				{
+					consume_items: false
+					count: 2L
+					id: "4213EA3487136044"
+					item: "aof_industry:void_link"
+					type: "item"
+				}
+			]
+			title: "Void Link"
+			x: -5.800000000000001d
 			y: -4.8d
 		}
 		{

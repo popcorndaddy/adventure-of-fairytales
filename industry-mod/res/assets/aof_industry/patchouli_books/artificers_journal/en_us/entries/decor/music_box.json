@@ -1,0 +1,23 @@
+{
+ "name": "Music Box and Music Cylinders",
+ "icon": "aof_industry:music_box",
+ "category": "aof_industry:decor",
+ "sortnum": 7,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:music_box",
+   "link_recipe": true,
+   "text": "The Music Box plays while it's in your hand or hotbar. Hold a Music Cylinder over it in your inventory and right-click to put it in; sneak and right-click to take it out. The box opens when it's empty."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Music Cylinders",
+   "text": "Music Cylinders are found, like music discs: in the old workshops, in loot, from traders, and by brushing ruins."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:music_box"
+  }
+ ]
+}

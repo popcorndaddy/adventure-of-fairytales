@@ -1,0 +1,62 @@
+{
+ "name": "Quarry Pillars",
+ "icon": "aof_industry:quarry_pillar",
+ "category": "aof_industry:quarry",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:quarry_pillar",
+   "link_recipe": true,
+   "text": "The pillars set the Quarry's size, number of pickaxes, cost and speed. The weakest pillar sets the tier."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Tiers",
+   "text": "Steel: 16x16, 3 pickaxes, 2 Resonance a block. Moonsilver: 32x32, 6 pickaxes, 1.5 a block, 25% faster. Cinderite: 48x48, 9 pickaxes, 1 a block, 50% faster. Voidstone: 96x96, 12 pickaxes, 0.5 a block, twice as fast."
+  },
+  {
+   "type": "patchouli:multiblock",
+   "name": "A Steel Quarry",
+   "multiblock": {
+    "pattern": [
+     [
+      "a                a  ",
+      "                    ",
+      "                    ",
+      "                    ",
+      "                    ",
+      "                    ",
+      "                    ",
+      "                    ",
+      "                   0",
+      "                    ",
+      "                    ",
+      "                    ",
+      "                    ",
+      "                    ",
+      "                    ",
+      "                    ",
+      "                    ",
+      "a                a  "
+     ]
+    ],
+    "mapping": {
+     "a": "aof_industry:quarry_pillar",
+     "0": "aof_industry:quarry_controller[facing=south]"
+    }
+   },
+   "text": "The controller and four Steel Pillars at the corners of a 16x16 area."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:quarry_pillar",
+   "recipe2": "aof_industry:moonsilver_quarry_pillar"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:cinderite_quarry_pillar",
+   "recipe2": "aof_industry:voidstone_quarry_pillar"
+  }
+ ]
+}

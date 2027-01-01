@@ -1,0 +1,34 @@
+{
+ "name": "Item Pipes",
+ "icon": "aof_industry:item_pipe",
+ "category": "aof_industry:logistics",
+ "sortnum": 0,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:item_pipe",
+   "link_recipe": true,
+   "text": "Item Pipes move items between containers and machines. Machines push what they make into any pipe, belt or container touching them."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Use",
+   "text": "Pipe ends start as Import. Set an end to Output with the wrench to pull items out of the block it faces; items go to the nearest Import end with room."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Tiers",
+   "text": "Copper, Emberbrass, Moonsilver, Cinderite and Voidstone pipes move 16, 32, 64, 128 and 256 items a second. Right-click a placed pipe with the next metal to upgrade it, or craft 8 pipes around 1 metal.",
+   "live": "Copper, Emberbrass, Moonsilver, Cinderite and Voidstone pipes move {pipe_speeds} items a second. Right-click a placed pipe with the next metal to upgrade it, or craft 8 pipes around 1 metal."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "A storage network",
+   "text": "Every container a pipe network reaches counts as one storage. The Assembler and the Bin Controller use all of it."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:item_pipe"
+  }
+ ]
+}

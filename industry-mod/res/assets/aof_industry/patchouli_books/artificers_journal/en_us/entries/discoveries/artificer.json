@@ -1,0 +1,13 @@
+{
+ "name": "The Artificer",
+ "icon": "minecraft:emerald",
+ "category": "aof_industry:discoveries",
+ "sortnum": 2,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "minecraft:emerald",
+   "text": "The Artificer is a villager who works at the Artificer's Anvil. Artificers trade parts and shapes."
+  }
+ ]
+}

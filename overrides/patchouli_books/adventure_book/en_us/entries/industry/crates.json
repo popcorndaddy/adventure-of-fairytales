@@ -1,22 +1,23 @@
 {
-	"name": "Sorting Station",
-	"icon": "aof_industry:sorting_station",
+	"name": "Bins",
+	"icon": "aof_industry:oak_bin_1",
 	"category": "patchouli:pack",
 	"sortnum": 11,
 	"read_by_default": true,
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "The $(l:industry/crates#sorting_station)Sorting Station$(/l) puts what you bring home into the right chests, through the belts and pipes touching its pillars.$(br2)Hang a backpack on its glass, place one against it, or fill it by hand through its screen."
+			"text": "A $(l:industry/crates#oak_bin_1)Bin$(/l) holds large amounts of a few items in one block: 1 drawer of 32 stacks, 2 of 16 or 4 of 8. Right-click a drawer to put items in and left-click to take them out. Upgrades make every drawer hold more."
 		},
 		{
 			"type": "patchouli:text",
-			"text": "Each item goes to a chest whose filter takes it. Without one, it goes to the chest that already holds the most of it, then to the chest it was last kept in, then to its closest relatives. Anything with nowhere to go waits inside."
+			"text": "Join Bins and chests with Item Pipes and place a $(l:industry/crates#oak_bin_1)Bin Controller$(/l) on the line. Right-click it with an item to put it away, or hang a backpack on it to empty the whole bag: each item goes back to the place it was kept before."
 		},
 		{
 			"type": "patchouli:crafting",
-			"recipe": "aof_industry:sorting_station",
-			"anchor": "sorting_station"
+			"recipe": "aof_industry:oak_bin_1",
+			"recipe2": "aof_industry:bin_controller",
+			"anchor": "oak_bin_1"
 		}
 	]
 }

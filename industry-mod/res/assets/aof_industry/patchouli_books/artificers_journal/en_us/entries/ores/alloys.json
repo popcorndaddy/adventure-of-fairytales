@@ -1,0 +1,13 @@
+{
+ "name": "Alloys",
+ "icon": "aof_industry:emberbrass_ingot",
+ "category": "aof_industry:ores",
+ "sortnum": 4,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:emberbrass_ingot",
+   "text": "$(item)Emberbrass:$() copper, gold and Ember Dust. $(item)Steel:$() iron and a little Emberbrass. Both are made in the Alloy Crucible. $(item)Runesteel:$() Steel and Resonance Shards at the Rune Table. Every metal has its block, nuggets and, where it has an ore, a raw block."
+  }
+ ]
+}

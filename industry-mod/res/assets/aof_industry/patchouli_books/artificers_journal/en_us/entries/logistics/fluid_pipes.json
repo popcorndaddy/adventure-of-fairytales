@@ -1,0 +1,19 @@
+{
+ "name": "Fluid Pipes",
+ "icon": "aof_industry:copper_fluid_pipe",
+ "category": "aof_industry:logistics",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:copper_fluid_pipe",
+   "link_recipe": true,
+   "text": "Fluid Pipes move liquids between tanks, pumps and machines, in the same five metals as Item Pipes: 1, 2, 4, 8 and 16 buckets a second. They upgrade the same way.",
+   "live": "Fluid Pipes move liquids between tanks, pumps and machines, in the same five metals as Item Pipes: {fluid_pipe_speeds} buckets a second. They upgrade the same way."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:copper_fluid_pipe"
+  }
+ ]
+}

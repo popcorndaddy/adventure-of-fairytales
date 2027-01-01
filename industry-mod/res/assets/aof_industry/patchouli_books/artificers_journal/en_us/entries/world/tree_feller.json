@@ -1,0 +1,18 @@
+{
+ "name": "Tree Feller",
+ "icon": "aof_industry:tree_feller",
+ "category": "aof_industry:world",
+ "sortnum": 3,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:tree_feller",
+   "link_recipe": true,
+   "text": "The Tree Feller cuts a whole tree in a 10x10 area in front of it, about one tree every 30 seconds, and replants a sapling. It takes any mod's trees, big ones included. Logs, saplings, sticks, apples and some Sawdust go into its slots for pipes."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:tree_feller"
+  }
+ ]
+}

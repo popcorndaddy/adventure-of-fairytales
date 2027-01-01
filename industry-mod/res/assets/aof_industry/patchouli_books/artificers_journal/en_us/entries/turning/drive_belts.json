@@ -1,0 +1,24 @@
+{
+ "name": "Drive Belts and Belt Posts",
+ "icon": "aof_industry:drive_belt",
+ "category": "aof_industry:turning",
+ "sortnum": 4,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:drive_belt",
+   "link_recipe": true,
+   "text": "A Drive Belt carries turning across a gap. Right-click a shaft, Gearbox, Flywheel or Water Wheel with it, then the machine. Sneak and right-click to cancel."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Length",
+   "text": "A belt uses one Drive Belt per block it spans, up to 5 blocks. A Belt Post holds up longer runs and splits a belt; it holds up to 4 belts. Hit a belt to take it down and get its Drive Belts back."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:drive_belt",
+   "recipe2": "aof_industry:belt_post"
+  }
+ ]
+}

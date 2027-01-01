@@ -7,30 +7,25 @@
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "Storage and Industry is this pack's own workshop: machines that run on fire and heat, and later on magic. Most of it works by hand in the world, with no screens."
+			"text": "Storage and Industry is this pack's own workshop: machines that run on fire or turning, storage that keeps itself tidy, and later on magic. Most of it works by hand in the world, with no screens."
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(li)It starts at the $(l)Artificer's Anvil$(): lay an ingot on it and strike it with a hammer for plates and parts. Strike in time with the coals and it takes fewer hits."
+			"text": "$(li)It starts at the $(l)Artificer's Anvil$(): lay an ingot on it and strike it with a hammer for plates and parts. A strike while the coals glow counts double.$(li)The $(l)Ember Smelter$() smelts in several lanes at once and burns $(l)Ember Charges$(), made from the dust of Emberstone ore."
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(li)The $(l)Hearth Smelter$() smelts faster than a furnace and burns $(l)Ember Charge$(), made from the dust of Emberstone ore.",
+			"text": "$(li)The $(l)Mechanical Press$() presses ingots into plates, gears or wire. Turn it with a Hand Crank, a Water Wheel, or an Emberforge with a Flywheel.$(br2)$(li)The $(l)Alloy Crucible$() melts metals together: Emberbrass first, then Steel.",
 			"join": "line"
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(li)The $(l)Mechanical Press$() presses metal you lay on it into plates, gears or wire. Turn it with a Hand Crank, a Water Wheel and Drive Belts, or an Ember Engine.$(br2)$(li)The $(l)Alloy Crucible$() melts metals together: Emberbrass first, then Steel.",
+			"text": "$(li)An $(l)Emberforge$() and Heat Pipes run several machines from one fire.$(li)Crushers, Sifters, conveyors, pipes and filters move and process your ore, and the $(l)Assembler$() crafts what you ask for from your storage.",
 			"join": "line"
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(li)An $(l)Ember Generator$() and Brass Heat Pipes run several machines from one fire.$(li)Crushers, Sifting Tables, conveyors, pipes and filters move and process your ore, and the $(l)Assembler$() crafts what you ask for from your storage.",
-			"join": "line"
-		},
-		{
-			"type": "patchouli:text",
-			"text": "$(li)Later: Resonance, the Rune Table and sigils, the Rune Core and the Arcane Quarry.$(br2)The $(l)Artificer's Journal$() covers every machine, step by step.",
+			"text": "$(li)Later: Resonance, the Rune Table and sigils, the Rune Core and the Quarry.$(br2)The $(l)Artificer's Journal$() covers every machine, step by step.",
 			"join": "line"
 		},
 		{

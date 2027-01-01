@@ -1,0 +1,18 @@
+{
+ "criteria": {
+  "have": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "aof_industry:harvester",
+       "aof_industry:tree_feller",
+       "aof_industry:rancher"
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

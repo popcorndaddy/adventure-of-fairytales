@@ -1,0 +1,13 @@
+{
+ "name": "The Old Artificers' Notes",
+ "icon": "aof_industry:workshop_notes",
+ "category": "aof_industry:discoveries",
+ "sortnum": 4,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:workshop_notes",
+   "text": "Each artificer left notes on the lectern in their workshop. Find them, and their pages are added here."
+  }
+ ]
+}

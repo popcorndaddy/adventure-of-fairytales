@@ -2,13 +2,13 @@
  "name": "Blank Sigil",
  "icon": "aof_industry:blank_sigil",
  "category": "aof_industry:runes",
- "sortnum": 2,
+ "sortnum": 1,
  "pages": [
   {
    "type": "patchouli:spotlight",
    "item": "aof_industry:blank_sigil",
-   "text": "Every sigil starts as a $(item)Blank Sigil$(). Sigils are bound to a face of a block: sneak-right-click the face with the sigil to bind it, and sneak-right-click with an empty hand to take it back.$(br2)Tiered machines hold one sigil per tier; other machines hold two.",
-   "link_recipe": true
+   "link_recipe": true,
+   "text": "Every sigil starts as a Blank Sigil. Sigils are bound to a face of a block: sneak and right-click the face with the sigil to bind it, and sneak and right-click with an empty hand to take it back. Tiered machines hold one sigil per tier; other machines hold two."
   },
   {
    "type": "aof_industry:ritual",
@@ -18,7 +18,7 @@
    "p3": "minecraft:air",
    "p4": "minecraft:air",
    "result": "aof_industry:blank_sigil",
-   "title": "Ritual",
+   "title": "Blank Sigil",
    "text": "Costs 1,000 Resonance."
   }
  ]

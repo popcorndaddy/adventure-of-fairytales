@@ -1,0 +1,18 @@
+{
+ "name": "Rain Barrel",
+ "icon": "aof_industry:rain_barrel",
+ "category": "aof_industry:decor",
+ "sortnum": 6,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:rain_barrel",
+   "link_recipe": true,
+   "text": "The Rain Barrel fills with rain while it's open to the sky. Fill buckets and bottles from its copper tap."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:rain_barrel"
+  }
+ ]
+}

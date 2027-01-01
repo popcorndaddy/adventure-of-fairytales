@@ -1,5 +1,5 @@
 {
- "name": "Arcane Quarry",
+ "name": "Quarry Controller",
  "icon": "aof_industry:quarry_controller",
  "category": "aof_industry:quarry",
  "sortnum": 0,
@@ -7,28 +7,22 @@
   {
    "type": "patchouli:spotlight",
    "item": "aof_industry:quarry_controller",
-   "text": "The $(item)Arcane Quarry$() mines an area with your own pickaxe. It is a Quarry Controller and four Quarry Pillars.",
-   "link_recipe": true
+   "link_recipe": true,
+   "text": "The Quarry mines an area with your own pickaxes. It's a Quarry Controller and four Quarry Pillars."
   },
   {
    "type": "patchouli:text",
-   "text": "Place the controller first. The area lies out from its back, centered on it. Right-click it to set the width, length, depth and offset, and whether it digs down, up or ahead into a wall. Show Area outlines the area and the four spots where the $(item)Quarry Pillars$() go. Pillars only count on those spots.",
-   "title": "Setting Up"
+   "title": "Setting up",
+   "text": "Place the controller first. Right-click it to set the width, length, depth and offset, and whether it digs down, up or ahead. Show Area outlines the area and the four spots where the pillars go."
   },
   {
    "type": "patchouli:text",
-   "text": "Put a pickaxe in the controller and press Start. The pickaxe's enchantments apply. It loses 1 durability every 6 blocks and stops at 1 durability; a Mending pickaxe repairs itself from the experience the Quarry collects.$(br2)Each block costs 2 Resonance from tanks within 8 blocks. It starts with 3 pickaxes. Upgrades go in the tab on the controller's screen, up to 4 of each: a $(item)Pickaxe Upgrade$() adds 2 pickaxes, a $(item)Speed Upgrade$() makes them break blocks half again as fast, and an $(item)Efficiency Upgrade$() lowers the cost by 15%. Sneak-right-click a $(item)Plenty Sigil$() or $(item)Mending Sigil$() onto the controller for extra blocks, or to have the experience it collects repair any pickaxe.",
-   "title": "Running"
-  },
-  {
-   "type": "patchouli:text",
-   "text": "Mined items go to a Rune Core whose range covers a pillar, or else into a container touching the controller. With neither, the Quarry won't start.$(br2)The Ignore List throws items away: type an item ID, a #tag or an @mod, or drop an item in its box. It starts with stone, cobblestone, dirt and tuff.",
-   "title": "Items"
+   "title": "Running",
+   "text": "Put pickaxes in the controller and press Start. Their enchantments apply. Each block costs Resonance from tanks within 8 blocks. Mined items go to a Rune Core in range, or into a container touching the controller."
   },
   {
    "type": "patchouli:crafting",
-   "recipe": "aof_industry:quarry_controller",
-   "recipe2": "aof_industry:quarry_pillar"
+   "recipe": "aof_industry:quarry_controller"
   }
  ]
 }

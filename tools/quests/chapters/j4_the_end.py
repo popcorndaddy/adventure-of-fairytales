@@ -64,6 +64,9 @@ ch.row('city', 'the_end', (-2.2, -4.8), step=L, entries=[
       'it.']),
     ('elytra', 'Wings of the End', 'minecraft:elytra', [item('minecraft:elytra')], [crate('epic'), xp(200)],
      ['Some End cities have a ship. The elytra hangs inside it. Fireworks push you through the air.']),
+    ('void_link', 'Void Link', 'aof_industry:void_link', [item('aof_industry:void_link', 2)], [crate('epic'), xp(200)],
+     ['Made in pairs at the Rune Table from Voidstone, found on the End islands. What goes into one comes out of the other, in any '
+      'dimension. Voidstone also makes the last tier of machines, pipes and Quarry Pillars.'], {'deps': ['the_end']}),
 ])
 ch.row('kitchen', 'the_end', (2.2, -4.8), step=R, entries=[
     ('end_stove', 'An End Stone Stove', 'endersdelight:endstone_stove', [item('endersdelight:endstone_stove')], [xp(60)],

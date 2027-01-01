@@ -1,6 +1,6 @@
 {
- "name": "Ore Processing",
- "description": "Crushing and sifting raw ore for more metal.",
- "icon": "aof_industry:crusher",
+ "name": "Metals and Ore",
+ "description": "Ores, alloys and machine tiers.",
+ "icon": "aof_industry:raw_emberstone",
  "sortnum": 3
 }

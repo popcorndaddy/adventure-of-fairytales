@@ -1,0 +1,18 @@
+{
+ "name": "Snow Globes",
+ "icon": "aof_industry:snow_globe_taiga",
+ "category": "aof_industry:decor",
+ "sortnum": 9,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:snow_globe_taiga",
+   "link_recipe": true,
+   "text": "Snow Globes are a set to collect, one for each place in the world: forests, deserts, the Nether, the End, and other mods' worlds when they're installed. Each is made with an item from its place."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:snow_globe_taiga"
+  }
+ ]
+}

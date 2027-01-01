@@ -1,6 +1,6 @@
 {
- "name": "Arcane Quarry",
- "description": "Mining an area automatically, and storing experience.",
+ "name": "The Quarry",
+ "description": "Digging on a large scale.",
  "icon": "aof_industry:quarry_controller",
  "sortnum": 9
 }

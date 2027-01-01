@@ -1,0 +1,23 @@
+{
+ "name": "Shafts and the Gearbox",
+ "icon": "aof_industry:gearbox",
+ "category": "aof_industry:turning",
+ "sortnum": 3,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:gearbox",
+   "link_recipe": true,
+   "text": "Shafts carry turning in a straight line, from a turning block to the machines along it. Wooden and Iron Shafts both work; Iron Shafts can be longer. A Gearbox turns the line round a corner or splits it in several directions."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:wooden_shaft",
+   "recipe2": "aof_industry:iron_shaft"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:gearbox"
+  }
+ ]
+}

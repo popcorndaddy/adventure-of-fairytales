@@ -1,0 +1,29 @@
+{
+ "name": "Emberforge",
+ "icon": "aof_industry:ember_boiler",
+ "category": "aof_industry:fire",
+ "sortnum": 2,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:ember_boiler",
+   "link_recipe": true,
+   "text": "The Emberforge burns any fuel and sends heat to fire machines, so they don't need fuel of their own."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Heat",
+   "text": "Heat travels through Heat Pipes, up to 16 pipes away, or straight into a machine placed against it. It heats up to 6 machines and burns only while one of them is working.",
+   "live": "Heat travels through Heat Pipes, up to {heat_pipe_reach} pipes away, or straight into a machine placed against it. It heats up to {forge_machines} machines and burns only while one of them is working."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Turning",
+   "text": "Put a Flywheel on its side and the Emberforge also turns machines through Shafts and Drive Belts."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:ember_boiler"
+  }
+ ]
+}

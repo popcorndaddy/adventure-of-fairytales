@@ -1,18 +1,23 @@
 {
  "name": "Introduction",
- "icon": "patchouli:guide_book{\"patchouli:book\":\"aof_industry:artificers_journal\"}",
+ "icon": "aof_industry:artificers_anvil",
  "category": "aof_industry:basics",
  "sortnum": 0,
  "pages": [
   {
-   "type": "patchouli:text",
-   "text": "$(item)Storage & Industry$() adds metalworking, machines and logistics, and later a branch of magic that automates them: Resonance, runes and the $(item)Rune Core$().$(br2)Each tab of this journal covers one part of the mod, in the order you'll need it. JEI shows every recipe.",
-   "title": "Storage & Industry"
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:artificers_anvil",
+   "text": "Storage and Industry adds metalworking, machines, pipes and storage, and later a branch of magic that runs them for you: Resonance, runes and the Rune Core. Each tab covers one part of the mod, in the order you'll need it. JEI shows every recipe, and pressing $(item)U$() on an item shows its uses."
   },
   {
    "type": "patchouli:text",
-   "text": "A rough order to follow:$(li)$(l:aof_industry:basics/anvil)Plates$(/l) on the Artificer's Anvil$(li)$(l:aof_industry:machines/hearth_smelter)The Hearth Smelter$(/l) and $(l:aof_industry:machines/mechanical_press)Mechanical Press$(/l)$(li)$(l:aof_industry:power/ember_generator)Power$(/l) and $(l:aof_industry:machines/alloy_crucible)alloys$(/l)$(li)$(l:aof_industry:ores/crusher)Ore processing$(/l)$(li)$(l:aof_industry:logistics/conveyor)Belts$(/l), $(l:aof_industry:logistics/item_pipe)pipes$(/l) and the $(l:aof_industry:automation/assembler)Assembler$(/l)$(li)$(l:aof_industry:resonance/pockets)Resonance$(/l), $(l:aof_industry:runes/rune_table)runes$(/l) and the $(l:aof_industry:core/rune_core)Rune Core$(/l)",
-   "title": "Progression"
+   "title": "The path",
+   "text": "Start at the Artificer's Anvil and hammer your first plates. Fire machines come next, then turning machines, then alloys and ore processing. Pipes and Bins keep everything moving and stored. Once you find Resonance underground, runes and the Rune Core take over the sorting, storing and crafting, and the Quarry digs for you."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Fire or turning",
+   "text": "Every machine runs on one of two kinds of power. Fire machines (Ember Smelter, Alloy Crucible, Mixing Vat) need heat. Turning machines (Mechanical Press, Crusher, Sifter, Sawmill, Pump, Harvester, Tree Feller, Rancher) need something turning them. Power always travels: through Heat Pipes, Shafts or Drive Belts."
   }
  ]
 }

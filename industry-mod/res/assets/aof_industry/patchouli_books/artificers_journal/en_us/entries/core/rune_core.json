@@ -1,5 +1,5 @@
 {
- "name": "Rune Core",
+ "name": "Building the Rune Core",
  "icon": "aof_industry:rune_core",
  "category": "aof_industry:core",
  "sortnum": 0,
@@ -7,12 +7,12 @@
   {
    "type": "patchouli:spotlight",
    "item": "aof_industry:rune_core",
-   "text": "The $(item)Rune Core$() joins every chest and storage block within 24 blocks into one inventory. Items float to and from it on their own.",
-   "link_recipe": true
+   "link_recipe": true,
+   "text": "The Rune Core joins every chest, Bin and storage block in its range into one inventory, and items float to and from it by themselves."
   },
   {
    "type": "patchouli:multiblock",
-   "name": "Rune Core",
+   "name": "The Rune Core",
    "multiblock": {
     "pattern": [
      [
@@ -36,17 +36,23 @@
      "0": "aof_industry:rune_core"
     }
    },
-   "text": "A 5 by 5 floor of Core Flagstone, the Core in the middle, and a Core Pylon on each corner. Holding the Core shows the outline in the world."
+   "text": "A 5 by 5 floor of Core Flagstone, the Core in the middle, and a Core Pylon on each corner. Holding the Core shows the outline in the world until every block is placed."
   },
   {
    "type": "patchouli:text",
-   "text": "The Core is made by a ritual: a Block of Resonance on the table with two Runesteel Ingots and two Eyes of Ender, for 10,000 Resonance.$(br2)When the structure is complete, strike the Core with a hammer to wake it.",
-   "title": "Waking"
+   "title": "Waking",
+   "text": "The Core is made by a ritual that needs a Resonant Heart. When the structure is complete, strike the Core with a hammer to wake it."
   },
   {
-   "type": "patchouli:text",
-   "text": "Right-click the awake Core to open its screen: everything it can reach, searchable. The Craft tab crafts through an Assembler in range. Use a backpack on the awake Core to empty it straight in.$(br2)Joined chests slowly empty into the Core. A chest with an Item Filter keeps what its filter names, and the Core sorts those items into it. A chest marked with the wrench (sneak-right-click) is hidden from the Core.$(br2)While awake, the Core keeps its area loaded.",
-   "title": "Storage"
+   "type": "aof_industry:ritual",
+   "centre": "aof_industry:resonant_heart",
+   "p1": "aof_industry:runesteel_ingot",
+   "p2": "minecraft:ender_eye",
+   "p3": "aof_industry:runesteel_ingot",
+   "p4": "aof_industry:resonance_block",
+   "result": "aof_industry:rune_core",
+   "title": "Rune Core",
+   "text": "Costs 10,000 Resonance."
   },
   {
    "type": "patchouli:crafting",

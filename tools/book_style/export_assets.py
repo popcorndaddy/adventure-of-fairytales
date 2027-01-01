@@ -113,7 +113,6 @@ def theme_json(book, spots, icons):
         "tab_icons": icons,
         "contents_row": 15,                                   # icons are up to 14 px tall, so rows never touch
         **({"tab_spread": True} if book == "adventure_book" else {}),
-        **({"tab_spread": True} if book == "artificers_journal" else {}),   # 10 tabs: five down each side
     }
 
 

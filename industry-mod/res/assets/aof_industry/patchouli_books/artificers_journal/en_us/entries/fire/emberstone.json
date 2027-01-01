@@ -1,0 +1,19 @@
+{
+ "name": "Emberstone and Ember Dust",
+ "icon": "aof_industry:emberstone_ore",
+ "category": "aof_industry:fire",
+ "sortnum": 0,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:emberstone_ore",
+   "text": "Emberstone Ore is found in the Overworld between Y -48 and Y 16, most often around Y -16, in stone and deepslate. It needs an iron pickaxe and drops Raw Emberstone.",
+   "live": "Emberstone Ore is found in the Overworld between Y {ember_min} and Y {ember_max}, most often around Y -16, in stone and deepslate. It needs an iron pickaxe and drops Raw Emberstone."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Ember Dust",
+   "text": "Raw Emberstone can't be smelted. Hammer it on the anvil for 1 Ember Dust, or crush it in a Crusher for 2. Ember Dust makes Ember Charges and Emberbrass. It glows faintly, like it's still warm."
+  }
+ ]
+}

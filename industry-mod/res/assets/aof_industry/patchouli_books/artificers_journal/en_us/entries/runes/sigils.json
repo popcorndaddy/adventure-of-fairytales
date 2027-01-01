@@ -1,0 +1,69 @@
+{
+ "name": "Sigils",
+ "icon": "aof_industry:kindling_sigil",
+ "category": "aof_industry:runes",
+ "sortnum": 2,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:kindling_sigil",
+   "link_recipe": true,
+   "text": "$(item)Kindling Sigil:$() on an Emberforge or Ember Smelter, burns Resonance instead of fuel, for machines outside a Rune Core's range. $(item)Gathering Sigil:$() on a chest or Bin, pulls in dropped items within 8 blocks. $(item)Mending Sigil:$() on a Reclaimer, takes damaged gear apart as if it were new; on a Quarry Controller, repairs its pickaxes. $(item)Plenty Sigil:$() on a Crusher, Sifter, Mixing Vat or Quarry Controller, a 10% chance of one extra result. $(item)Wisdom Sigil:$() on a tank, draws in experience as Liquid Experience."
+  },
+  {
+   "type": "aof_industry:ritual",
+   "centre": "aof_industry:blank_sigil",
+   "p1": "aof_industry:ember_charge",
+   "p2": "aof_industry:ember_charge",
+   "p3": "minecraft:blaze_rod",
+   "p4": "minecraft:blaze_rod",
+   "result": "aof_industry:kindling_sigil",
+   "title": "Kindling Sigil",
+   "text": "Costs 5,000 Resonance."
+  },
+  {
+   "type": "aof_industry:ritual",
+   "centre": "aof_industry:blank_sigil",
+   "p1": "minecraft:hopper",
+   "p2": "minecraft:hopper",
+   "p3": "minecraft:ender_pearl",
+   "p4": "minecraft:ender_pearl",
+   "result": "aof_industry:gathering_sigil",
+   "title": "Gathering Sigil",
+   "text": "Costs 5,000 Resonance."
+  },
+  {
+   "type": "aof_industry:ritual",
+   "centre": "aof_industry:blank_sigil",
+   "p1": "minecraft:enchanted_book",
+   "p2": "minecraft:diamond_block",
+   "p3": "minecraft:echo_shard",
+   "p4": "minecraft:echo_shard",
+   "result": "aof_industry:mending_sigil",
+   "title": "Mending Sigil",
+   "text": "Costs 20,000 Resonance."
+  },
+  {
+   "type": "aof_industry:ritual",
+   "centre": "aof_industry:blank_sigil",
+   "p1": "minecraft:hay_block",
+   "p2": "minecraft:bone_block",
+   "p3": "minecraft:golden_carrot",
+   "p4": "minecraft:golden_carrot",
+   "result": "aof_industry:plenty_sigil",
+   "title": "Plenty Sigil",
+   "text": "Costs 8,000 Resonance."
+  },
+  {
+   "type": "aof_industry:ritual",
+   "centre": "aof_industry:blank_sigil",
+   "p1": "minecraft:sculk_catalyst",
+   "p2": "minecraft:experience_bottle",
+   "p3": "minecraft:experience_bottle",
+   "p4": "minecraft:lapis_block",
+   "result": "aof_industry:wisdom_sigil",
+   "title": "Wisdom Sigil",
+   "text": "Costs 5,000 Resonance."
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "name": "Bin Upgrades",
+ "icon": "aof_industry:iron_capacity_upgrade",
+ "category": "aof_industry:logistics",
+ "sortnum": 5,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:iron_capacity_upgrade",
+   "link_recipe": true,
+   "text": "Right-click a bin with an upgrade to fit it. Capacity Upgrades multiply what every drawer holds: Iron x2, Emberbrass x4, Moonsilver x8, Cinderite x16 and Voidstone x32. The upgrade shows as a coloured trim on the bin. The Void Upgrade deletes extra items once a drawer is full, so a farm never backs up."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:iron_capacity_upgrade",
+   "recipe2": "aof_industry:void_upgrade"
+  }
+ ]
+}

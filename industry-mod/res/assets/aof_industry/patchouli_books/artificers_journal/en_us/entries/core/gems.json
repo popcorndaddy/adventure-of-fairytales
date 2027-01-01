@@ -1,19 +1,58 @@
 {
- "name": "Pylon Gems",
- "icon": "aof_industry:rough_gem",
+ "name": "Gems and Reach",
+ "icon": "aof_industry:radiant_gem",
  "category": "aof_industry:core",
  "sortnum": 1,
  "pages": [
   {
    "type": "patchouli:spotlight",
-   "item": "aof_industry:rough_gem",
-   "text": "Each gem set in a Core Pylon adds room to the Rune Core's storage: items, and 63 more kinds. The Core itself holds everything, and its gems glow redder as it fills. Right-click a pylon with a gem to set it; sneak-right-click with an empty hand to take it out.$(br2)Need more room? Place up to 8 more Core Pylons anywhere in the Core's range. They light up as they join, and their gems add room too.",
-   "link_recipe": true
+   "item": "aof_industry:radiant_gem",
+   "link_recipe": true,
+   "text": "Each gem set in a Core Pylon adds room to the Core's storage, and the Core's best gem sets its reach: Rough Gem 16 blocks, Cut Gem 24, Polished Gem 32, Radiant Gem 48. Each grade is made by a ritual from the one before. Taking a gem out never loses items."
   },
   {
-   "type": "patchouli:text",
-   "text": "$(li)$(item)Rough Gem$(): 8,000 items$(li)$(item)Cut Gem$(): 32,000$(li)$(item)Polished Gem$(): 128,000$(li)$(item)Radiant Gem$(): 512,000$(br2)Each grade is made by a ritual from the one before. Taking a gem out never loses items: the Core just can't take more until there's room. Break the Core and its item keeps everything.",
-   "title": "Grades"
+   "type": "aof_industry:ritual",
+   "centre": "aof_industry:emberbrass_ingot",
+   "p1": "aof_industry:resonance_shard",
+   "p2": "aof_industry:resonance_shard",
+   "p3": "aof_industry:resonance_shard",
+   "p4": "aof_industry:resonance_shard",
+   "result": "aof_industry:rough_gem",
+   "title": "Rough Gem",
+   "text": "Costs 2,000 Resonance."
+  },
+  {
+   "type": "aof_industry:ritual",
+   "centre": "aof_industry:rough_gem",
+   "p1": "aof_industry:moonsilver_ingot",
+   "p2": "aof_industry:resonance_shard",
+   "p3": "aof_industry:moonsilver_ingot",
+   "p4": "aof_industry:resonance_shard",
+   "result": "aof_industry:cut_gem",
+   "title": "Cut Gem",
+   "text": "Costs 4,000 Resonance."
+  },
+  {
+   "type": "aof_industry:ritual",
+   "centre": "aof_industry:cut_gem",
+   "p1": "aof_industry:resonance_block",
+   "p2": "aof_industry:moonsilver_ingot",
+   "p3": "aof_industry:resonance_block",
+   "p4": "aof_industry:moonsilver_ingot",
+   "result": "aof_industry:polished_gem",
+   "title": "Polished Gem",
+   "text": "Costs 8,000 Resonance."
+  },
+  {
+   "type": "aof_industry:ritual",
+   "centre": "aof_industry:polished_gem",
+   "p1": "minecraft:echo_shard",
+   "p2": "aof_industry:resonance_block",
+   "p3": "aof_industry:voidstone_shard",
+   "p4": "aof_industry:resonance_block",
+   "result": "aof_industry:radiant_gem",
+   "title": "Radiant Gem",
+   "text": "Costs 16,000 Resonance."
   }
  ]
 }

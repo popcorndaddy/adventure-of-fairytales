@@ -1,0 +1,61 @@
+{
+ "name": "Void Link",
+ "icon": "aof_industry:void_link",
+ "category": "aof_industry:void",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:void_link",
+   "link_recipe": true,
+   "text": "Void Links are made as a linked pair. Whatever goes into one comes out of the other: items, liquids, heat and turning, even across dimensions."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Use",
+   "text": "A Void Link clips onto any block face, or onto an Item Pipe, Fluid Pipe, Heat Pipe or Drive Belt. A dyed ring round its lens shows which pair it belongs to. Each Link keeps its own chunk loaded (can be turned off in the config)."
+  },
+  {
+   "type": "patchouli:multiblock",
+   "name": "A linked pair",
+   "multiblock": {
+    "pattern": [
+     [
+      "b",
+      " ",
+      " ",
+      " ",
+      "b",
+      " "
+     ],
+     [
+      "0",
+      " ",
+      " ",
+      " ",
+      "c",
+      "d"
+     ]
+    ],
+    "mapping": {
+     "0": "minecraft:chest[facing=south]",
+     "b": "aof_industry:void_link[facing=up,color=light_blue]",
+     "c": "aof_industry:item_pipe",
+     "d": "minecraft:barrel[facing=south]"
+    }
+   },
+   "text": "Two Void Links with matching rings, one on a chest and one on a pipe across a gap."
+  },
+  {
+   "type": "aof_industry:ritual",
+   "centre": "aof_industry:void_lens",
+   "p1": "aof_industry:voidstone_shard",
+   "p2": "aof_industry:voidstone_shard",
+   "p3": "minecraft:ender_pearl",
+   "p4": "aof_industry:runesteel_ingot",
+   "result": "aof_industry:void_link",
+   "title": "Void Link",
+   "text": "Costs 8,000 Resonance."
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "name": "Mechanical Press",
+ "icon": "aof_industry:mechanical_press",
+ "category": "aof_industry:turning",
+ "sortnum": 6,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:mechanical_press",
+   "link_recipe": true,
+   "text": "The Mechanical Press presses ingots into plates. With a shape on it, it makes gears, wire and other parts instead."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Use",
+   "text": "Right-click it with metal, or throw the metal on top. An empty hand takes the finished parts. It runs only while turned. Each tier presses more parts at once; the tooltip shows how many."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:mechanical_press"
+  }
+ ]
+}

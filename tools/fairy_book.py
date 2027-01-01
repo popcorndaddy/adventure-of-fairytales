@@ -293,26 +293,24 @@ A Blaze Burner needs a blaze. Right-click one with an empty burner.
 
 # ================================================================ STORAGE AND INDUSTRY (AOF: Storage and Industry)
 entry('industry', 'workshop', 'The Workshop', 'aof_industry:artificers_anvil', """
-Storage and Industry is this pack's own workshop: machines that run on fire and heat, and later on magic. Most of it works by hand in the world, with no screens.
+Storage and Industry is this pack's own workshop: machines that run on fire or turning, storage that keeps itself tidy, and later on magic. Most of it works by hand in the world, with no screens.
 
-$(li)It starts at the $(l)Artificer's Anvil$(): lay an ingot on it and strike it with a hammer for plates and parts. Strike in time with the coals and it takes fewer hits.
-$(li)The $(l)Hearth Smelter$() smelts faster than a furnace and burns $(l)Ember Charge$(), made from the dust of Emberstone ore.
-$(li)The $(l)Mechanical Press$() presses metal you lay on it into plates, gears or wire. Turn it with a Hand Crank, a Water Wheel and Drive Belts, or an Ember Engine.
+$(li)It starts at the $(l)Artificer's Anvil$(): lay an ingot on it and strike it with a hammer for plates and parts. A strike while the coals glow counts double.
+$(li)The $(l)Ember Smelter$() smelts in several lanes at once and burns $(l)Ember Charges$(), made from the dust of Emberstone ore.
+$(li)The $(l)Mechanical Press$() presses ingots into plates, gears or wire. Turn it with a Hand Crank, a Water Wheel, or an Emberforge with a Flywheel.
 
 $(li)The $(l)Alloy Crucible$() melts metals together: Emberbrass first, then Steel.
-$(li)An $(l)Ember Generator$() and Brass Heat Pipes run several machines from one fire.
-$(li)Crushers, Sifting Tables, conveyors, pipes and filters move and process your ore, and the $(l)Assembler$() crafts what you ask for from your storage.
-$(li)Later: Resonance, the Rune Table and sigils, the Rune Core and the Arcane Quarry.
+$(li)An $(l)Emberforge$() and Heat Pipes run several machines from one fire.
+$(li)Crushers, Sifters, conveyors, pipes and filters move and process your ore, and the $(l)Assembler$() crafts what you ask for from your storage.
+$(li)Later: Resonance, the Rune Table and sigils, the Rune Core and the Quarry.
 
 The $(l)Artificer's Journal$() covers every machine, step by step.
 """, sort=0)
-entry('industry', 'crates', 'Sorting Station', 'aof_industry:sorting_station', """
-The $(item)Sorting Station$() puts what you bring home into the right chests, through the belts and pipes touching its pillars.
+entry('industry', 'crates', 'Bins', 'aof_industry:oak_bin_1', """
+A $(item)Bin$() holds large amounts of a few items in one block: 1 drawer of 32 stacks, 2 of 16 or 4 of 8. Right-click a drawer to put items in and left-click to take them out. Upgrades make every drawer hold more.
 
-Hang a backpack on its glass, place one against it, or fill it by hand through its screen.
-
-Each item goes to a chest whose filter takes it. Without one, it goes to the chest that already holds the most of it, then to the chest it was last kept in, then to its closest relatives. Anything with nowhere to go waits inside.
-""", [craft('aof_industry:sorting_station')], sort=5)
+Join Bins and chests with Item Pipes and place a $(item)Bin Controller$() on the line. Right-click it with an item to put it away, or hang a backpack on it to empty the whole bag: each item goes back to the place it was kept before.
+""", [craft('aof_industry:oak_bin_1', 'aof_industry:bin_controller')], sort=5)
 entry('industry', 'stamp', 'Keeping Leafy Out', 'aof_buddies:stamp', """
 Some chests are for a purpose, and you don't want Leafy tidying them. Stamp them.
 
@@ -1138,7 +1136,7 @@ TERMS = {
     'Honeybloom': 'mysticalagriculture:honeybloom_seeds', 'Crown': 'mysticalagriculture:crownflower_seeds',
     'Stormbloom': 'mysticalagriculture:stormbloom_seeds', 'Cinderbloom': 'mysticalagriculture:cinderbloom_seeds',
     'Rimebloom': 'mysticalagriculture:rimebloom_seeds', 'Mossbloom': 'mysticalagriculture:mossbloom_seeds',
-    'Duskshade': 'mysticalagriculture:duskshade_seeds', 'Sorting Station': 'aof_industry:sorting_station',
+    'Duskshade': 'mysticalagriculture:duskshade_seeds', 'Bin Controller': 'aof_industry:bin_controller', 'Bin': 'aof_industry:oak_bin_1',
     'Storm Core': 'mysticalbees:storm_core', 'Plating': 'mysticalbees:stormforged_chestplate_plating',
     'Stormcharged Arrow': 'mysticalbees:stormcharged_arrow',
     'Altar': 'aether:altar',

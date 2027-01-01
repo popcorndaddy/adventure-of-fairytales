@@ -1,0 +1,13 @@
+{
+ "name": "Machines in Range",
+ "icon": "aof_industry:hearth_smelter",
+ "category": "aof_industry:core",
+ "sortnum": 4,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:hearth_smelter",
+   "text": "Machines in the Core's range run on its Resonance when they have no fuel, heat or turning of their own. Free power, such as a Water Wheel or an Emberforge, is always used first."
+  }
+ ]
+}

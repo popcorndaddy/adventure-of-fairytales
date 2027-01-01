@@ -1,0 +1,42 @@
+{
+ "name": "Metal Cutter",
+ "icon": "aof_industry:metal_cutter",
+ "category": "aof_industry:decor",
+ "sortnum": 0,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:metal_cutter",
+   "link_recipe": true,
+   "text": "The Metal Cutter is a stonecutter for metal. Put in a metal block and pick a pattern: plating, riveted, cut, checker plate, tiles or pillar. It works for vanilla's iron, copper and gold, our metals, and other mods' metals by tag."
+  },
+  {
+   "type": "patchouli:multiblock",
+   "name": "The Metal Cutter",
+   "multiblock": {
+    "pattern": [
+     [
+      "0"
+     ],
+     [
+      "m"
+     ]
+    ],
+    "mapping": {
+     "0": "aof_industry:metal_cutter[facing=west]",
+     "m": "aof_industry:metal_cutter[facing=west,other=true]"
+    }
+   },
+   "text": "The two-block bench, placed like a bed."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "More from it",
+   "text": "Grates (walkable and see-through), catwalks, railings and catwalk stairs that line up with each other. Gear Fragments found by brushing turn into Old Gearwork here."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:metal_cutter"
+  }
+ ]
+}

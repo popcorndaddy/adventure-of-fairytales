@@ -1,0 +1,23 @@
+{
+ "name": "Sawmill",
+ "icon": "aof_industry:sawmill",
+ "category": "aof_industry:world",
+ "sortnum": 0,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:sawmill",
+   "link_recipe": true,
+   "text": "The Sawmill saws a log into 6 planks and some Sawdust. It takes every mod's wood by tag. It's a turning machine."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Sawdust",
+   "text": "Sawdust is fuel, compost and bone meal in a Mixing Vat. 4 Sawdust make 2 Particle Board, and 4 Particle Board make 2 planks. Particle Board also makes the Pin Board."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:sawmill"
+  }
+ ]
+}

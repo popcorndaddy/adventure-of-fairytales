@@ -1,0 +1,28 @@
+{
+ "name": "Bins",
+ "icon": "aof_industry:oak_bin_1",
+ "category": "aof_industry:logistics",
+ "sortnum": 4,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:oak_bin_1",
+   "link_recipe": true,
+   "text": "A Bin stores large amounts of a few items in one block. Bins come with 1, 2 or 4 drawers: one drawer holds 32 stacks of one item, two hold 16 stacks each, and four hold 8 stacks each. The front shows each item and how many are inside."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Use",
+   "text": "Right-click with an item to put it in, and left-click to take a stack out. Bins come in oak, spruce and dark oak; sneak and right-click with the wrench to lock a drawer to its item, even when it's empty."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:oak_bin_1",
+   "recipe2": "aof_industry:oak_bin_2"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:oak_bin_4"
+  }
+ ]
+}

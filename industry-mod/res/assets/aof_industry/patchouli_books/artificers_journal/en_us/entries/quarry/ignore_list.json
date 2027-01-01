@@ -1,0 +1,13 @@
+{
+ "name": "Ignore List",
+ "icon": "minecraft:cobblestone",
+ "category": "aof_industry:quarry",
+ "sortnum": 3,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "minecraft:cobblestone",
+   "text": "The Ignore List throws away items you don't want: type an item ID, a #tag or an @mod, or drop an item in its box. It starts with stone and cobblestone."
+  }
+ ]
+}

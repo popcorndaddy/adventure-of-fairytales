@@ -1,0 +1,24 @@
+{
+ "name": "Kettle and Teas",
+ "icon": "aof_industry:kettle",
+ "category": "aof_industry:decor",
+ "sortnum": 10,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:kettle",
+   "link_recipe": true,
+   "text": "The Kettle makes teas. Fill it with a water bucket (4 cups) and heat it on a campfire, a Farmer's Delight stove or a Heat Pipe. Add a plant; the Kettle whistles when the tea is ready. Pour it into a Teacup, and you get the cup back after drinking."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Teas",
+   "text": "There are 17 teas, and an eighteenth with Hexerei, all, made from plants by tag, each with a gentle effect, weaker than a potion. Sugar makes the effect last longer, and milk also clears bad effects. Every tea counts as its own food for Spice of Life."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:kettle",
+   "recipe2": "aof_industry:unfired_teacup"
+  }
+ ]
+}

@@ -18,8 +18,8 @@
 			image: "aof:textures/quests/glow.png"
 			order: -2
 			rotation: 0.0d
-			width: 36.0d
-			x: 0.0d
+			width: 39.6d
+			x: -1.8000000000000007d
 			y: -6.3d
 		}
 		{
@@ -163,7 +163,7 @@
 			order: 1
 			rotation: 0.0d
 			width: 6.550000000000001d
-			x: -7.6d
+			x: -9.4d
 			y: -8.25d
 		}
 		{
@@ -1417,12 +1417,38 @@
 		}
 		{
 			dependencies: ["7773777CE4C60913"]
-			description: ["Resonance gathers in hidden pockets underground. The Resonance Compass points to the nearest one, and near it you start to hear the hum."]
-			icon: "aof_industry:resonance_compass"
-			id: "4ED15505D66AF5FA"
+			description: ["Cinderite Ore is found in the basalt deltas and blackstone. It makes the fourth tier of machines and pipes."]
+			icon: "aof_industry:cinderite_ingot"
+			id: "75EE7C012DE09F30"
 			rewards: [
 				{
-					id: "4BF89BA52FEBDB0B"
+					id: "1AAA7F82F2F6954E"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "aof_violet_circle"
+			tasks: [
+				{
+					consume_items: false
+					count: 4L
+					id: "2A5F1FC79D4C79A6"
+					item: "aof_industry:cinderite_ingot"
+					type: "item"
+				}
+			]
+			title: "Cinderite"
+			x: -2.2d
+			y: -7.2d
+		}
+		{
+			dependencies: ["75EE7C012DE09F30"]
+			description: ["The hottest fuel. An Emberforge burning one sends heat further through its pipes."]
+			icon: "aof_industry:blazing_charge"
+			id: "5AC629B77F9A4F50"
+			rewards: [
+				{
+					id: "2E184A7FB12BBFEC"
 					type: "xp"
 					xp: 60
 				}
@@ -1431,18 +1457,18 @@
 			tasks: [
 				{
 					consume_items: false
-					id: "213566A1BFE050DF"
-					item: "aof_industry:resonance_compass"
+					id: "537A7DDBF9A099FB"
+					item: "aof_industry:blazing_charge"
 					type: "item"
 				}
 			]
-			title: "Something Hums"
-			x: -2.2d
+			title: "Blazing Charge"
+			x: -4.0d
 			y: -7.2d
 		}
 		{
-			dependencies: ["4ED15505D66AF5FA"]
-			description: ["Mine Resonance shards from a pocket. Leave the budding blocks in place and more will grow."]
+			dependencies: ["7773777CE4C60913"]
+			description: ["Resonance crystals grow in geodes deep in the Overworld. Break a full cluster for its shards, and leave the budding blocks in place so more grow."]
 			icon: "aof_industry:resonance_shard"
 			id: "12193C0A7D525668"
 			rewards: [
@@ -1463,12 +1489,12 @@
 				}
 			]
 			title: "Resonance"
-			x: -4.0d
+			x: -5.800000000000001d
 			y: -7.2d
 		}
 		{
 			dependencies: ["12193C0A7D525668"]
-			description: ["The Resonance Extractor draws raw Resonance from a pocket, and the Attuner turns it into the magic the later machines run on."]
+			description: ["The Extractor draws Raw Resonance from crystals, and the Attuner turns it into the energy used by runes, the Rune Core and the Quarry."]
 			icon: "aof_industry:resonance_attuner"
 			id: "77ECC6420ECE2CDD"
 			rewards: [
@@ -1493,13 +1519,13 @@
 					type: "item"
 				}
 			]
-			title: "Holding the Hum"
-			x: -5.800000000000001d
+			title: "Extractor and Attuner"
+			x: -7.6000000000000005d
 			y: -7.2d
 		}
 		{
 			dependencies: ["77ECC6420ECE2CDD"]
-			description: ["Runesteel and the Rune Table bring magic into the workshop. The table binds sigils in a short ritual."]
+			description: ["Place the four pedestals on the diagonals, two blocks out from the table. Put the ingredients on them, then strike the table with a hammer."]
 			icon: "aof_industry:rune_table"
 			id: "11813439162C24BF"
 			rewards: [
@@ -1521,22 +1547,22 @@
 					consume_items: false
 					count: 4L
 					id: "76DE3648507685C5"
-					item: "aof_industry:runesteel_ingot"
+					item: "aof_industry:rune_pedestal"
 					type: "item"
 				}
 			]
-			title: "The Rune Table"
-			x: -7.6000000000000005d
+			title: "Rune Table"
+			x: -9.4d
 			y: -7.2d
 		}
 		{
 			dependencies: ["11813439162C24BF"]
-			description: ["Sigils teach old machines new tricks. Put one on a machine to change how it works."]
-			icon: "aof_industry:kindling_sigil"
-			id: "39DACE9A7922253A"
+			description: ["Steel and Resonance, made at the Rune Table. It's also a Tinkers' Construct material and a focus for Iron's Spells."]
+			icon: "aof_industry:runesteel_ingot"
+			id: "336EFF3CDAF13387"
 			rewards: [
 				{
-					id: "3147462A24E4999F"
+					id: "6A66B605AABCB9DC"
 					type: "xp"
 					xp: 80
 				}
@@ -1545,54 +1571,19 @@
 			tasks: [
 				{
 					consume_items: false
-					id: "79B82D2A52385EEE"
-					item: "aof_industry:blank_sigil"
-					type: "item"
-				}
-				{
-					consume_items: false
-					id: "46B8BDD904909ACB"
-					item: "aof_industry:kindling_sigil"
+					count: 4L
+					id: "4B47D155100B5BD3"
+					item: "aof_industry:runesteel_ingot"
 					type: "item"
 				}
 			]
-			title: "Your First Sigil"
-			x: -9.4d
-			y: -7.2d
-		}
-		{
-			dependencies: ["39DACE9A7922253A"]
-			description: ["The Rune Core is a multiblock at the heart of your workshop. Once awake, it links every bound machine and storage block in its reach."]
-			icon: "aof_industry:rune_core"
-			id: "472DE1141057FDC2"
-			rewards: [
-				{
-					id: "2B4C60DF088A127A"
-					item: "aof_buddies:epic_reward_crate"
-					type: "item"
-				}
-				{
-					id: "11908E053F37FA6E"
-					type: "xp"
-					xp: 150
-				}
-			]
-			shape: "aof_violet_circle"
-			tasks: [
-				{
-					consume_items: false
-					id: "319A5C7D8924D761"
-					item: "aof_industry:rune_core"
-					type: "item"
-				}
-			]
-			title: "The Core Awakens"
+			title: "Runesteel"
 			x: -11.2d
 			y: -7.2d
 		}
 		{
-			dependencies: ["472DE1141057FDC2"]
-			description: ["Mark out a region with quarry pillars and the quarry mines it for you. Its controller sets the depth and starts or stops it."]
+			dependencies: ["336EFF3CDAF13387"]
+			description: ["Digs out a whole area on Resonance. The pillars set its size, speed and pickaxes: start with Steel."]
 			icon: "aof_industry:quarry_controller"
 			id: "27DF557313479872"
 			rewards: [
@@ -1623,8 +1614,63 @@
 					type: "item"
 				}
 			]
-			title: "The Arcane Quarry"
+			title: "The Quarry"
 			x: -13.0d
+			y: -7.2d
+		}
+		{
+			dependencies: ["11813439162C24BF"]
+			description: ["Made from a Heart Crystal, a rare crystal in Resonance pockets."]
+			icon: "aof_industry:resonant_heart"
+			id: "223E0AC032AFC187"
+			rewards: [
+				{
+					id: "2CC31C77A4798578"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "aof_violet_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "622C04A6AF4E48D4"
+					item: "aof_industry:resonant_heart"
+					type: "item"
+				}
+			]
+			title: "Resonant Heart"
+			x: -14.8d
+			y: -7.2d
+		}
+		{
+			dependencies: ["223E0AC032AFC187"]
+			description: ["Build the Core with its floor and four pylons, then strike it with a hammer to wake it. It joins every chest and Bin in range into one inventory."]
+			icon: "aof_industry:rune_core"
+			id: "472DE1141057FDC2"
+			rewards: [
+				{
+					id: "2B4C60DF088A127A"
+					item: "aof_buddies:epic_reward_crate"
+					type: "item"
+				}
+				{
+					id: "11908E053F37FA6E"
+					type: "xp"
+					xp: 150
+				}
+			]
+			shape: "aof_violet_circle"
+			tasks: [
+				{
+					advancement: "aof_industry:quests/core_awake"
+					criterion: ""
+					id: "319A5C7D8924D761"
+					type: "advancement"
+				}
+			]
+			title: "The Rune Core"
+			x: -16.6d
 			y: -7.2d
 		}
 		{

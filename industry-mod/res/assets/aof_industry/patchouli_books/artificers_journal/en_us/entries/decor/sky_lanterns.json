@@ -1,0 +1,23 @@
+{
+ "name": "Sky Lanterns",
+ "icon": "aof_industry:sky_lantern",
+ "category": "aof_industry:decor",
+ "sortnum": 8,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:sky_lantern",
+   "link_recipe": true,
+   "text": "Sky Lanterns come in three sizes and any dye colour. Dye one in a crafting grid to change its colour."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:small_sky_lantern",
+   "recipe2": "aof_industry:sky_lantern"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:large_sky_lantern"
+  }
+ ]
+}

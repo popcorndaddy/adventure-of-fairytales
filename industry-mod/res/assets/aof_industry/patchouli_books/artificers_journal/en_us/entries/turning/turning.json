@@ -1,0 +1,13 @@
+{
+ "name": "What turning is",
+ "icon": "aof_industry:iron_shaft",
+ "category": "aof_industry:turning",
+ "sortnum": 0,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:iron_shaft",
+   "text": "Turning machines need something spinning them. A Hand Crank, a Water Wheel or an Emberforge with a Flywheel makes the turning, and Shafts, Gearboxes and Drive Belts carry it to the machines. A turning Create shaft counts too."
+  }
+ ]
+}

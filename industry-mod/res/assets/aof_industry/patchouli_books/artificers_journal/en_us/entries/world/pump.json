@@ -1,0 +1,25 @@
+{
+ "name": "Pump",
+ "icon": "aof_industry:pump",
+ "category": "aof_industry:world",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:pump",
+   "link_recipe": true,
+   "text": "The Pump draws water, lava or any other liquid from the world into a tank or Fluid Pipe. It's a turning machine and reaches 8 blocks.",
+   "live": "The Pump draws water, lava or any other liquid from the world into a tank or Fluid Pipe. It's a turning machine and reaches {pump_reach} blocks."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Sources",
+   "text": "Water is endless from a 2x2 pool or larger. Each lava source gives about 10 buckets and is then used up. It pumps water at 1 bucket a second and lava at 1 bucket every 4 seconds.",
+   "live": "Water is endless from a 2x2 pool or larger. Each lava source gives about {lava_per_source} buckets and is then used up. It pumps water at 1 bucket a second and lava at 1 bucket every 4 seconds."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:pump"
+  }
+ ]
+}

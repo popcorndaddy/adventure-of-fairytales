@@ -1,0 +1,13 @@
+{
+ "name": "Ores",
+ "icon": "aof_industry:raw_moonsilver",
+ "category": "aof_industry:ores",
+ "sortnum": 0,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:raw_moonsilver",
+   "text": "$(item)Emberstone:$() the Overworld, deep underground. $(item)Moonsilver:$() the Overworld, from Y 80 upward, in mountains and cliffs. $(item)Cinderite:$() the Nether, in basalt deltas and blackstone. $(item)Voidstone:$() the End islands. Each needs an iron pickaxe, and other dimension mods get bonus ore spots when they're installed."
+  }
+ ]
+}

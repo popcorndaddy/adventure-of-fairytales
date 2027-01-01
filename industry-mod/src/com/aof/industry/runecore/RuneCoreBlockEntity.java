@@ -404,6 +404,12 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
         if (!rest.isEmpty()) net.minecraft.world.Containers.dropItemStack(level, worldPosition.getX() + .5, worldPosition.getY() + 1.2, worldPosition.getZ() + .5, rest);
     }
 
+    /** Anyone standing by an awake Core has woken one, as far as the questbook cares. */
+    private void seen() {
+        var a = level.getServer() == null ? null : level.getServer().getAdvancements().getAdvancement(new net.minecraft.resources.ResourceLocation("aof_industry", "quests/core_awake")); if (a == null) return;
+        for (var p : level.players()) if (p instanceof net.minecraft.server.level.ServerPlayer sp && p.distanceToSqr(worldPosition.getCenter()) < 256) sp.getAdvancements().award(a, "awake");
+    }
+
     // ---- ticking ----
     public static void serverTick(Level level, BlockPos pos, BlockState s, RuneCoreBlockEntity e) {
         if (e.syncSoon) { e.syncSoon = false; e.sync(); }                      // last tick's new flights, sent together
@@ -414,7 +420,7 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
         if (!e.awake()) return;
         if (e.state == State.AWAKENING && level.getGameTime() - e.start >= CoreRules.AWAKEN) { e.state = State.AWAKE; e.setChanged(); e.sync(); }
         if (e.state != State.AWAKE) return;
-        if (--e.scanIn <= 0) { e.scanIn = 100; e.scan(); e.keepLoaded(); }
+        if (--e.scanIn <= 0) { e.scanIn = 100; e.scan(); e.keepLoaded(); e.seen(); }
         if (!e.flights.isEmpty()) e.land();
         if (--e.drainIn <= 0) { e.drainIn = ServerConfig.CORE_DRAIN_EVERY.get(); e.drain(); e.sortOut(); }
         if (ServerConfig.BLUEPRINT_CORE_BUILDS.get() && --e.buildIn <= 0) {   // Ch 13: Builder's Stakes in range are built from storage

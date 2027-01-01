@@ -1,0 +1,13 @@
+{
+ "name": "Liquids",
+ "icon": "minecraft:water_bucket",
+ "category": "aof_industry:quarry",
+ "sortnum": 2,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "minecraft:water_bucket",
+   "text": "The Quarry seals liquids as it digs. Each water or lava source inside the area becomes cobblestone from its own mined stone, and it walls off its border wherever liquid touches it."
+  }
+ ]
+}

@@ -13,14 +13,14 @@
 			corner: false
 			dependency: ""
 			dev: false
-			height: 31.099999999999998d
+			height: 33.5d
 			hover: [ ]
 			image: "aof:textures/quests/glow.png"
 			order: -2
 			rotation: 0.0d
-			width: 36.0d
-			x: -1.8000000000000007d
-			y: -4.85d
+			width: 41.4d
+			x: -4.5d
+			y: -6.050000000000001d
 		}
 		{
 			alpha: 255
@@ -36,7 +36,7 @@
 			rotation: 0.0d
 			width: 9.0d
 			x: 0.0d
-			y: -19.369827586206895d
+			y: -21.769827586206898d
 		}
 		{
 			alpha: 255
@@ -131,7 +131,7 @@
 			order: 1
 			rotation: 0.0d
 			width: 4.2d
-			x: -7.6d
+			x: -11.2d
 			y: -8.05d
 		}
 		{
@@ -195,8 +195,40 @@
 			order: 1
 			rotation: 0.0d
 			width: 5.15d
-			x: -7.6d
+			x: -11.2d
 			y: -12.850000000000001d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/j1_first_days/label_world.png"
+			order: 1
+			rotation: 0.0d
+			width: 5.750000000000001d
+			x: -4.9d
+			y: -15.450000000000001d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/j1_first_days/label_gear.png"
+			order: 1
+			rotation: 0.0d
+			width: 6.3500000000000005d
+			x: 4.0d
+			y: -15.450000000000001d
 		}
 		{
 			alpha: 255
@@ -228,7 +260,7 @@
 			rotation: 0.0d
 			width: 2.2d
 			x: -4.0d
-			y: -15.65d
+			y: -18.05d
 		}
 		{
 			alpha: 255
@@ -244,7 +276,7 @@
 			rotation: 0.0d
 			width: 6.9d
 			x: 4.9d
-			y: -15.65d
+			y: -18.05d
 		}
 	]
 	order_index: 0
@@ -535,7 +567,7 @@
 			]
 			title: "Diamond Pickaxe"
 			x: 0.0d
-			y: -13.2d
+			y: -14.4d
 		}
 		{
 			dependencies: ["3150BC973B152EE7"]
@@ -573,7 +605,7 @@
 			]
 			title: "Enchanting"
 			x: 0.0d
-			y: -14.6d
+			y: -17.0d
 		}
 		{
 			dependencies: ["6937441E32A9AFF9"]
@@ -619,7 +651,7 @@
 			]
 			title: "A Gate of Fire"
 			x: 0.0d
-			y: -16.4d
+			y: -18.8d
 		}
 		{
 			dependencies: ["210E35D71C7C3F27"]
@@ -1161,7 +1193,7 @@
 		}
 		{
 			dependencies: ["3FB01AB082159364"]
-			description: ["Storage and Industry starts at the Artificer's Anvil. Lay an ingot on it and strike with the hammer in time with the coals: good strikes take fewer hits."]
+			description: ["Storage and Industry starts here. Put an ingot on the Artificer's Anvil and strike it with the hammer to make a plate. A strike while the coals glow counts double."]
 			icon: "aof_industry:artificers_anvil"
 			id: "2B205F4855318D66"
 			rewards: [
@@ -1186,13 +1218,13 @@
 					type: "item"
 				}
 			]
-			title: "The Artificer's Anvil"
+			title: "Artificer's Anvil"
 			x: -2.2d
 			y: -7.0d
 		}
 		{
 			dependencies: ["2B205F4855318D66"]
-			description: ["Iron plates are the base of nearly every machine in the workshop."]
+			description: ["Plates go into nearly every recipe in the mod."]
 			icon: "aof_industry:iron_plate"
 			id: "445D52C89AD500E5"
 			rewards: [
@@ -1218,24 +1250,18 @@
 					type: "item"
 				}
 			]
-			title: "Your First Plate"
+			title: "First Plate"
 			x: -4.0d
 			y: -7.0d
 		}
 		{
 			dependencies: ["445D52C89AD500E5"]
-			description: ["Emberstone ore glows in the stone. Hammer raw Emberstone on the anvil for Ember Dust, then craft the dust with coal or charcoal into Ember Charge, a fuel that burns hot."]
-			icon: "aof_industry:ember_charge"
-			id: "6851FDC1999330F6"
+			description: ["Holds 9 stacks of plates, gears and other parts. The anvil and the Assembler take parts straight from it."]
+			icon: "aof_industry:parts_pouch"
+			id: "1B17A8096FF74B79"
 			rewards: [
 				{
-					count: 8
-					id: "44FBC2EBD96E6D46"
-					item: "minecraft:coal"
-					type: "item"
-				}
-				{
-					id: "6BBCA68190505E45"
+					id: "19C2EE52C8AF5252"
 					type: "xp"
 					xp: 40
 				}
@@ -1244,25 +1270,152 @@
 			tasks: [
 				{
 					consume_items: false
-					id: "13B6B8681CE88ACF"
-					item: "aof_industry:ember_dust"
+					id: "1CB159D20BA7E430"
+					item: "aof_industry:parts_pouch"
 					type: "item"
 				}
+			]
+			title: "Parts Pouch"
+			x: -5.800000000000001d
+			y: -7.0d
+		}
+		{
+			dependencies: ["445D52C89AD500E5"]
+			description: ["A Bin stores up to 32 stacks of one item in a single block. Bins come with 1, 2 or 4 drawers, in oak, spruce or dark oak, and upgrades make them hold far more."]
+			icon: "aof_industry:oak_bin_1"
+			id: "78C438168563634C"
+			rewards: [
+				{
+					id: "692A2BF22EED15EC"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "aof_amber_circle"
+			tasks: [
+				{
+					advancement: "aof_industry:quests/bin"
+					criterion: ""
+					id: "1AD6B1DD41C49017"
+					type: "advancement"
+				}
+			]
+			title: "Bins"
+			x: -7.6000000000000005d
+			y: -7.0d
+		}
+		{
+			dependencies: ["2B205F4855318D66"]
+			description: ["Emberstone Ore is found deep underground, most often around Y -16. Hammer Raw Emberstone on the anvil for Ember Dust."]
+			icon: "aof_industry:raw_emberstone"
+			id: "6851FDC1999330F6"
+			rewards: [
+				{
+					id: "44FBC2EBD96E6D46"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "aof_amber_circle"
+			tasks: [
 				{
 					consume_items: false
 					count: 4L
-					id: "7D34248002CEAFF9"
+					id: "13B6B8681CE88ACF"
+					item: "aof_industry:raw_emberstone"
+					type: "item"
+				}
+			]
+			title: "Emberstone"
+			x: -9.4d
+			y: -7.0d
+		}
+		{
+			dependencies: ["6851FDC1999330F6"]
+			description: ["A fuel made from Ember Dust that burns 15 times longer than coal."]
+			icon: "aof_industry:ember_charge"
+			id: "3079ED353F5E1AB8"
+			rewards: [
+				{
+					count: 8
+					id: "5D19C4AEED02C41F"
+					item: "minecraft:coal"
+					type: "item"
+				}
+				{
+					id: "1A4B47728A545715"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "aof_amber_circle"
+			tasks: [
+				{
+					consume_items: false
+					count: 4L
+					id: "5FE10A53CDE21235"
 					item: "aof_industry:ember_charge"
 					type: "item"
 				}
 			]
 			title: "Ember Charge"
-			x: -5.800000000000001d
+			x: -11.2d
 			y: -7.0d
 		}
 		{
-			dependencies: ["6851FDC1999330F6"]
-			description: ["The Hearth Smelter smelts faster than a furnace and runs best on Ember Charge."]
+			dependencies: ["3079ED353F5E1AB8"]
+			description: ["The Emberforge burns any fuel and sends heat to your fire machines, so they need no fuel of their own."]
+			icon: "aof_industry:ember_boiler"
+			id: "101A29CB56F51337"
+			rewards: [
+				{
+					id: "6782454F5612BEA2"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "aof_amber_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "198C4FAA1F525A19"
+					item: "aof_industry:ember_boiler"
+					type: "item"
+				}
+			]
+			title: "Emberforge"
+			x: -13.0d
+			y: -7.0d
+		}
+		{
+			dependencies: ["101A29CB56F51337"]
+			description: ["Heat Pipes carry heat from the Emberforge to every fire machine they touch."]
+			icon: "aof_industry:brass_heat_pipe"
+			id: "40EC4A42296E6A6F"
+			rewards: [
+				{
+					id: "61B620069206515B"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "aof_amber_circle"
+			tasks: [
+				{
+					consume_items: false
+					count: 4L
+					id: "40797F3C9CDAD074"
+					item: "aof_industry:brass_heat_pipe"
+					type: "item"
+				}
+			]
+			title: "Heat Pipes"
+			x: -14.8d
+			y: -7.0d
+		}
+		{
+			dependencies: ["101A29CB56F51337"]
+			description: ["A furnace with several lanes that smelt side by side. Each tier is crafted around the one before it."]
 			icon: "aof_industry:hearth_smelter"
 			id: "6098EC9511DDC8B1"
 			rewards: [
@@ -1281,18 +1434,18 @@
 					type: "item"
 				}
 			]
-			title: "Hearth Smelter"
-			x: -7.6000000000000005d
+			title: "Ember Smelter"
+			x: -16.6d
 			y: -7.0d
 		}
 		{
-			dependencies: ["6098EC9511DDC8B1"]
-			description: ["Put the Hand Crank on top of the press and lay metal on its bed by hand. Each turn of the crank presses it into a plate.", "", "Lay a shape plate on the bed first to press gears or wire instead."]
-			icon: "aof_industry:mechanical_press"
-			id: "37B5F0664E30DD59"
+			dependencies: ["101A29CB56F51337"]
+			description: ["Melts metals together into alloys. Put the metals in, wait, and pull the lever to pour an ingot."]
+			icon: "aof_industry:alloy_crucible"
+			id: "7DBCAAE79DA90D08"
 			rewards: [
 				{
-					id: "776066F567781AE5"
+					id: "4129358F02748093"
 					type: "xp"
 					xp: 50
 				}
@@ -1301,66 +1454,28 @@
 			tasks: [
 				{
 					consume_items: false
-					id: "6D44449D6748C721"
-					item: "aof_industry:mechanical_press"
-					type: "item"
-				}
-				{
-					consume_items: false
-					id: "4A32C6BE0A4D2089"
-					item: "aof_industry:hand_crank"
+					id: "25FD737182BBD986"
+					item: "aof_industry:alloy_crucible"
 					type: "item"
 				}
 			]
-			title: "The Mechanical Press"
-			x: -9.4d
+			title: "Alloy Crucible"
+			x: -18.4d
 			y: -7.0d
 		}
 		{
-			dependencies: ["37B5F0664E30DD59"]
-			description: ["The Alloy Crucible melts metals together. Emberbrass is the workshop's first alloy, and its first gear needs it."]
+			dependencies: ["7DBCAAE79DA90D08"]
+			description: ["The mod's two key alloys. Emberbrass is copper, gold and Ember Dust; Steel is iron and a little Emberbrass."]
 			icon: "aof_industry:emberbrass_ingot"
 			id: "3CE63DAE6C614FD6"
 			rewards: [
 				{
 					id: "1D7CF10C06D78805"
-					type: "xp"
-					xp: 60
-				}
-			]
-			shape: "aof_amber_circle"
-			tasks: [
-				{
-					consume_items: false
-					id: "758AFD52024382D7"
-					item: "aof_industry:alloy_crucible"
-					type: "item"
-				}
-				{
-					consume_items: false
-					count: 4L
-					id: "4C5BE9EB33589B99"
-					item: "aof_industry:emberbrass_ingot"
-					type: "item"
-				}
-			]
-			title: "Emberbrass"
-			x: -11.2d
-			y: -7.0d
-		}
-		{
-			dependencies: ["3CE63DAE6C614FD6"]
-			description: ["A Water Wheel in flowing water turns your machines through Drive Belts. Pull a belt from the wheel to a machine's back. A belt reaches five blocks; a Belt Post carries it further."]
-			icon: "aof_industry:water_wheel"
-			id: "2862FF9685E69B3E"
-			rewards: [
-				{
-					id: "2C0BBB8FD76AC158"
 					item: "aof_buddies:rare_reward_crate"
 					type: "item"
 				}
 				{
-					id: "29F962169D7C1A4F"
+					id: "35B970872010E6D5"
 					type: "xp"
 					xp: 80
 				}
@@ -1369,19 +1484,21 @@
 			tasks: [
 				{
 					consume_items: false
-					id: "1893429B177A5884"
-					item: "aof_industry:water_wheel"
+					count: 4L
+					id: "758AFD52024382D7"
+					item: "aof_industry:emberbrass_ingot"
 					type: "item"
 				}
 				{
 					consume_items: false
-					id: "7990EAE3221DE37A"
-					item: "aof_industry:drive_belt"
+					count: 4L
+					id: "4C5BE9EB33589B99"
+					item: "aof_industry:steel_ingot"
 					type: "item"
 				}
 			]
-			title: "Water Wheel and Belts"
-			x: -13.0d
+			title: "Emberbrass and Steel"
+			x: -20.2d
 			y: -7.0d
 		}
 		{
@@ -1958,66 +2075,95 @@
 		}
 		{
 			dependencies: ["23F0D37F56735A82"]
-			description: ["The Ember Generator heats every machine its Brass Heat Pipes reach, so one fire can run several machines."]
-			icon: "aof_industry:ember_boiler"
-			id: "101A29CB56F51337"
+			description: ["Some machines need something turning them. Place a Hand Crank on a machine and hold right-click, or set a Water Wheel on water and run a Drive Belt from it."]
+			icon: "aof_industry:water_wheel"
+			id: "2862FF9685E69B3E"
 			rewards: [
 				{
-					id: "6782454F5612BEA2"
+					id: "2C0BBB8FD76AC158"
 					type: "xp"
-					xp: 60
+					xp: 50
 				}
 			]
 			shape: "aof_amber_circle"
 			tasks: [
 				{
-					consume_items: false
-					id: "198C4FAA1F525A19"
-					item: "aof_industry:ember_boiler"
-					type: "item"
-				}
-				{
-					consume_items: false
-					count: 4L
-					id: "6B0DB8C0976FA3AC"
-					item: "aof_industry:brass_heat_pipe"
-					type: "item"
+					advancement: "aof_industry:quests/turning"
+					criterion: ""
+					id: "1893429B177A5884"
+					type: "advancement"
 				}
 			]
-			title: "Shared Heat"
+			title: "First Turning"
 			x: -2.2d
 			y: -11.8d
 		}
 		{
-			dependencies: ["101A29CB56F51337"]
-			description: ["Melt three iron and one Emberbrass in the Alloy Crucible to make four steel."]
-			icon: "aof_industry:steel_ingot"
-			id: "5FF9477CB01B4A29"
+			dependencies: ["2862FF9685E69B3E"]
+			description: ["Presses ingots into plates while it turns. With a shape on it, it makes gears or wire instead."]
+			icon: "aof_industry:mechanical_press"
+			id: "37B5F0664E30DD59"
 			rewards: [
 				{
-					id: "19BBE64E0C067F98"
+					id: "776066F567781AE5"
 					type: "xp"
-					xp: 60
+					xp: 50
 				}
 			]
 			shape: "aof_amber_circle"
 			tasks: [
 				{
 					consume_items: false
-					count: 4L
-					id: "318373F9B728E498"
-					item: "aof_industry:steel_ingot"
+					id: "6D44449D6748C721"
+					item: "aof_industry:mechanical_press"
 					type: "item"
 				}
 			]
-			title: "Steel"
+			title: "Mechanical Press"
 			x: -4.0d
 			y: -11.8d
 		}
 		{
-			dependencies: ["5FF9477CB01B4A29"]
-			description: ["The Ember Engine burns any furnace fuel and turns every machine it stands next to, twice as fast as a Water Wheel and with no belts."]
-			icon: "aof_industry:ember_engine"
+			dependencies: ["37B5F0664E30DD59"]
+			description: ["Shafts carry turning in a straight line, a Gearbox takes it round a corner, and a Drive Belt carries it across a gap."]
+			icon: "aof_industry:gearbox"
+			id: "7EF7B6C5B72E567F"
+			rewards: [
+				{
+					id: "2A446AD6E4B5C327"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "aof_amber_circle"
+			tasks: [
+				{
+					advancement: "aof_industry:quests/shaft"
+					criterion: ""
+					id: "1AEB2D3D8EBEC26E"
+					type: "advancement"
+				}
+				{
+					consume_items: false
+					id: "3791B1BE8EF6D004"
+					item: "aof_industry:gearbox"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "694A3CC555D72412"
+					item: "aof_industry:drive_belt"
+					type: "item"
+				}
+			]
+			title: "Shafts and Belts"
+			x: -5.800000000000001d
+			y: -11.8d
+		}
+		{
+			dependencies: ["7EF7B6C5B72E567F"]
+			description: ["Put a Flywheel on the side of an Emberforge and the forge turns machines as well as heating them."]
+			icon: "aof_industry:flywheel"
 			id: "22607CF5A817726F"
 			rewards: [
 				{
@@ -2031,17 +2177,17 @@
 				{
 					consume_items: false
 					id: "216F40122E50D46C"
-					item: "aof_industry:ember_engine"
+					item: "aof_industry:flywheel"
 					type: "item"
 				}
 			]
-			title: "The Ember Engine"
-			x: -5.800000000000001d
+			title: "Flywheel"
+			x: -7.6000000000000005d
 			y: -11.8d
 		}
 		{
-			dependencies: ["22607CF5A817726F"]
-			description: ["The Crusher breaks ore into crushed ore. Brush it on the Sifting Table for bonus nuggets, and now and then something old. The Sifter does the brushing for you."]
+			dependencies: ["37B5F0664E30DD59"]
+			description: ["Crushes any mod's raw ore into Crushed Ore, with a chance of a second one from each."]
 			icon: "aof_industry:crusher"
 			id: "50924ED3B9803215"
 			rewards: [
@@ -2059,46 +2205,90 @@
 					item: "aof_industry:crusher"
 					type: "item"
 				}
-				{
-					consume_items: false
-					id: "5F953141EBAC19EA"
-					item: "aof_industry:sifting_table"
-					type: "item"
-				}
 			]
-			title: "Ore into More"
-			x: -7.6000000000000005d
+			title: "Crusher"
+			x: -9.4d
 			y: -11.8d
 		}
 		{
 			dependencies: ["50924ED3B9803215"]
-			description: ["Conveyor belts run for free and shape themselves to their neighbours: flat, sloped, around corners and split in two."]
-			icon: "aof_industry:conveyor"
-			id: "20356B435CECAAFF"
+			description: ["Sifts Crushed Ore for extra nuggets, and gravel, sand and soul sand for other finds."]
+			icon: "aof_industry:sifter"
+			id: "1518A1908884754C"
 			rewards: [
 				{
-					id: "51B134A202A49D13"
+					id: "794532C3F00E8E2E"
 					type: "xp"
-					xp: 50
+					xp: 60
 				}
 			]
 			shape: "aof_amber_circle"
 			tasks: [
 				{
 					consume_items: false
-					count: 8L
-					id: "1E9EDF07A029C0BD"
-					item: "aof_industry:conveyor"
+					id: "2A82EAFC747C8D86"
+					item: "aof_industry:sifter"
 					type: "item"
 				}
 			]
-			title: "Things Move Themselves"
-			x: -9.4d
+			title: "Sifter"
+			x: -11.2d
 			y: -11.8d
 		}
 		{
-			dependencies: ["20356B435CECAAFF"]
-			description: ["Item pipes move items between blocks. Use the wrench on a pipe end to set it to take or give. Clip an Item Filter onto a belt or pipe end to choose what passes."]
+			dependencies: ["37B5F0664E30DD59"]
+			description: ["Moonsilver Ore is found in mountains and cliffs, from Y 80 upward. It makes the third tier of machines and pipes."]
+			icon: "aof_industry:moonsilver_ingot"
+			id: "156ED89B16F9553C"
+			rewards: [
+				{
+					id: "66AE6B227CD34609"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "aof_amber_circle"
+			tasks: [
+				{
+					consume_items: false
+					count: 4L
+					id: "5FA28A98433EBE68"
+					item: "aof_industry:moonsilver_ingot"
+					type: "item"
+				}
+			]
+			title: "Moonsilver"
+			x: -13.0d
+			y: -11.8d
+		}
+		{
+			dependencies: ["37B5F0664E30DD59"]
+			description: ["Machines are upgraded by crafting the next tier around the one you have, so nothing you built early is wasted."]
+			icon: "aof_industry:iron_hearth_smelter"
+			id: "3EB7E35EAA94E864"
+			rewards: [
+				{
+					id: "23ED8BEBA0B21C2C"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "aof_amber_circle"
+			tasks: [
+				{
+					advancement: "aof_industry:quests/iron_tier"
+					criterion: ""
+					id: "71AF639C7D6E8C9E"
+					type: "advancement"
+				}
+			]
+			title: "Iron Tier"
+			x: -14.8d
+			y: -11.8d
+		}
+		{
+			dependencies: ["37B5F0664E30DD59"]
+			description: ["Item Pipes move items between blocks. Use the wrench on a pipe end to set it to Output, and items go to the nearest end with room."]
 			icon: "aof_industry:item_pipe"
 			id: "2E15FF765F4C2E9D"
 			rewards: [
@@ -2117,26 +2307,39 @@
 					item: "aof_industry:item_pipe"
 					type: "item"
 				}
-				{
-					consume_items: false
-					id: "4055DF536D2FCAD8"
-					item: "aof_industry:item_filter"
-					type: "item"
-				}
-				{
-					consume_items: false
-					id: "6B91E72FF8E51BAC"
-					item: "aof_industry:artificers_wrench"
-					type: "item"
-				}
 			]
-			title: "Pipes and Filters"
-			x: -11.2d
+			title: "Item Pipes"
+			x: -16.6d
 			y: -11.8d
 		}
 		{
 			dependencies: ["2E15FF765F4C2E9D"]
-			description: ["Ask the Assembler for something and it pulls the parts from your storage and builds it, using your machines for the steps they do. It shows what is missing."]
+			description: ["Joins every Bin and chest its pipes reach, and puts away whatever you give it. It remembers where each item goes."]
+			icon: "aof_industry:bin_controller"
+			id: "45D38E6F5523ECF1"
+			rewards: [
+				{
+					id: "308ADB9A2A1F9292"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "aof_amber_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "5045853E289BF1F9"
+					item: "aof_industry:bin_controller"
+					type: "item"
+				}
+			]
+			title: "Bin Controller"
+			x: -18.4d
+			y: -11.8d
+		}
+		{
+			dependencies: ["45D38E6F5523ECF1"]
+			description: ["Crafts from everything on your pipe network, parts included, and uses your machines for the steps they do. It shows what is missing."]
 			icon: "aof_industry:assembler"
 			id: "2C7CC5F8E3822C8E"
 			rewards: [
@@ -2160,8 +2363,8 @@
 					type: "item"
 				}
 			]
-			title: "The Assembler"
-			x: -13.0d
+			title: "Assembler"
+			x: -20.2d
 			y: -11.8d
 		}
 		{
@@ -2279,7 +2482,7 @@
 			]
 			title: "Waystones"
 			x: -2.2d
-			y: -14.6d
+			y: -17.0d
 		}
 		{
 			dependencies: ["4461EEF75F9CABC9"]
@@ -2304,7 +2507,7 @@
 			]
 			title: "Paraglider"
 			x: -4.0d
-			y: -14.6d
+			y: -17.0d
 		}
 		{
 			dependencies: ["60684F8784A8C3B2"]
@@ -2334,7 +2537,7 @@
 			]
 			title: "More Stamina"
 			x: -5.800000000000001d
-			y: -14.6d
+			y: -17.0d
 		}
 		{
 			dependencies: ["6937441E32A9AFF9"]
@@ -2359,7 +2562,7 @@
 			]
 			title: "Bigger Backpacks"
 			x: 2.2d
-			y: -14.6d
+			y: -17.0d
 		}
 		{
 			dependencies: ["3737D1F0C8F2A81F"]
@@ -2390,7 +2593,7 @@
 			]
 			title: "Backpack Upgrades"
 			x: 4.0d
-			y: -14.6d
+			y: -17.0d
 		}
 		{
 			dependencies: ["265166F0396352A3"]
@@ -2415,7 +2618,7 @@
 			]
 			title: "Bigger Chests"
 			x: 5.800000000000001d
-			y: -14.6d
+			y: -17.0d
 		}
 		{
 			dependencies: ["1737E183C88FCAD7"]
@@ -2445,7 +2648,192 @@
 			]
 			title: "The Storage Controller"
 			x: 7.6000000000000005d
-			y: -14.6d
+			y: -17.0d
+		}
+		{
+			dependencies: ["3150BC973B152EE7"]
+			description: ["Saws a log of any mod's wood into 6 planks and some Sawdust."]
+			icon: "aof_industry:sawmill"
+			id: "7A29588D4E792B44"
+			rewards: [
+				{
+					id: "58AAA85B98361450"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "aof_green_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "40C01BD2A1D56332"
+					item: "aof_industry:sawmill"
+					type: "item"
+				}
+			]
+			title: "Sawmill"
+			x: -2.2d
+			y: -14.4d
+		}
+		{
+			dependencies: ["7A29588D4E792B44"]
+			description: ["Draws water, lava and other liquids from the world into a tank or Fluid Pipe. A 2x2 pool of water never runs out."]
+			icon: "aof_industry:pump"
+			id: "219A5F65B7EF2B2F"
+			rewards: [
+				{
+					id: "51517EF751E71D3E"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "aof_green_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "76125466F530D1F5"
+					item: "aof_industry:pump"
+					type: "item"
+				}
+			]
+			title: "Pump"
+			x: -4.0d
+			y: -14.4d
+		}
+		{
+			dependencies: ["219A5F65B7EF2B2F"]
+			description: ["Waters a 9x9 area so crops grow faster. It takes water from a tank or a Pump, and needs no turning."]
+			icon: "aof_industry:sprinkler"
+			id: "6FC84C9417EE62B2"
+			rewards: [
+				{
+					id: "193168CDBE9BF3D8"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "aof_green_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "24D807BE764C46D0"
+					item: "aof_industry:sprinkler"
+					type: "item"
+				}
+			]
+			title: "Sprinkler"
+			x: -5.800000000000001d
+			y: -14.4d
+		}
+		{
+			dependencies: ["6FC84C9417EE62B2"]
+			description: ["The Harvester picks and replants crops, the Tree Feller cuts and replants trees, and the Rancher shears, milks and gathers. Make any one of them."]
+			icon: "aof_industry:harvester"
+			id: "444D0C172FAD3BE7"
+			rewards: [
+				{
+					id: "4F582DEBD93AA373"
+					item: "aof_buddies:rare_reward_crate"
+					type: "item"
+				}
+				{
+					id: "785709370FB6C376"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "aof_green_circle"
+			tasks: [
+				{
+					advancement: "aof_industry:quests/farm_machine"
+					criterion: ""
+					id: "440E266A00FDDF1A"
+					type: "advancement"
+				}
+			]
+			title: "Farm Machines"
+			x: -7.6000000000000005d
+			y: -14.4d
+		}
+		{
+			dependencies: ["3150BC973B152EE7"]
+			description: ["Made on the Artificer's Anvil. It's worn on your belt and holds 6 items; press the Tool Belt key (G) for the wheel."]
+			icon: "aof_industry:tool_belt"
+			id: "60D1ED3B059B2A94"
+			rewards: [
+				{
+					id: "764ADC915D6C52EE"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "aof_steel_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "5E726471C5AB2220"
+					item: "aof_industry:tool_belt"
+					type: "item"
+				}
+			]
+			title: "Tool Belt"
+			x: 2.2d
+			y: -14.4d
+		}
+		{
+			dependencies: ["60D1ED3B059B2A94"]
+			description: ["Made on the Artificer's Anvil. It places a whole square of blocks against the face you click, from your inventory or your Bins."]
+			icon: "aof_industry:builders_wand"
+			id: "24492BBFB24DC0FD"
+			rewards: [
+				{
+					id: "1B984EA7D01248DD"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "aof_steel_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "4110C3F81511EBCD"
+					item: "aof_industry:builders_wand"
+					type: "item"
+				}
+			]
+			title: "Builder's Wand"
+			x: 4.0d
+			y: -14.4d
+		}
+		{
+			dependencies: ["24492BBFB24DC0FD"]
+			description: ["Made on the Artificer's Anvil. It needs Clockwork, pressed with a shape found in the abandoned workshops of the Overworld."]
+			icon: "aof_industry:grapple_gun"
+			id: "535050797E9FCBBD"
+			rewards: [
+				{
+					id: "24220EE95AEB48E1"
+					item: "aof_buddies:rare_reward_crate"
+					type: "item"
+				}
+				{
+					id: "7A0127D90B07617A"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "aof_steel_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "2A10B75EEC43B0BE"
+					item: "aof_industry:grapple_gun"
+					type: "item"
+				}
+			]
+			title: "Grapple Gun"
+			x: 5.800000000000001d
+			y: -14.4d
 		}
 	]
 	title: "First Days"

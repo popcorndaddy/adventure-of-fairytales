@@ -1,0 +1,6 @@
+{
+ "name": "Fire",
+ "description": "Heat, and the machines that run on it.",
+ "icon": "aof_industry:ember_boiler",
+ "sortnum": 1
+}

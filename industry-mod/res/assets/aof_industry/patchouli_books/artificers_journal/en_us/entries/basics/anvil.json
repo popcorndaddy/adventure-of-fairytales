@@ -7,13 +7,19 @@
   {
    "type": "patchouli:spotlight",
    "item": "aof_industry:artificers_anvil",
-   "text": "The $(item)Artificer's Anvil$() hammers ingots into plates. Plates are used in almost every recipe in this mod.",
-   "link_recipe": true
+   "link_recipe": true,
+   "text": "The Artificer's Anvil hammers ingots into plates. Plates go into almost every recipe in this mod."
   },
   {
    "type": "patchouli:text",
-   "text": "Right-click the anvil with an ingot to place it on top, then strike it with a hammer. A plate takes $(thing)6 strikes$().$(br2)The coals in front glow every 0.8 seconds. A strike while they glow counts double.$(br2)Any ingot that has a plate works, including ingots from other mods. Raw Emberstone hammers into $(item)Ember Dust$().",
-   "title": "Hammering"
+   "title": "Hammering",
+   "text": "Right-click the anvil with an ingot to place it on top, then strike it with a hammer. A plate takes 6 strikes. The coals in front glow now and then, and a strike while they glow counts double. Any ingot with a plate works, including other mods' ingots. Raw Emberstone hammers into Ember Dust.",
+   "live": "Right-click the anvil with an ingot to place it on top, then strike it with a hammer. A plate takes {anvil_strikes} strikes. The coals in front glow now and then, and a strike while they glow counts double. Any ingot with a plate works, including other mods' ingots. Raw Emberstone hammers into Ember Dust."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Gear",
+   "text": "The anvil also makes the gear you carry: the Builder's Wand, the Grapple Gun and the Tool Belt. Put the parts on the anvil in the shape JEI shows, then strike it. A Parts Pouch in your inventory feeds the anvil for you."
   },
   {
    "type": "patchouli:crafting",

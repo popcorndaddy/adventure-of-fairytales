@@ -1,0 +1,18 @@
+{
+ "name": "Wall Clock",
+ "icon": "aof_industry:wall_clock",
+ "category": "aof_industry:decor",
+ "sortnum": 4,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:wall_clock",
+   "link_recipe": true,
+   "text": "The Wall Clock hangs on a wall and shows the time. Right-click it to switch between real time and game time."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:wall_clock"
+  }
+ ]
+}

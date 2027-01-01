@@ -1,0 +1,13 @@
+{
+ "name": "Rare Shapes and Lost Blueprints",
+ "icon": "aof_industry:clockwork_shape",
+ "category": "aof_industry:discoveries",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:clockwork_shape",
+   "text": "The Clockwork, Chain and Lens Shapes are only found in the workshops. Lost Blueprints, found by brushing ruins, hold rare press shapes too. The main machines never need them."
+  }
+ ]
+}

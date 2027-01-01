@@ -1,0 +1,24 @@
+{
+ "name": "Pin Board",
+ "icon": "aof_industry:pin_board",
+ "category": "aof_industry:decor",
+ "sortnum": 12,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:pin_board",
+   "link_recipe": true,
+   "text": "The Pin Board hangs on a wall like a painting, and boards side by side join into one. Pin any item where you click, up to 16 a block: a pinned map shows the map, and pinned clocks and compasses work."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Stickers",
+   "text": "A Sticker Base with a dye makes a shape sticker (sneak and use in the air to pick the shape). With any item or block, it makes a picture sticker of it, and the item stays in the grid. With paper, it makes a Sticky Note you can write on; look at it on the board to read it."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:pin_board",
+   "recipe2": "aof_industry:sticker_base"
+  }
+ ]
+}

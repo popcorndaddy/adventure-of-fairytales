@@ -1,0 +1,17 @@
+{
+ "criteria": {
+  "have": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "aof_industry:hand_crank",
+       "aof_industry:water_wheel"
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

@@ -35,6 +35,7 @@ public final class Industry {
             String song = Registry.SONGS.get(r.nextInt(Registry.SONGS.size() - 1));
             return new net.minecraft.world.item.trading.MerchantOffer(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.EMERALD, 8), new net.minecraft.world.item.ItemStack(Registry.CYLINDERS.get(song).get()), 1, 1, .05f); }));
         bus.addListener((net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent e) -> com.aof.industry.ward.Wards.hook());
+        bus.addListener((net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent e) -> e.enqueueWork(() -> net.minecraft.world.level.block.ComposterBlock.COMPOSTABLES.put(Registry.SAWDUST.get(), 0.3f)));
         MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.server.ServerStoppedEvent e) -> com.aof.industry.ward.Wards.forget());
         MinecraftForge.EVENT_BUS.addListener(com.aof.industry.pouch.PartsPouchItem::pickUp);
         MinecraftForge.EVENT_BUS.addListener(com.aof.industry.filter.ChestFilter::clip);

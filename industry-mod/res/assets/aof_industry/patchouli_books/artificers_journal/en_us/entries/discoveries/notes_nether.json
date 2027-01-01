@@ -1,0 +1,22 @@
+{
+ "name": "Orrin's notes",
+ "icon": "aof_industry:workshop_notes",
+ "category": "aof_industry:discoveries",
+ "sortnum": 21,
+ "advancement": "aof_industry:notes/nether",
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "title": "Orrin's notes",
+   "text": "The forge runs hot enough at last. Cinderite pours like honey here and sets in a breath.$(br2)I cast chain with it. A rope burns and iron stretches. This does neither, and it reaches half as far again as Tamsin's rope."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "The ground moved in the night. The corner tower is down and the chimney leans. Tamsin got here in time to help me carry out the tools.$(br2)We saved the chain shape, and the plans for an outpost that would have stood up to it."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Tamsin is going home by way of the plains, to see whether our old workshop still has a roof.$(br2)I'm going after Ives. His last letter came from the outer islands, past the End's main one. He is building something to look through."
+  }
+ ]
+}

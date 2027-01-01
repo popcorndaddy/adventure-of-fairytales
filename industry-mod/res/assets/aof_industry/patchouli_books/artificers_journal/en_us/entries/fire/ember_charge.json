@@ -1,0 +1,19 @@
+{
+ "name": "Ember Charge and Blazing Charge",
+ "icon": "aof_industry:ember_charge",
+ "category": "aof_industry:fire",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:ember_charge",
+   "link_recipe": true,
+   "text": "The Ember Charge is a fuel that burns 15 times longer than coal in any furnace or machine. The Blazing Charge, made with Crushed Cinderite, is the hottest fuel of all. It burns longer still, and lets Heat Pipes reach further."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:ember_charge",
+   "recipe2": "aof_industry:blazing_charge"
+  }
+ ]
+}

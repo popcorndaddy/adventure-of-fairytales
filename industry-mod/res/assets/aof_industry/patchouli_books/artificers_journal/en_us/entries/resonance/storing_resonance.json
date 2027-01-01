@@ -1,17 +1,13 @@
 {
  "name": "Storing Resonance",
- "icon": "aof_industry:resonance_bucket",
+ "icon": "aof_industry:moonsilver_tank",
  "category": "aof_industry:resonance",
- "sortnum": 5,
+ "sortnum": 3,
  "pages": [
   {
    "type": "patchouli:spotlight",
-   "item": "aof_industry:resonance_bucket",
-   "text": "$(item)Resonance$() is a liquid. Keep it in any tank, carry it in a bucket, or pipe it like water. Each mB holds 25 Resonance, so a bucket holds 25,000 and a Copper Tank 200,000."
-  },
-  {
-   "type": "patchouli:text",
-   "text": "Rituals, sigils, the Arcane Quarry and the Rune Core draw Resonance from tanks nearby. Look at a tank with Jade to see how much Resonance it holds."
+   "item": "aof_industry:moonsilver_tank",
+   "text": "Resonance is a liquid. Keep it in any tank, carry it in a bucket, or pipe it like water. Each mB holds 25 Resonance, so a bucket holds 25,000. Rituals, sigils, the Quarry and the Rune Core draw it from tanks nearby."
   }
  ]
 }

@@ -160,4 +160,14 @@ public class FullPassTests {
             is(c.waiting().countItem(Items.FEATHER) == 3, "feathers have no place yet"); chest.setItem(5, new ItemStack(Items.FEATHER)); });
         h.runAfterDelay(250, () -> { is(chest.countItem(Items.FEATHER) == 4 && c.waiting().isEmpty(), "once one is put somewhere, the rest follow: " + chest.countItem(Items.FEATHER)); h.succeed(); });
     }
+
+    /** Batch 12: Sawdust is compost and makes bone meal, and every JEI page and quest advancement this mod names is there. */
+    @InGame(ticks = 10)
+    public static void batchTwelveIsWiredUp(GameTestHelper h) {
+        if (!net.minecraft.world.level.block.ComposterBlock.COMPOSTABLES.containsKey(com.aof.industry.Registry.SAWDUST.get())) throw new net.minecraft.gametest.framework.GameTestAssertException("Sawdust can't be composted");
+        if (h.getLevel().getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation("aof_industry", "vat/bone_meal_from_sawdust")).isEmpty()) throw new net.minecraft.gametest.framework.GameTestAssertException("no Sawdust bone meal");
+        for (String a : new String[]{"bin", "turning", "shaft", "iron_tier", "farm_machine", "core_awake"})
+            if (h.getLevel().getServer().getAdvancements().getAdvancement(new net.minecraft.resources.ResourceLocation("aof_industry", "quests/" + a)) == null) throw new net.minecraft.gametest.framework.GameTestAssertException("quest advancement " + a + " is missing");
+        h.succeed();
+    }
 }

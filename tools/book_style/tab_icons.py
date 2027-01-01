@@ -639,9 +639,75 @@ OBCO.......O.
 
 BEES_BOOK["emberforged"] = FLAME   # the same flame as the Journal's Power tab
 
+# the Journal's own (31 Dec 2026): wheat, a lantern and a brush from the game's items, and our Voidstone Shard
+WHEAT = ("""
+........A....
+......BCD....
+....B.CDAC..A
+....BCAEADDA.
+....DAFAEAAAB
+....DEFDAEAB.
+...CDFDEAEDCB
+...DEFFDEABB.
+...BFFDACB...
+..CCBDCBBA...
+BCEBBBB..BB..
+ADCB.........
+ABBB.........
+B............
+""", {'A': (141, 119, 61), 'B': (86, 81, 56), 'C': (127, 106, 51), 'D': (166, 149, 83), 'E': (205, 177, 89), 'F': (220, 187, 101)})
+
+VOID = ("""
+.......AAAAA
+......ABBBBC
+.....DEBBFGC
+....ABEEFGHC
+...AGBEGAHHC
+..AEGBGDAHC.
+.AEEGFAHAC..
+AHHHBEAHC...
+CAHEHEAC....
+CCCAHEC.....
+CCACHC......
+.CCHA.......
+..AA........
+""", {'A': (26, 23, 48), 'B': (168, 180, 230), 'C': (14, 12, 24), 'D': (168, 238, 230), 'E': (84, 82, 143), 'F': (223, 246, 242), 'G': (124, 127, 184), 'H': (39, 35, 74)})
+
+LANTERN = ("""
+...A..
+..AB..
+..BA..
+..A...
+.ABBA.
+.CDDC.
+ABBBBA
+DEFFED
+CFGGFC
+CGHIGC
+CGIHGC
+DFGGFD
+ABBBBA
+""", {'A': (62, 68, 83), 'B': (73, 80, 101), 'C': (139, 82, 48), 'D': (129, 64, 35), 'E': (195, 99, 34), 'F': (240, 145, 73), 'G': (249, 201, 102), 'H': (255, 255, 213), 'I': (253, 253, 139)})
+
+BRUSH = ("""
+.......AAA...
+.......BCDAAA
+......ABCBBCA
+.....ACCBBBA.
+.....ABCBBDCE
+.....ACBBDCCE
+....ACDBDCCE.
+...FGHFEE....
+..IJKLK......
+.IJMNK.......
+IJONP........
+IJNP.........
+.IP..........
+""", {'A': (135, 110, 91), 'B': (238, 195, 154), 'C': (219, 166, 145), 'D': (191, 149, 127), 'E': (115, 95, 78), 'F': (165, 73, 38), 'G': (252, 153, 130), 'H': (251, 195, 182), 'I': (73, 54, 21), 'J': (134, 101, 38), 'K': (109, 52, 33), 'L': (193, 90, 54), 'M': (89, 67, 25), 'N': (117, 88, 33), 'O': (107, 81, 31), 'P': (32, 24, 10)})
+
 JOURNAL = {   # one icon per tab, keyed by the journal's category ids
-    "basics": HAMMER, "machines": COG, "power": FLAME, "ores": ORE, "logistics": CHEST, "automation": GRID,
-    "resonance": CRYSTAL, "runes": RUNESTONE, "core": CORE, "quarry": PICK,
+    "basics": HAMMER, "fire": FLAME, "turning": COG, "ores": ORE, "logistics": CHEST, "world": WHEAT, "resonance": CRYSTAL,
+    "runes": RUNESTONE, "core": CORE, "quarry": PICK, "void": VOID, "decor": LANTERN, "discoveries": BRUSH,
 }
 
 BOOKS = {"adventure_book": ADVENTURE, "field_guide": BEES_BOOK, "book_of_creatures": CREATURES, "artificers_journal": JOURNAL}

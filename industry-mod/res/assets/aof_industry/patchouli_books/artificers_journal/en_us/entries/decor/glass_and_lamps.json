@@ -1,0 +1,19 @@
+{
+ "name": "Framed Glass and Lamps",
+ "icon": "aof_industry:emberbrass_lamp",
+ "category": "aof_industry:decor",
+ "sortnum": 2,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:emberbrass_lamp",
+   "link_recipe": true,
+   "text": "Framed Glass comes in each metal and joins into one pane across neighbouring blocks. Metal Lamps light up with a redstone signal."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:emberbrass_framed_glass",
+   "recipe2": "aof_industry:emberbrass_lamp"
+  }
+ ]
+}

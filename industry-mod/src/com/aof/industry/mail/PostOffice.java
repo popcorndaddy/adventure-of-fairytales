@@ -35,7 +35,8 @@ public final class PostOffice extends SavedData {
     public void register(String name, UUID owner, GlobalPos at) { boxes.put(key(name), new Box(owner, at)); setDirty(); }
     public void forget(GlobalPos at) { if (boxes.values().removeIf(b -> b.at.equals(at))) setDirty(); }
     public boolean has(String name) { return boxes.containsKey(key(name)); }
-    public void send(MinecraftServer s, ItemStack letter) { post.add(new Parcel(LetterItem.get(letter, "To"), letter.copyWithCount(1), s.overworld().getGameTime() + ServerConfig.POST_SECONDS.get() * 20L)); setDirty(); }
+    public void send(MinecraftServer s, ItemStack letter) { send(s, letter, ServerConfig.POST_SECONDS.get()); }
+    public void send(MinecraftServer s, ItemStack letter, int seconds) { post.add(new Parcel(LetterItem.get(letter, "To"), letter.copyWithCount(1), s.overworld().getGameTime() + seconds * 20L)); setDirty(); }
     /** The letters that have got to this Mailbox. */
     List<ItemStack> arrived(MinecraftServer s, GlobalPos at, int room) {
         List<ItemStack> out = new ArrayList<>(); long now = s.overworld().getGameTime();

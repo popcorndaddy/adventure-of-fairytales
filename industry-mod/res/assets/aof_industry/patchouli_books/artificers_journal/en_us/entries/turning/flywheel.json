@@ -1,0 +1,18 @@
+{
+ "name": "Flywheel",
+ "icon": "aof_industry:flywheel",
+ "category": "aof_industry:turning",
+ "sortnum": 5,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:flywheel",
+   "link_recipe": true,
+   "text": "Placed on the side of an Emberforge, the Flywheel turns while the forge burns. Join it to your machines with Shafts or Drive Belts. The forge keeps heating its fire machines at the same time."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:flywheel"
+  }
+ ]
+}

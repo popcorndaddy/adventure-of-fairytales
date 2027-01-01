@@ -1,0 +1,29 @@
+{
+ "name": "Grapple Gun",
+ "icon": "aof_industry:grapple_gun",
+ "category": "aof_industry:basics",
+ "sortnum": 6,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:grapple_gun",
+   "link_recipe": true,
+   "text": "The Grapple Gun fires a rope and pulls you to where it lands. It takes Grapple Rope from your inventory: the gun shows its claw when it's loaded."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Use",
+   "text": "Right-click to fire and pull yourself in; right-click again to let go. One Grapple Rope reaches 32 blocks, and you wind it back in when you let go. If the line is cut, the rope stays where its end was hooked, so you can go back for it. The Chain Line is a stronger rope made with Cinderite Chain.",
+   "live": "Right-click to fire and pull yourself in; right-click again to let go. One Grapple Rope reaches {rope_reach} blocks, and you wind it back in when you let go. If the line is cut, the rope stays where its end was hooked, so you can go back for it. The Chain Line is a stronger rope made with Cinderite Chain."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Enchanting",
+   "text": "The gun takes Unbreaking and Mending, plus two of its own: Reach (up to III, each level adds 8 blocks, though the rope still sets the limit) and Swift Reel (up to II, a faster pull). The Voidstone Grapple Gun also pulls mobs and items to you."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:grapple_rope"
+  }
+ ]
+}

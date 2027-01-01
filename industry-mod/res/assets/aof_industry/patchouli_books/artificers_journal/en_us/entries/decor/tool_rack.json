@@ -1,0 +1,18 @@
+{
+ "name": "Tool Rack",
+ "icon": "aof_industry:tool_rack",
+ "category": "aof_industry:decor",
+ "sortnum": 5,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:tool_rack",
+   "link_recipe": true,
+   "text": "The Tool Rack is two blocks wide and holds your tools on the wall: a sword by its crossguard, and a pickaxe, axe and shovel by their heads. Right-click with a tool to hang it, and with an empty hand to take it back."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:tool_rack"
+  }
+ ]
+}

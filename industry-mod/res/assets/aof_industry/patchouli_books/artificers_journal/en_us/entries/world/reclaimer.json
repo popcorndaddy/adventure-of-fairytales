@@ -1,0 +1,18 @@
+{
+ "name": "Reclaimer",
+ "icon": "aof_industry:reclaimer",
+ "category": "aof_industry:world",
+ "sortnum": 6,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:reclaimer",
+   "link_recipe": true,
+   "text": "The Reclaimer takes tools, weapons and armor apart and gives back part of what they were made from. Right-click it with an item and the hammer taps it apart. It returns about three quarters of the materials, less the more worn the item is. Enchantments return as experience. It needs no power."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:reclaimer"
+  }
+ ]
+}

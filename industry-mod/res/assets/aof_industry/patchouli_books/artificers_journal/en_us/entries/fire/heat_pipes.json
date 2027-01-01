@@ -1,0 +1,35 @@
+{
+ "name": "Heat Pipes",
+ "icon": "aof_industry:brass_heat_pipe",
+ "category": "aof_industry:fire",
+ "sortnum": 3,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:brass_heat_pipe",
+   "link_recipe": true,
+   "text": "Heat Pipes carry heat from an Emberforge to fire machines. They join to each other, to the Emberforge and to any fire machine they touch. On Cinderite fuel, the heat reaches further."
+  },
+  {
+   "type": "patchouli:multiblock",
+   "name": "A first fire line",
+   "multiblock": {
+    "pattern": [
+     [
+      "0ppps"
+     ]
+    ],
+    "mapping": {
+     "0": "aof_industry:ember_boiler",
+     "p": "aof_industry:brass_heat_pipe",
+     "s": "aof_industry:hearth_smelter"
+    }
+   },
+   "text": "An Emberforge, three Heat Pipes and an Ember Smelter at the far end."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:brass_heat_pipe"
+  }
+ ]
+}

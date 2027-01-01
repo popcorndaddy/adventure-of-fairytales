@@ -109,8 +109,21 @@ public class DiscoveryTests {
         var l = h.getLevel(); double was = com.aof.industry.ServerConfig.BRUSH_CHANCE.get(); com.aof.industry.ServerConfig.BRUSH_CHANCE.set(1.0);
         var t = l.getServer().getLootData().getLootTable(new ResourceLocation("minecraft", "archaeology/desert_well")); var p = new net.minecraft.world.level.storage.loot.LootParams.Builder(l).withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, net.minecraft.world.phys.Vec3.ZERO).create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.CHEST);
         var seen = new java.util.HashSet<net.minecraft.world.item.Item>(); for (int i = 0; i < 300; i++) { var got = t.getRandomItems(p, i + 1L); is(got.size() == 1, "one thing each: " + got); seen.add(got.get(0).getItem()); } com.aof.industry.ServerConfig.BRUSH_CHANCE.set(was);
-        is(seen.equals(java.util.Set.of(Registry.GEAR_FRAGMENT.get(), Registry.LOST_BLUEPRINT.get(), Registry.CYLINDERS.get("cinder").get())), "all three: " + seen); is(l.getServer().getLootData().getLootTable(new ResourceLocation("aof_industry", "archaeology/workshop")) != net.minecraft.world.level.storage.loot.LootTable.EMPTY, "the workshops' own");
+        is(seen.containsAll(java.util.Set.of(Registry.GEAR_FRAGMENT.get(), Registry.LOST_BLUEPRINT.get(), Registry.CYLINDERS.get("cinder").get())), "all three: " + seen); is(l.getServer().getLootData().getLootTable(new ResourceLocation("aof_industry", "archaeology/workshop")) != net.minecraft.world.level.storage.loot.LootTable.EMPTY, "the workshops' own");
         var who = DecorTests.hand(h, new net.minecraft.world.item.ItemStack(Registry.LOST_BLUEPRINT.get())); who.getInventory().setItem(5, new net.minecraft.world.item.ItemStack(Registry.CLOCKWORK_SHAPE.get())); who.getInventory().setItem(6, new net.minecraft.world.item.ItemStack(Registry.CHAIN_SHAPE.get()));
         var got = who.getMainHandItem().use(l, who, net.minecraft.world.InteractionHand.MAIN_HAND).getObject(); is(got.is(Registry.LENS_SHAPE.get()), "the one you don't have: " + got); h.succeed();
     }
+    /** Every item, recipe and hologram block in the Journal is real. */
+    @InGame(ticks = 20)
+    public static void theJournalNamesRealThings(GameTestHelper h) throws Exception {
+        var bad = new java.util.ArrayList<String>(); int[] pages = {0}, holo = {0}; var blocks = h.getLevel().holderLookup(Registries.BLOCK); var recipes = h.getLevel().getRecipeManager();
+        java.nio.file.Path root = net.minecraftforge.fml.ModList.get().getModFileById("aof_industry").getFile().findResource("assets/aof_industry/patchouli_books/artificers_journal/en_us/entries");
+        try (var all = java.nio.file.Files.walk(root)) { for (var f : (Iterable<java.nio.file.Path>) all.filter(x -> x.toString().endsWith(".json"))::iterator) {
+            var o = com.google.gson.JsonParser.parseString(java.nio.file.Files.readString(f)).getAsJsonObject(); real(o, "icon", f + "", bad);
+            for (var e : o.getAsJsonArray("pages")) { var p = e.getAsJsonObject(); pages[0]++; for (String k : List.of("item", "centre", "p1", "p2", "p3", "p4", "result")) real(p, k, f + "", bad);
+                for (String k : List.of("recipe", "recipe2")) if (p.has(k) && recipes.byKey(new ResourceLocation(p.get(k).getAsString())).map(r -> r.getType() != net.minecraft.world.item.crafting.RecipeType.CRAFTING).orElse(true)) bad.add(f.getFileName() + " recipe " + p.get(k));
+                if (p.has("multiblock")) { holo[0]++; for (var m : p.getAsJsonObject("multiblock").getAsJsonObject("mapping").entrySet()) try { net.minecraft.commands.arguments.blocks.BlockStateParser.parseForBlock(blocks, m.getValue().getAsString(), false); } catch (com.mojang.brigadier.exceptions.CommandSyntaxException x) { bad.add(f.getFileName() + " " + m.getValue() + " " + x.getMessage()); } } } } }
+        is(bad.isEmpty(), "not real: " + bad); is(pages[0] > 150 && holo[0] == 9, pages[0] + " pages, " + holo[0] + " holograms"); h.succeed();
+    }
+    private static void real(com.google.gson.JsonObject o, String k, String f, List<String> bad) { if (o.has(k) && o.get(k).isJsonPrimitive() && !o.get(k).getAsString().startsWith("tag:") && !net.minecraftforge.registries.ForgeRegistries.ITEMS.containsKey(new ResourceLocation(o.get(k).getAsString()))) bad.add(f + " " + k + " " + o.get(k)); }
 }

@@ -1,0 +1,19 @@
+{
+ "name": "Mailbox and Letters",
+ "icon": "aof_industry:mailbox",
+ "category": "aof_industry:decor",
+ "sortnum": 11,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:mailbox",
+   "link_recipe": true,
+   "text": "Write a Letter and put it in a Mailbox. It goes to the Mailbox of the player it's addressed to, and that Mailbox raises its flag. If they have no Mailbox, Bramble brings them the letter himself."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:mailbox",
+   "recipe2": "aof_industry:letter"
+  }
+ ]
+}

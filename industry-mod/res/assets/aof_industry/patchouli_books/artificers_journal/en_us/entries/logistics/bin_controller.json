@@ -1,0 +1,52 @@
+{
+ "name": "Bin Controller",
+ "icon": "aof_industry:bin_controller",
+ "category": "aof_industry:logistics",
+ "sortnum": 7,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:bin_controller",
+   "link_recipe": true,
+   "text": "The Bin Controller joins every Bin and chest its pipes reach, and puts items away for you."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Use",
+   "text": "Right-click it with an item, or place a backpack on its tray (it empties over time). Each item goes to a bin that already holds it, or else a chest filtered for it. Items with no place stay inside and show as \"These items don't have a location yet\". Once an item has a place, the controller remembers it for good, even when that spot is empty."
+  },
+  {
+   "type": "patchouli:multiblock",
+   "name": "A bin wall",
+   "multiblock": {
+    "pattern": [
+     [
+      "b",
+      "b",
+      "b",
+      " ",
+      " "
+     ],
+     [
+      "a",
+      "a",
+      "a",
+      "0",
+      "d"
+     ]
+    ],
+    "mapping": {
+     "a": "aof_industry:oak_bin_1[facing=south]",
+     "b": "aof_industry:oak_bin_4[facing=south]",
+     "0": "aof_industry:item_pipe",
+     "d": "aof_industry:bin_controller[facing=south]"
+    }
+   },
+   "text": "Six Bins, a Bin Controller and an Item Pipe joining them."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:bin_controller"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "criteria": {
+  "have": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "aof_industry:iron_hearth_smelter",
+       "aof_industry:iron_mechanical_press"
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

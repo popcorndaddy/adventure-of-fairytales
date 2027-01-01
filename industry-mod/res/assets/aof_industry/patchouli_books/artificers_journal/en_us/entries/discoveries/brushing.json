@@ -1,0 +1,13 @@
+{
+ "name": "Brushing Finds",
+ "icon": "aof_industry:gear_fragment",
+ "category": "aof_industry:discoveries",
+ "sortnum": 3,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:gear_fragment",
+   "text": "Brushing suspicious sand and gravel in ruins, Better Archeology's too, can turn up Gear Fragments (Old Gearwork in the Metal Cutter), Lost Blueprints and Old Cylinders (Music Cylinders found only this way)."
+  }
+ ]
+}

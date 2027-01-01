@@ -1,0 +1,13 @@
+{
+ "name": "Crafting from the Core",
+ "icon": "aof_industry:assembler",
+ "category": "aof_industry:core",
+ "sortnum": 3,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:assembler",
+   "text": "The Craft tab crafts through an Assembler in range, with the same +1, +10, +20 buttons. The Core gathers every ingredient from storage and machines, and the results float back where they belong."
+  }
+ ]
+}

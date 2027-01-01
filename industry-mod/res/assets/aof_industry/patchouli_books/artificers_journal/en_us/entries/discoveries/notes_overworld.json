@@ -1,0 +1,22 @@
+{
+ "name": "Tamsin's notes",
+ "icon": "aof_industry:workshop_notes",
+ "category": "aof_industry:discoveries",
+ "sortnum": 20,
+ "advancement": "aof_industry:notes/overworld",
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "title": "Tamsin's notes",
+   "text": "This was the first workshop. Orrin, Ives and I put up the walls in one summer and had the forge lit before the first frost.$(br2)I make clockwork here. Cut the shape once and the press does the rest, the same every time. Before that I filed each wheel by hand."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Orrin has gone to the Nether. He says no forge up here gets hot enough for the red ore, and he has found a place among the black stone.$(br2)Ives wants to see the stars from the other side. I told him to wait until someone has dealt with the dragon."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "I'm leaving to help Orrin. The forge is cold and the door is open.$(br2)Take the shape in the chest if you need it. I drew up my clock tower too, and never had time to build it. Somebody should."
+  }
+ ]
+}

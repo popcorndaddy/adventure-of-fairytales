@@ -1,0 +1,18 @@
+{
+ "name": "Rancher",
+ "icon": "aof_industry:rancher",
+ "category": "aof_industry:world",
+ "sortnum": 4,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:rancher",
+   "link_recipe": true,
+   "text": "The Rancher looks after the animals in a 15x15 area around it, one job about every 5 seconds: it shears, milks into buckets, and picks up eggs and drops. It works with any mod's animals that do these things the vanilla way. It doesn't breed them: the Animal Feeding Trough does that."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:rancher"
+  }
+ ]
+}

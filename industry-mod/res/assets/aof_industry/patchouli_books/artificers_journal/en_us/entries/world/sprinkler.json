@@ -1,0 +1,55 @@
+{
+ "name": "Sprinkler",
+ "icon": "aof_industry:sprinkler",
+ "category": "aof_industry:world",
+ "sortnum": 5,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:sprinkler",
+   "link_recipe": true,
+   "text": "The Sprinkler waters a 9x9 area and makes crops grow faster. It takes water from a tank beside it or from a Pump through a Fluid Pipe; the water spins it, so it needs no shaft. With Serene Seasons, it follows the seasons (set in the config)."
+  },
+  {
+   "type": "patchouli:multiblock",
+   "name": "A farm corner",
+   "multiblock": {
+    "pattern": [
+     [
+      "    ",
+      "    ",
+      "  c ",
+      "  0 ",
+      "h e ",
+      "g   ",
+      "f   "
+     ],
+     [
+      "aabb",
+      "aabb",
+      "aaaa",
+      "aaaa",
+      "aaaa",
+      "aaaa",
+      "aaaa"
+     ]
+    ],
+    "mapping": {
+     "a": "minecraft:grass_block",
+     "b": "minecraft:water[level=0]",
+     "c": "aof_industry:pump[facing=west]",
+     "0": "aof_industry:copper_fluid_pipe",
+     "e": "aof_industry:sprinkler",
+     "f": "aof_industry:harvester[facing=south]",
+     "g": "aof_industry:iron_shaft[axis=x]",
+     "h": "aof_industry:hand_crank"
+    }
+   },
+   "text": "A Pump on a 2x2 pool, a Fluid Pipe to a Sprinkler, and a Harvester on a shaft from a Hand Crank."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:sprinkler"
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "name": "Water Wheel",
+ "icon": "aof_industry:water_wheel",
+ "category": "aof_industry:turning",
+ "sortnum": 2,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:water_wheel",
+   "link_recipe": true,
+   "text": "The Water Wheel turns machines for free. Place it on water; it floats on the surface. It turns faster in flowing water than in still water. If the water under it freezes, it stops."
+  },
+  {
+   "type": "patchouli:multiblock",
+   "name": "A water wheel line",
+   "multiblock": {
+    "pattern": [
+     [
+      " c ",
+      "   ",
+      "   ",
+      " 0 ",
+      "   ",
+      " e "
+     ],
+     [
+      "aba",
+      "aba",
+      "aaa",
+      "aaa",
+      "aaa",
+      "aaa"
+     ]
+    ],
+    "mapping": {
+     "a": "minecraft:smooth_stone",
+     "b": "minecraft:water[level=0]",
+     "c": "aof_industry:water_wheel[facing=east]",
+     "0": "aof_industry:belt_post",
+     "e": "aof_industry:mechanical_press[facing=north]"
+    }
+   },
+   "text": "A Water Wheel on a stream, a Drive Belt over a Belt Post, and a Mechanical Press."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:water_wheel"
+  }
+ ]
+}

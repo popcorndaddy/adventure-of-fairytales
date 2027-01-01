@@ -1,0 +1,25 @@
+{
+ "name": "Void Pouch",
+ "icon": "aof_industry:void_pouch",
+ "category": "aof_industry:void",
+ "sortnum": 2,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:void_pouch",
+   "link_recipe": true,
+   "text": "The Void Pouch is the Parts Pouch's upgrade, made at the Rune Table. It holds the same parts and picks up parts you walk over."
+  },
+  {
+   "type": "aof_industry:ritual",
+   "centre": "aof_industry:parts_pouch",
+   "p1": "aof_industry:voidstone_shard",
+   "p2": "aof_industry:voidstone_shard",
+   "p3": "minecraft:ender_pearl",
+   "p4": "minecraft:air",
+   "result": "aof_industry:void_pouch",
+   "title": "Void Pouch",
+   "text": "Costs 6,000 Resonance."
+  }
+ ]
+}

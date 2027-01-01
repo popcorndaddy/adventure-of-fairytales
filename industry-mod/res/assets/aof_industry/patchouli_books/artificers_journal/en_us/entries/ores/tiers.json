@@ -1,0 +1,19 @@
+{
+ "name": "Machine Tiers",
+ "icon": "aof_industry:moonsilver_hearth_smelter",
+ "category": "aof_industry:ores",
+ "sortnum": 5,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:moonsilver_hearth_smelter",
+   "link_recipe": true,
+   "text": "The Ember Smelter, Mechanical Press and tanks come in five tiers: Iron, Emberbrass, Moonsilver, Cinderite and Void-bound. Each tier is crafted around the one before it, so nothing you built early is thrown away."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:moonsilver_hearth_smelter",
+   "recipe2": "aof_industry:cinderite_hearth_smelter"
+  }
+ ]
+}

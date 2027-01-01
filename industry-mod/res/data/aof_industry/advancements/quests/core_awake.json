@@ -1,0 +1,7 @@
+{
+ "criteria": {
+  "awake": {
+   "trigger": "minecraft:impossible"
+  }
+ }
+}

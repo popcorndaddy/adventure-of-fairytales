@@ -1,0 +1,33 @@
+{
+ "name": "Mixing Vat",
+ "icon": "aof_industry:mixing_vat",
+ "category": "aof_industry:fire",
+ "sortnum": 6,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:mixing_vat",
+   "link_recipe": true,
+   "text": "The Mixing Vat is a cauldron that mixes, cooks, brews and dyes, at the same cost as the machine each recipe comes from. It has no screen."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Use",
+   "text": "Right-click it with ingredients or throw them in, and pour liquids in with buckets or bottles. It starts by itself when the contents make something. An empty hand takes out finished items; a bottle, bowl or bucket takes potions, meals or liquid."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Heat",
+   "text": "Recipes that need heat take it from the block under the vat: a lit campfire, fire, lava, magma, an Emberforge, a Blaze Burner or a Farmer's Delight stove."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Recipes",
+   "text": "Create's mixing recipes, Farmer's Delight's cooking pot recipes and every Delight add-on's, potions (a bucket of water makes 3 bottles, and one blaze powder lasts 20 brews), and dyeing in water."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:mixing_vat"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "name": "Voidstone",
+ "icon": "aof_industry:voidstone_ore",
+ "category": "aof_industry:void",
+ "sortnum": 0,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:voidstone_ore",
+   "text": "Voidstone is found on the End islands. It drops Voidstone Shards, the material for the Void-bound tier, Voidstone pipes and the Voidstone Quarry Pillar."
+  }
+ ]
+}

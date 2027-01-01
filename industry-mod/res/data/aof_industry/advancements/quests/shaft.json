@@ -1,0 +1,17 @@
+{
+ "criteria": {
+  "have": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "aof_industry:wooden_shaft",
+       "aof_industry:iron_shaft"
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

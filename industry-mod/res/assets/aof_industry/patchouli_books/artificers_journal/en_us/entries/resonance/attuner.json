@@ -2,18 +2,13 @@
  "name": "Resonance Attuner",
  "icon": "aof_industry:resonance_attuner",
  "category": "aof_industry:resonance",
- "sortnum": 4,
+ "sortnum": 2,
  "pages": [
   {
    "type": "patchouli:spotlight",
    "item": "aof_industry:resonance_attuner",
-   "text": "The $(item)Resonance Attuner$() turns Raw Resonance into Resonance, the energy used by runes, the Rune Core and the Arcane Quarry.",
-   "link_recipe": true
-  },
-  {
-   "type": "patchouli:text",
-   "text": "Pour Raw Resonance in by bucket or pipe. Each mB of Raw Resonance makes 1 mB of Resonance (25 Resonance), at 1,000 Resonance a second, with no fuel. The crystal on top sends it to the nearest tank within 12 blocks that holds Resonance or nothing.",
-   "title": "Use"
+   "link_recipe": true,
+   "text": "The Resonance Attuner turns Raw Resonance into Resonance, the energy used by runes, the Rune Core and the Quarry. It needs no fuel. The crystal on top sends the Resonance to the nearest tank within 12 blocks."
   },
   {
    "type": "patchouli:crafting",

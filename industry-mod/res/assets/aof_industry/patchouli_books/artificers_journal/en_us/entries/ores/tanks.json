@@ -1,0 +1,19 @@
+{
+ "name": "Tanks",
+ "icon": "aof_industry:copper_tank",
+ "category": "aof_industry:ores",
+ "sortnum": 6,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:copper_tank",
+   "link_recipe": true,
+   "text": "Tanks hold one liquid each. Each tier holds four times as much as the one before. Fill them by bucket or pipe. A tank takes experience orbs that land on it as Liquid Experience."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:copper_tank",
+   "recipe2": "aof_industry:emberbrass_tank"
+  }
+ ]
+}

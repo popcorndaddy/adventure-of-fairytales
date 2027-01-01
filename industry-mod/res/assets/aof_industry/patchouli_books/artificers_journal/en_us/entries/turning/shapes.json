@@ -1,0 +1,19 @@
+{
+ "name": "Shapes",
+ "icon": "aof_industry:gear_shape",
+ "category": "aof_industry:turning",
+ "sortnum": 7,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:gear_shape",
+   "link_recipe": true,
+   "text": "Place a shape on a Mechanical Press to change what it makes: the Gear Shape for gears, the Wire Shape for wire. Shapes never wear out. Sneak and right-click the press with an empty hand to take one off. Rarer shapes, such as the Clockwork, Chain and Lens Shapes, are only found in the old workshops and on Lost Blueprints."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:gear_shape",
+   "recipe2": "aof_industry:wire_shape"
+  }
+ ]
+}

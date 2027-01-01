@@ -21,6 +21,8 @@ ch.section('forge', 'THE FORGE', 'crimson')
 ch.section('create', 'CREATE', 'steel')
 ch.section('arms', 'ARMS AND Armor', 'crimson')
 ch.section('steam', 'STEEL AND STEAM', 'amber')
+ch.section('world', 'WORKING THE WORLD', 'green')
+ch.section('gear', 'GEAR FROM THE ANVIL', 'steel')
 ch.section('bees', 'BEES', 'gold')
 ch.section('travel', 'TRAVEL', 'sky')
 ch.section('packs', 'BACKPACKS AND CHESTS', 'teal')
@@ -59,14 +61,14 @@ ch.q('iron_kit', 'Iron Tools and Armor', 'minecraft:iron_chestplate', at=(0, -9.
 ch.q('diamonds', 'Diamonds', 'minecraft:diamond', at=(0, -11.8), section='main', deps=['iron_kit'],
      tasks=[item('minecraft:diamond', 5)], rewards=[xp(60)],
      desc=['Diamonds are most common near the bottom of the world. Look around lava lakes and in deepslate caves.'])
-ch.q('diamond_pick', 'Diamond Pickaxe', 'minecraft:diamond_pickaxe', at=(0, -13.2), section='main', deps=['diamonds'],
+ch.q('diamond_pick', 'Diamond Pickaxe', 'minecraft:diamond_pickaxe', at=(0, -14.4), section='main', deps=['diamonds'],
      tasks=[item('minecraft:diamond_pickaxe')], rewards=[give('minecraft:water_bucket'), xp(60)],
      desc=['Only a diamond pickaxe or better can mine obsidian.'])
-ch.q('enchant', 'Enchanting', 'minecraft:enchanting_table', at=(0, -14.6), section='main', deps=['diamond_pick'],
+ch.q('enchant', 'Enchanting', 'minecraft:enchanting_table', at=(0, -17.0), section='main', deps=['diamond_pick'],
      tasks=[item('minecraft:enchanting_table'), item('minecraft:bookshelf', 15)], rewards=[give('minecraft:lapis_lazuli', 16), xp(100)],
      desc=['An enchanting table with 15 bookshelves around it, one block away, gives the strongest enchantments. '
            'Enchanting costs lapis lazuli and experience levels.'])
-ch.q('portal', 'A Gate of Fire', 'minecraft:obsidian', at=(0, -16.4), section='goal', deps=['enchant'], shape='hexagon', size=1.8,
+ch.q('portal', 'A Gate of Fire', 'minecraft:obsidian', at=(0, -18.8), section='goal', deps=['enchant'], shape='hexagon', size=1.8,
      tasks=[item('minecraft:obsidian', 10), item('minecraft:flint_and_steel')], rewards=[crate('epic'), progress(100), xp(200)],
      subtitle='Chapter goal',
      desc=['Ten obsidian make a Nether portal frame, four wide and five tall. Light it with flint and steel.',
@@ -151,32 +153,39 @@ ch.row('farm', 'stone_pick', (2.2, -4.2), step=R, entries=[
 
 # ------------------------------------------------------------------ beside The Iron Age
 ch.row('workshop', 'iron', (-2.2, -7.0), step=L, entries=[
-    ('anvil', 'The Artificer\'s Anvil', 'aof_industry:artificers_anvil',
+    ('anvil', "Artificer's Anvil", 'aof_industry:artificers_anvil',
      [item('aof_industry:artificers_anvil'), item('aof_industry:artificers_hammer')], [xp(40)],
-     ['Storage and Industry starts at the Artificer\'s Anvil. Lay an ingot on it and strike with the hammer in time '
-      'with the coals: good strikes take fewer hits.']),
-    ('plate', 'Your First Plate', 'aof_industry:iron_plate', [item('aof_industry:iron_plate', 4)], [give('minecraft:iron_ingot', 4), xp(40)],
-     ['Iron plates are the base of nearly every machine in the workshop.']),
-    ('ember', 'Ember Charge', 'aof_industry:ember_charge', [item('aof_industry:ember_dust'), item('aof_industry:ember_charge', 4)],
-     [give('minecraft:coal', 8), xp(40)],
-     ['Emberstone ore glows in the stone. Hammer raw Emberstone on the anvil for Ember Dust, then craft the dust with '
-      'coal or charcoal into Ember Charge, a fuel that burns hot.']),
-    ('smelter', 'Hearth Smelter', 'aof_industry:hearth_smelter', [item('aof_industry:hearth_smelter')], [xp(50)],
-     ['The Hearth Smelter smelts faster than a furnace and runs best on Ember Charge.']),
-    ('press', 'The Mechanical Press', 'aof_industry:mechanical_press',
-     [item('aof_industry:mechanical_press'), item('aof_industry:hand_crank')], [xp(50)],
-     ['Put the Hand Crank on top of the press and lay metal on its bed by hand. Each turn of the crank presses it '
-      'into a plate.',
-      '',
-      'Lay a shape plate on the bed first to press gears or wire instead.']),
-    ('emberbrass', 'Emberbrass', 'aof_industry:emberbrass_ingot',
-     [item('aof_industry:alloy_crucible'), item('aof_industry:emberbrass_ingot', 4)], [xp(60)],
-     ['The Alloy Crucible melts metals together. Emberbrass is the workshop\'s first alloy, and its first gear needs '
-      'it.']),
-    ('wheel', 'Water Wheel and Belts', 'aof_industry:water_wheel',
-     [item('aof_industry:water_wheel'), item('aof_industry:drive_belt')], [crate('rare'), xp(80)],
-     ['A Water Wheel in flowing water turns your machines through Drive Belts. Pull a belt from the wheel to a '
-      'machine\'s back. A belt reaches five blocks; a Belt Post carries it further.']),
+     ["Storage and Industry starts here. Put an ingot on the Artificer's Anvil and strike it with the hammer to make a plate. A strike while the coals glow counts double."]),
+    ('plate', 'First Plate', 'aof_industry:iron_plate',
+     [item('aof_industry:iron_plate', 4)], [give('minecraft:iron_ingot', 4), xp(40)],
+     ['Plates go into nearly every recipe in the mod.']),
+    ('pouch', 'Parts Pouch', 'aof_industry:parts_pouch',
+     [item('aof_industry:parts_pouch')], [xp(40)],
+     ['Holds 9 stacks of plates, gears and other parts. The anvil and the Assembler take parts straight from it.']),
+    ('bins', 'Bins', 'aof_industry:oak_bin_1',
+     [adv('aof_industry:quests/bin')], [xp(50)],
+     ['A Bin stores up to 32 stacks of one item in a single block. Bins come with 1, 2 or 4 drawers, in oak, spruce or dark oak, and upgrades make them hold far more.'], {'deps': ['plate']}),
+    ('ember', 'Emberstone', 'aof_industry:raw_emberstone',
+     [item('aof_industry:raw_emberstone', 4)], [xp(40)],
+     ['Emberstone Ore is found deep underground, most often around Y -16. Hammer Raw Emberstone on the anvil for Ember Dust.'], {'deps': ['anvil']}),
+    ('charge', 'Ember Charge', 'aof_industry:ember_charge',
+     [item('aof_industry:ember_charge', 4)], [give('minecraft:coal', 8), xp(40)],
+     ['A fuel made from Ember Dust that burns 15 times longer than coal.']),
+    ('boiler', 'Emberforge', 'aof_industry:ember_boiler',
+     [item('aof_industry:ember_boiler')], [xp(60)],
+     ['The Emberforge burns any fuel and sends heat to your fire machines, so they need no fuel of their own.']),
+    ('heat_pipes', 'Heat Pipes', 'aof_industry:brass_heat_pipe',
+     [item('aof_industry:brass_heat_pipe', 4)], [xp(40)],
+     ['Heat Pipes carry heat from the Emberforge to every fire machine they touch.']),
+    ('smelter', 'Ember Smelter', 'aof_industry:hearth_smelter',
+     [item('aof_industry:hearth_smelter')], [xp(50)],
+     ['A furnace with several lanes that smelt side by side. Each tier is crafted around the one before it.'], {'deps': ['boiler']}),
+    ('crucible', 'Alloy Crucible', 'aof_industry:alloy_crucible',
+     [item('aof_industry:alloy_crucible')], [xp(50)],
+     ['Melts metals together into alloys. Put the metals in, wait, and pull the lever to pour an ingot.'], {'deps': ['boiler']}),
+    ('emberbrass', 'Emberbrass and Steel', 'aof_industry:emberbrass_ingot',
+     [item('aof_industry:emberbrass_ingot', 4), item('aof_industry:steel_ingot', 4)], [crate('rare'), xp(80)],
+     ["The mod's two key alloys. Emberbrass is copper, gold and Ember Dust; Steel is iron and a little Emberbrass."]),
 ])
 ch.row('forge', 'iron', (2.2, -7.0), step=R, entries=[
     ('part_builder', 'Part Builder', 'tconstruct:part_builder',
@@ -242,27 +251,39 @@ ch.row('arms', 'iron_kit', (2.2, -9.4), step=R, entries=[
 
 # ------------------------------------------------------------------ beside Diamonds
 ch.row('steam', 'diamonds', (-2.2, -11.8), step=L, entries=[
-    ('boiler', 'Shared Heat', 'aof_industry:ember_boiler',
-     [item('aof_industry:ember_boiler'), item('aof_industry:brass_heat_pipe', 4)], [xp(60)],
-     ['The Ember Generator heats every machine its Brass Heat Pipes reach, so one fire can run several machines.']),
-    ('steel', 'Steel', 'aof_industry:steel_ingot', [item('aof_industry:steel_ingot', 4)], [xp(60)],
-     ['Melt three iron and one Emberbrass in the Alloy Crucible to make four steel.']),
-    ('engine', 'The Ember Engine', 'aof_industry:ember_engine', [item('aof_industry:ember_engine')], [xp(60)],
-     ['The Ember Engine burns any furnace fuel and turns every machine it stands next to, twice as fast as a Water '
-      'Wheel and with no belts.']),
-    ('crusher', 'Ore into More', 'aof_industry:crusher', [item('aof_industry:crusher'), item('aof_industry:sifting_table')], [xp(60)],
-     ['The Crusher breaks ore into crushed ore. Brush it on the Sifting Table for bonus nuggets, and now and then '
-      'something old. The Sifter does the brushing for you.']),
-    ('conveyor', 'Things Move Themselves', 'aof_industry:conveyor', [item('aof_industry:conveyor', 8)], [xp(50)],
-     ['Conveyor belts run for free and shape themselves to their neighbours: flat, sloped, around corners and split '
-      'in two.']),
-    ('pipes', 'Pipes and Filters', 'aof_industry:item_pipe',
-     [item('aof_industry:item_pipe', 8), item('aof_industry:item_filter'), item('aof_industry:artificers_wrench')], [xp(50)],
-     ['Item pipes move items between blocks. Use the wrench on a pipe end to set it to take or give. Clip an Item '
-      'Filter onto a belt or pipe end to choose what passes.']),
-    ('assembler', 'The Assembler', 'aof_industry:assembler', [item('aof_industry:assembler')], [crate('epic'), xp(120)],
-     ['Ask the Assembler for something and it pulls the parts from your storage and builds it, using your machines '
-      'for the steps they do. It shows what is missing.']),
+    ('wheel', 'First Turning', 'aof_industry:water_wheel',
+     [adv('aof_industry:quests/turning')], [xp(50)],
+     ['Some machines need something turning them. Place a Hand Crank on a machine and hold right-click, or set a Water Wheel on water and run a Drive Belt from it.']),
+    ('press', 'Mechanical Press', 'aof_industry:mechanical_press',
+     [item('aof_industry:mechanical_press')], [xp(50)],
+     ['Presses ingots into plates while it turns. With a shape on it, it makes gears or wire instead.']),
+    ('shafts', 'Shafts and Belts', 'aof_industry:gearbox',
+     [adv('aof_industry:quests/shaft'), item('aof_industry:gearbox'), item('aof_industry:drive_belt')], [xp(50)],
+     ['Shafts carry turning in a straight line, a Gearbox takes it round a corner, and a Drive Belt carries it across a gap.']),
+    ('engine', 'Flywheel', 'aof_industry:flywheel',
+     [item('aof_industry:flywheel')], [xp(60)],
+     ['Put a Flywheel on the side of an Emberforge and the forge turns machines as well as heating them.']),
+    ('crusher', 'Crusher', 'aof_industry:crusher',
+     [item('aof_industry:crusher')], [xp(60)],
+     ["Crushes any mod's raw ore into Crushed Ore, with a chance of a second one from each."], {'deps': ['press']}),
+    ('sifter', 'Sifter', 'aof_industry:sifter',
+     [item('aof_industry:sifter')], [xp(60)],
+     ['Sifts Crushed Ore for extra nuggets, and gravel, sand and soul sand for other finds.']),
+    ('moonsilver', 'Moonsilver', 'aof_industry:moonsilver_ingot',
+     [item('aof_industry:moonsilver_ingot', 4)], [xp(60)],
+     ['Moonsilver Ore is found in mountains and cliffs, from Y 80 upward. It makes the third tier of machines and pipes.'], {'deps': ['press']}),
+    ('tier', 'Iron Tier', 'aof_industry:iron_hearth_smelter',
+     [adv('aof_industry:quests/iron_tier')], [xp(60)],
+     ['Machines are upgraded by crafting the next tier around the one you have, so nothing you built early is wasted.'], {'deps': ['press']}),
+    ('pipes', 'Item Pipes', 'aof_industry:item_pipe',
+     [item('aof_industry:item_pipe', 8)], [xp(50)],
+     ['Item Pipes move items between blocks. Use the wrench on a pipe end to set it to Output, and items go to the nearest end with room.'], {'deps': ['press']}),
+    ('bin_controller', 'Bin Controller', 'aof_industry:bin_controller',
+     [item('aof_industry:bin_controller')], [xp(80)],
+     ['Joins every Bin and chest its pipes reach, and puts away whatever you give it. It remembers where each item goes.']),
+    ('assembler', 'Assembler', 'aof_industry:assembler',
+     [item('aof_industry:assembler')], [crate('epic'), xp(120)],
+     ['Crafts from everything on your pipe network, parts included, and uses your machines for the steps they do. It shows what is missing.']),
 ])
 ch.row('bees', 'diamonds', (2.2, -11.8), step=R, entries=[
     ('bee_cage', 'A Bee Cage', 'productivebees:bee_cage', [item('productivebees:bee_cage')], [give('productivebees:honey_treat', 4), xp(40)],
@@ -275,7 +296,7 @@ ch.row('bees', 'diamonds', (2.2, -11.8), step=R, entries=[
 ])
 
 # ------------------------------------------------------------------ beside Enchanting
-ch.row('travel', 'enchant', (-2.2, -14.6), step=L, entries=[
+ch.row('travel', 'enchant', (-2.2, -17.0), step=L, entries=[
     ('waystone', 'Waystones', 'waystones:waystone', [item('waystones:waystone')], [give('waystones:warp_scroll', 2), xp(50)],
      ['Waystones stand in villages and along roads. Use one to remember it; from any waystone you can travel to '
       'every other one you know. Place your own at home.']),
@@ -285,7 +306,7 @@ ch.row('travel', 'enchant', (-2.2, -14.6), step=L, entries=[
      ['Spirit Orbs are found in chests across the world. Trade four at a Goddess Statue for a Heart Container or a '
       'Stamina Vessel.']),
 ])
-ch.row('packs', 'enchant', (2.2, -14.6), step=R, entries=[
+ch.row('packs', 'enchant', (2.2, -17.0), step=R, entries=[
     ('iron_pack', 'Bigger Backpacks', 'sophisticatedbackpacks:iron_backpack', [item('sophisticatedbackpacks:iron_backpack')], [xp(40)],
      ['Upgrade a backpack at a crafting table with iron, then gold, diamond and netherite. It keeps everything '
       'inside.']),
@@ -303,3 +324,30 @@ ch.row('packs', 'enchant', (2.2, -14.6), step=R, entries=[
 ])
 
 CHAPTER = ch
+
+# ------------------------------------------------------------------ off the Diamond Pickaxe: what the workshop leads to
+ch.row('world', 'diamond_pick', (-2.2, -14.4), step=L, entries=[
+    ('sawmill', 'Sawmill', 'aof_industry:sawmill',
+     [item('aof_industry:sawmill')], [xp(50)],
+     ["Saws a log of any mod's wood into 6 planks and some Sawdust."]),
+    ('pump', 'Pump', 'aof_industry:pump',
+     [item('aof_industry:pump')], [xp(60)],
+     ['Draws water, lava and other liquids from the world into a tank or Fluid Pipe. A 2x2 pool of water never runs out.']),
+    ('sprinkler', 'Sprinkler', 'aof_industry:sprinkler',
+     [item('aof_industry:sprinkler')], [xp(60)],
+     ['Waters a 9x9 area so crops grow faster. It takes water from a tank or a Pump, and needs no turning.']),
+    ('farmhand', 'Farm Machines', 'aof_industry:harvester',
+     [adv('aof_industry:quests/farm_machine')], [crate('rare'), xp(80)],
+     ['The Harvester picks and replants crops, the Tree Feller cuts and replants trees, and the Rancher shears, milks and gathers. Make any one of them.']),
+])
+ch.row('gear', 'diamond_pick', (2.2, -14.4), step=R, entries=[
+    ('belt', 'Tool Belt', 'aof_industry:tool_belt',
+     [item('aof_industry:tool_belt')], [xp(60)],
+     ["Made on the Artificer's Anvil. It's worn on your belt and holds 6 items; press the Tool Belt key (G) for the wheel."]),
+    ('wand', "Builder's Wand", 'aof_industry:builders_wand',
+     [item('aof_industry:builders_wand')], [xp(60)],
+     ["Made on the Artificer's Anvil. It places a whole square of blocks against the face you click, from your inventory or your Bins."]),
+    ('grapple', 'Grapple Gun', 'aof_industry:grapple_gun',
+     [item('aof_industry:grapple_gun')], [crate('rare'), xp(100)],
+     ["Made on the Artificer's Anvil. It needs Clockwork, pressed with a shape found in the abandoned workshops of the Overworld."]),
+])

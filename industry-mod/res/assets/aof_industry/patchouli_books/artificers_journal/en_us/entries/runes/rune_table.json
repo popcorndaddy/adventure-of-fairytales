@@ -7,13 +7,33 @@
   {
    "type": "patchouli:spotlight",
    "item": "aof_industry:rune_table",
-   "text": "The $(item)Rune Table$() performs rituals: it combines the item on it with the items on up to four $(item)Rune Pedestals$(), using Resonance from tanks within 6 blocks.",
-   "link_recipe": true
+   "link_recipe": true,
+   "text": "The Rune Table performs rituals. It combines the item on it with the items on up to four Rune Pedestals, using Resonance from tanks within 6 blocks."
   },
   {
    "type": "patchouli:text",
-   "text": "Place the pedestals on the diagonals, two blocks out from the table; the table shows where they go until all four stand. Right-click the table and the pedestals with the ingredients, then strike the table with a hammer or give it a redstone pulse.$(br2)JEI shows every ritual with its Resonance cost.",
-   "title": "Rituals"
+   "title": "Rituals",
+   "text": "Place the pedestals on the diagonals, two blocks out from the table; the table shows where they go until all four stand. Right-click the table and the pedestals with the ingredients, then strike the table with a hammer or give it a redstone pulse. JEI shows every ritual with its Resonance cost."
+  },
+  {
+   "type": "patchouli:multiblock",
+   "name": "The ritual",
+   "multiblock": {
+    "pattern": [
+     [
+      "p   p",
+      "     ",
+      "  0  ",
+      "     ",
+      "p   p"
+     ]
+    ],
+    "mapping": {
+     "0": "aof_industry:rune_table",
+     "p": "aof_industry:rune_pedestal"
+    }
+   },
+   "text": "The Rune Table with four Rune Pedestals on its diagonals."
   },
   {
    "type": "patchouli:crafting",
