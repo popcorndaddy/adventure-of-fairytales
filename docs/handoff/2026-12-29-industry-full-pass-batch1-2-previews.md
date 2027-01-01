@@ -90,3 +90,12 @@ and 233). Every decision is in `docs/superpowers/specs/2026-12-29-industry-full-
 - Left in batch 12: quests request to Main, the list of cut blocks and files to delete (found: ember_engine,
   sorting_station, storage_bridge, wisp_lantern, pickaxe_upgrade blockstates, models, textures, loot, recipes, journal
   entries and their Java packages engine/, sorting/, runecore/WispLantern*), board row 234 and the hand-off to Main.
+
+## 1 Jan 2027 01:10 UTC: batch 12 finished; design complete
+- Owner 01:03 UTC "continue". Written: quests request to Main (2026-12-31-industry-quests-request.md, 39 quests), delete
+  list (2026-12-31-industry-cleanup-list.md). JEI and config (2026-12-31-industry-jei-config.md) written before the pause.
+- Board row 234 set to DESIGN COMPLETE; request to Main added (hand back industry-mod/, take the quests).
+- Next session: nothing to design. The build starts when Main hands industry-mod/ back: follow the rework plan's batch
+  order, use the approved scripts in tools/industry_art/rework/ for art, run zfight.py on every model, check the modded
+  names on the PC, make the other ten Music Cylinder songs (tools/industry_art/rework/batch9/mband.py method), add FluidR3
+  GM (Frank Wen, MIT) to CREDITS-SOUNDS.md, and the small Buddies change for the Mailbox. In-game testing needs Colten's PC.
